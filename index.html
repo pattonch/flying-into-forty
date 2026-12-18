@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flying into Forty</title>
+<meta name="claude:search" content="An animated birthday invitation website with a watercolor night-sky lake scene. A sparrow flies in carrying a scroll; the guest enters a password, the scroll unrolls into a sealed envelope, and the note inside holds party homework and an RSVP form. On sending, the note rolls back up and the bird flies away. Similar to a Paperless Post style digital invitation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+/* Palette from the flier: night navy, cream lettering, gold rules, lamp light, sparrow browns */
+:root{color-scheme:dark;--navy:#1d2c62;--deep:#121b40;--sky:#2b3f86;--cream:#f5ecd6;--paper:#f3e8cf;--ink:#1f2a52;--gold:#e1b04b;--lamp:#f7d46e;--brown:#8b6b4a;--wax:#9b2d32}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--deep);color:var(--cream);font:18px/1.5 "Patrick Hand",system-ui,sans-serif;overflow:hidden}
+h1,h2,h3{font-family:Caveat,cursive;font-weight:700;line-height:1.05;margin:0}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--lamp);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- ============ SCENE: Lake Merritt at night ============ -->
+<style>
+#scene{position:fixed;inset:0;overflow:hidden;background:linear-gradient(#141f48 0%,#1f2f6a 35%,#2c418a 62%,#22336f 66%)}
+#scene .wash{position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:soft-light;opacity:.9}
+#moon{position:absolute;right:9%;top:7%;width:clamp(64px,9vw,120px);aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle at 38% 35%,#fffbe9 0 30%,#f3e6bf 60%,#e2cf9c 100%);
+  box-shadow:0 0 40px 12px rgba(255,240,190,.35),0 0 120px 40px rgba(255,240,190,.15)}
+#moon i{position:absolute;border-radius:50%;background:rgba(190,165,110,.35)}
+.star{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff6d8;animation:tw 3s ease-in-out infinite}
+@keyframes tw{50%{opacity:.25}}
+#water{position:absolute;left:0;right:0;bottom:0;height:34%;background:linear-gradient(#1d2d66,#141e48 60%,#0f1738)}
+.glint{position:absolute;height:3px;border-radius:2px;background:var(--lamp);opacity:.75;animation:sh 2.4s ease-in-out infinite}
+@keyframes sh{50%{opacity:.25;transform:scaleX(.6)}}
+.shore{position:absolute;bottom:34%;display:block}
+#shoreL{left:-2%;width:min(62vw,760px)}
+#shoreR{right:-2%;width:min(52vw,640px)}
+#grass{position:absolute;left:-10px;bottom:-6px;width:min(38vw,360px)}
+@media (max-aspect-ratio:9/10){#moon{top:13%;right:7%}#water{height:28%}.shore{bottom:28%}#shoreL{width:78vw}#shoreR{width:64vw}}
+#caption{position:absolute;left:0;right:0;top:max(18px,4vh);text-align:center;font-size:clamp(16px,2.2vw,22px);color:var(--cream);opacity:0;letter-spacing:.02em}
+#caption b{display:block;font:700 clamp(30px,5vw,52px)/1.05 Caveat,cursive}
+</style>
+<div id="scene" aria-hidden="true">
+  <svg class="wash"><filter id="wc"><feTurbulence type="fractalNoise" baseFrequency=".008 .012" numOctaves="4" seed="7"/><feColorMatrix values="0 0 0 0 .45  0 0 0 0 .55  0 0 0 0 .95  0 0 0 1.1 -.35"/></filter><rect width="100%" height="100%" filter="url(#wc)"/></svg>
+  <div id="stars"></div>
+  <div id="moon"><i style="width:22%;height:22%;left:22%;top:30%"></i><i style="width:14%;height:14%;left:58%;top:52%"></i><i style="width:10%;height:10%;left:48%;top:20%"></i><i style="width:18%;height:18%;left:34%;top:64%"></i></div>
+
+  <!-- left shore: trees, downtown, Tribune tower, string lights -->
+  <svg id="shoreL" class="shore" viewBox="0 0 760 260">
+    <g fill="#283a78"><rect x="250" y="120" width="44" height="140"/><rect x="300" y="96" width="38" height="164"/><rect x="420" y="110" width="40" height="150"/><rect x="466" y="132" width="34" height="128"/><rect x="190" y="140" width="46" height="120"/></g>
+    <g fill="#f7d46e" opacity=".85"><rect x="258" y="132" width="6" height="6"/><rect x="274" y="148" width="6" height="6"/><rect x="308" y="110" width="6" height="6"/><rect x="322" y="130" width="6" height="6"/><rect x="430" y="124" width="6" height="6"/><rect x="444" y="150" width="6" height="6"/><rect x="474" y="146" width="6" height="6"/><rect x="198" y="154" width="6" height="6"/><rect x="214" y="170" width="6" height="6"/><rect x="308" y="160" width="6" height="6"/></g>
+    <!-- Tribune tower -->
+    <rect x="350" y="78" width="54" height="182" fill="#c4553f"/>
+    <rect x="356" y="96" width="42" height="12" fill="#f0e0c0"/><text x="377" y="105.5" font-size="9" text-anchor="middle" fill="#a3262b" font-family="sans-serif" font-weight="700">TRIBUNE</text>
+    <path d="M346 80 L377 40 L408 80 Z" fill="#3aa39a"/><rect x="374" y="18" width="6" height="24" fill="#3aa39a"/>
+    <circle cx="377" cy="16" r="5" fill="#fff6d8"/><circle cx="377" cy="16" r="14" fill="#fff6d8" opacity=".25"/>
+    <g fill="#f7d46e"><rect x="362" y="124" width="7" height="8"/><rect x="386" y="124" width="7" height="8"/><rect x="362" y="150" width="7" height="8"/><rect x="386" y="170" width="7" height="8"/></g>
+    <g fill="#16224c"><circle cx="40" cy="190" r="60"/><circle cx="120" cy="170" r="58"/><circle cx="200" cy="210" r="46"/><circle cx="540" cy="200" r="54"/><circle cx="620" cy="186" r="62"/><circle cx="700" cy="210" r="52"/><rect x="0" y="210" width="760" height="50"/></g>
+    <path d="M0 214 Q190 196 380 220 T760 214" fill="none" stroke="#f7d46e" stroke-width="1" opacity=".5"/>
+    <g fill="#ffe28a"><circle cx="30" cy="213" r="3"/><circle cx="80" cy="209" r="3"/><circle cx="130" cy="205" r="3"/><circle cx="180" cy="203" r="3"/><circle cx="230" cy="205" r="3"/><circle cx="280" cy="209" r="3"/><circle cx="330" cy="214" r="3"/><circle cx="380" cy="219" r="3"/><circle cx="430" cy="219" r="3"/><circle cx="480" cy="216" r="3"/><circle cx="530" cy="212" r="3"/><circle cx="580" cy="210" r="3"/><circle cx="630" cy="210" r="3"/><circle cx="680" cy="212" r="3"/><circle cx="730" cy="214" r="3"/></g>
+  </svg>
+
+  <!-- right shore: the colonnaded pavilion -->
+  <svg id="shoreR" class="shore" viewBox="0 0 640 240">
+    <g fill="#16224c"><circle cx="560" cy="120" r="70"/><circle cx="620" cy="150" r="60"/><circle cx="60" cy="190" r="50"/><rect x="0" y="200" width="640" height="40"/></g>
+    <path d="M250 86 L330 56 L410 86 Z" fill="#b8553c"/>
+    <rect x="258" y="86" width="144" height="120" fill="#efe3c8"/>
+    <path d="M300 206 V142 a30 30 0 0 1 60 0 V206 Z" fill="#f7c95a"/>
+    <circle cx="276" cy="112" r="8" fill="#c4553f"/><circle cx="384" cy="112" r="8" fill="#c4553f"/>
+    <rect x="90" y="150" width="168" height="10" fill="#efe3c8"/><rect x="402" y="150" width="190" height="10" fill="#efe3c8"/>
+    <g fill="#efe3c8"><rect x="96" y="160" width="7" height="46"/><rect x="124" y="160" width="7" height="46"/><rect x="152" y="160" width="7" height="46"/><rect x="180" y="160" width="7" height="46"/><rect x="208" y="160" width="7" height="46"/><rect x="236" y="160" width="7" height="46"/>
+      <rect x="412" y="160" width="7" height="46"/><rect x="440" y="160" width="7" height="46"/><rect x="468" y="160" width="7" height="46"/><rect x="496" y="160" width="7" height="46"/><rect x="524" y="160" width="7" height="46"/><rect x="552" y="160" width="7" height="46"/><rect x="580" y="160" width="7" height="46"/></g>
+    <g fill="#f7d46e" opacity=".7"><rect x="103" y="164" width="21" height="40"/><rect x="159" y="164" width="21" height="40"/><rect x="215" y="164" width="21" height="40"/><rect x="419" y="164" width="21" height="40"/><rect x="475" y="164" width="21" height="40"/><rect x="531" y="164" width="21" height="40"/></g>
+    <rect x="80" y="204" width="520" height="6" fill="#d9c9a6"/>
+  </svg>
+
+  <div id="water"></div>
+
+  <svg id="grass" viewBox="0 0 360 220" fill="none" stroke-linecap="round">
+    <g stroke="#c9a54a" stroke-width="4"><path d="M20 220 Q30 120 70 40"/><path d="M60 220 Q70 140 40 70"/><path d="M90 220 Q110 120 160 70"/><path d="M130 220 Q120 150 150 110"/><path d="M170 220 Q190 160 240 130"/></g>
+    <g stroke="#7f8a3a" stroke-width="3"><path d="M40 220 Q60 150 110 100"/><path d="M110 220 Q90 150 80 90"/><path d="M200 220 Q210 180 260 170"/></g>
+  </svg>
+
+  <div id="caption">An urgent message, carried by sparrow<b>Advance migration notice</b></div>
+</div>
+
+<!-- ============ THE COURIER: Vesper Sparrow ============ -->
+<style>
+#bird{position:fixed;left:0;top:0;width:clamp(150px,30vw,280px);aspect-ratio:240/180;z-index:5;opacity:0;will-change:transform;pointer-events:none}
+#bird svg{width:100%;height:100%;overflow:visible;display:block;filter:drop-shadow(0 8px 14px rgba(0,0,0,.35))}
+</style>
+<div id="bird" aria-hidden="true"><div id="bob">
+<svg viewBox="0 0 240 180">
+  <defs>
+    <linearGradient id="bodyG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a6a48"/><stop offset=".42" stop-color="#b3936b"/><stop offset=".58" stop-color="#e8d9bb"/><stop offset="1" stop-color="#f5ecd9"/></linearGradient>
+    <linearGradient id="wingG" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#9a7a55"/><stop offset="1" stop-color="#5e4630"/></linearGradient>
+  </defs>
+  <!-- far wing -->
+  <g id="wingFar"><path d="M118 84 C110 52 94 30 66 16 C76 34 80 48 84 60 C76 56 66 54 58 55 C74 68 92 80 104 96 Z" fill="#6a5038"/></g>
+  <!-- tail with the Vesper's white outer feathers -->
+  <path d="M84 98 L26 86 Q18 99 26 113 L84 110 Z" fill="#7a5e42"/>
+  <path d="M82 99 L27 87.5" stroke="#f4efe2" stroke-width="3.2" stroke-linecap="round"/><path d="M82 109 L27 111.5" stroke="#f4efe2" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M80 102 L32 96 M80 106 L32 104" stroke="#5c4530" stroke-width="1.4"/>
+  <!-- legs + scroll -->
+  <g stroke="#c9a68a" stroke-width="3" stroke-linecap="round"><path d="M112 118 L114 134"/><path d="M124 118 L126 134"/></g>
+  <g id="legScroll">
+    <rect x="98" y="131" width="44" height="13" rx="6.5" fill="#f1e4c3" stroke="#b39463" stroke-width="1.5"/>
+    <ellipse cx="99" cy="137.5" rx="3" ry="6.5" fill="#d9c294" stroke="#b39463"/>
+    <rect x="117" y="130" width="6" height="15" fill="#a8323a"/>
+    <path d="M120 145 l-6 9 M120 145 l5 9" stroke="#a8323a" stroke-width="2.4" stroke-linecap="round"/>
+  </g>
+  <!-- body -->
+  <path d="M72 102 C80 78 110 68 140 72 C160 75 168 92 160 108 C150 124 112 126 88 116 C80 112 74 108 72 102 Z" fill="url(#bodyG)"/>
+  <g stroke="#5f442c" stroke-width="2.2" stroke-linecap="round"><path d="M128 98 l3 6"/><path d="M138 96 l2 6"/><path d="M146 100 l2 6"/><path d="M122 106 l3 6"/><path d="M134 106 l2 6"/><path d="M144 110 l1 5"/><path d="M112 108 l3 5"/><path d="M152 104 l1 5"/><path d="M104 104 l3 5"/></g>
+  <g stroke="#5f442c" stroke-width="2" stroke-linecap="round" opacity=".8"><path d="M96 86 l10 -2"/><path d="M110 80 l10 -1"/><path d="M124 78 l9 0"/><path d="M90 94 l9 -2"/></g>
+  <!-- head -->
+  <circle cx="150" cy="74" r="19" fill="#a68560"/>
+  <ellipse cx="157" cy="81" rx="11" ry="9" fill="#ecdec2"/>
+  <path d="M145 75 Q153 70 161 77 Q157 87 148 84 Z" fill="#8a6a49" stroke="#5a4029" stroke-width="1.4"/>
+  <g stroke="#5a4029" stroke-width="1.8" stroke-linecap="round"><path d="M140 62 l6 -3"/><path d="M148 58 l6 -1"/><path d="M137 70 l5 -3"/></g>
+  <path d="M165 85 Q160 93 151 96" stroke="#5a4029" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <circle cx="160" cy="69" r="5.2" fill="#f8f2e4"/><circle cx="160.5" cy="69" r="3.2" fill="#1b1816"/><circle cx="161.6" cy="67.8" r="1" fill="#fff"/>
+  <path d="M167 71 L183 76.5 L167 82 Z" fill="#cfae92" stroke="#8e6f57" stroke-width="1"/><path d="M167 76.5 L183 76.5" stroke="#8e6f57" stroke-width="1"/>
+  <!-- near wing: streaked, with the chestnut shoulder patch -->
+  <g id="wingNear">
+    <path d="M122 88 C114 56 98 32 68 16 C74 28 78 40 82 52 C72 46 62 44 54 44 C70 60 86 78 100 98 Z" fill="url(#wingG)" stroke="#4e3a27" stroke-width="1.2"/>
+    <g stroke="#3f2f20" stroke-width="1.5" stroke-linecap="round" opacity=".85"><path d="M76 26 L96 58"/><path d="M68 48 L96 76"/><path d="M84 36 L104 66"/><path d="M62 50 L90 80"/></g>
+    <g stroke="#efe2c4" stroke-width="2" stroke-linecap="round" opacity=".8"><path d="M98 52 L112 76"/><path d="M90 60 L106 84"/></g>
+    <path d="M121 88 C117 78 112 72 105 70 C107 80 111 88 117 94 Z" fill="#a9552f"/>
+  </g>
+</svg></div></div>
+
+<!-- ============ LOOSE SCROLL (drops from the leg) ============ -->
+<style>
+#loose{position:fixed;left:0;top:0;width:96px;height:28px;z-index:6;display:none;pointer-events:none}
+#loose .roll{position:absolute;inset:0;border-radius:14px;background:linear-gradient(#fbf4e2,#eadbb6 45%,#c9ad7a);box-shadow:0 6px 14px rgba(0,0,0,.4)}
+#loose .roll::before{content:"";position:absolute;left:2px;top:2px;bottom:2px;width:10px;border-radius:50%;background:#d6bf8f;border:1px solid #a88c5c}
+#loose .rib{position:absolute;left:44%;top:-2px;bottom:-2px;width:9px;background:#a8323a;border-radius:2px}
+</style>
+<div id="loose" aria-hidden="true"><div class="roll"></div><div class="rib"></div></div>
+
+<!-- ============ PASSWORD GATE ============ -->
+<style>
+#gate{position:fixed;left:50%;top:60%;width:min(90vw,360px);margin-left:max(-45vw,-180px);z-index:7;visibility:hidden;opacity:0;
+  background:rgba(16,25,60,.88);border:1px solid rgba(225,176,75,.6);border-radius:14px;padding:18px 20px 20px;text-align:center;box-shadow:0 18px 40px rgba(0,0,0,.45);backdrop-filter:blur(4px)}
+#gate h2{font-size:30px;color:var(--cream)}
+#gate p{margin:4px 0 12px;color:#d9d0bb;font-size:17px}
+#gate form{display:flex;gap:8px}
+#gate input{flex:1;font:inherit;font-size:18px;padding:10px 12px;border-radius:10px;border:2px solid #c9ad7a;background:var(--paper);color:var(--ink);min-height:48px}
+#gate button{border:0;border-radius:10px;background:var(--gold);color:#1b2350;padding:0 16px;min-height:48px;font-size:18px}
+#gateMsg{min-height:1.4em;margin:8px 0 0;font-size:16px;color:#f2c98a}
+</style>
+<div id="gate" role="dialog" aria-labelledby="gateT">
+  <h2 id="gateT">A sealed scroll</h2>
+  <p>Only the flock may read it. Whisper the password.<br><small>Hint: Oakland's official bird</small></p>
+  <form id="gateForm" autocomplete="off">
+    <input id="pw" type="password" aria-label="Password" autocapitalize="none" spellcheck="false" enterkeyhint="go">
+    <button>Open</button>
+  </form>
+  <p id="gateMsg" aria-live="polite"></p>
+</div>
+
+<!-- ============ UNROLLED SCROLL + ENVELOPE ============ -->
+<style>
+#sheet{position:fixed;left:calc(50% - min(45vw,220px));width:min(90vw,440px);height:0;z-index:8;display:none}
+#sheet .paper{position:absolute;inset:0;overflow:hidden;background:radial-gradient(circle at 30% 20%,#fbf5e4,#efe1bf 70%,#e2cd9d);box-shadow:0 20px 50px rgba(0,0,0,.5)}
+#sheet .rod{position:absolute;left:-16px;right:-16px;height:20px;border-radius:10px;background:linear-gradient(#f0dfb4,#c3a26c 55%,#7c6038);box-shadow:0 4px 10px rgba(0,0,0,.35);z-index:2}
+#sheet .rod.t{top:-10px}#sheet .rod.b{bottom:-10px}
+#sheet .in{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:28px 22px;text-align:center;color:var(--ink)}
+#sheet .in small{font-size:16px;color:#6b5a3a}
+#sheet .in h2{font-size:clamp(34px,8vw,46px);color:var(--navy)}
+.env{position:relative;width:min(100%,290px);aspect-ratio:1.55;perspective:900px;margin-top:8px}
+.env>div{position:absolute;border-radius:6px}
+.env .back{inset:0;background:linear-gradient(#e1b04b 0 4%,#1d2c62 4%)}
+.env .letter{left:7%;right:7%;top:7%;height:86%;background:var(--paper);z-index:1;display:grid;place-items:start center;padding-top:10%;font:700 26px Caveat,cursive;color:var(--navy);box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.env .pocket{inset:0;z-index:2;background:#2a3e80;clip-path:polygon(0 0,50% 54%,100% 0,100% 100%,0 100%)}
+.env .flap{left:0;right:0;top:0;height:62%;z-index:3;background:#33498f;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:50% 0}
+#seal{position:absolute;left:50%;top:62%;width:66px;height:66px;margin:-33px 0 0 -33px;z-index:4;border:0;border-radius:50%;
+  background:radial-gradient(circle at 40% 35%,#c4464b,#9b2d32 60%,#6e1d22);box-shadow:0 3px 8px rgba(0,0,0,.45),inset 0 0 0 5px rgba(0,0,0,.12);color:#f3c9b8;font:700 28px Caveat,cursive}
+#seal::after{content:"";position:absolute;inset:-8px;border-radius:50%;border:2px solid var(--lamp);animation:pulse 1.8s ease-out infinite}
+@keyframes pulse{from{opacity:.9;transform:scale(.9)}to{opacity:0;transform:scale(1.25)}}
+#sheet .hint{font-size:17px;color:#6b5a3a}
+</style>
+<div id="sheet" aria-hidden="true">
+  <div class="rod t"></div>
+  <div class="paper"><div class="in" id="sheetIn">
+    <small>Advance migration notice</small>
+    <h2>Flying into Forty</h2>
+    <div class="env" id="env">
+      <div class="back"></div>
+      <div class="letter" id="letter">Tess's Big Year</div>
+      <div class="pocket"></div>
+      <div class="flap" id="flap"></div>
+      <button id="seal" aria-label="Break the seal and open the invitation">40</button>
+    </div>
+    <div class="hint">Tap the wax seal to open</div>
+  </div></div>
+  <div class="rod b"></div>
+</div>
+
+<!-- ============ THE NOTE: invitation, homework, RSVP ============ -->
+<style>
+#note{position:fixed;inset:0;z-index:10;overflow-y:auto;visibility:hidden;opacity:0;background:rgba(10,15,38,.55);padding:max(16px,4vh) 12px 60px;-webkit-overflow-scrolling:touch}
+#card{max-width:680px;margin:0 auto;background:radial-gradient(circle at 20% 0%,#fdf8ea,#f3e8cf 55%,#eadab4);color:var(--ink);border-radius:8px;padding:clamp(22px,5vw,48px);box-shadow:0 30px 70px rgba(0,0,0,.55);position:relative}
+#card::before,#card::after{content:"";position:absolute;left:-12px;right:-12px;height:18px;border-radius:9px;background:linear-gradient(#f0dfb4,#c3a26c 55%,#7c6038)}
+#card::before{top:-9px}#card::after{bottom:-9px}
+#card .eyebrow{text-align:center;color:#6b5a3a;font-size:17px}
+#card h1:focus{outline:none}
+#card h1{text-align:center;font-size:clamp(46px,10vw,72px);color:var(--navy)}
+#card .sub{text-align:center;font:700 clamp(28px,6vw,38px) Caveat,cursive;color:#3a4d8f;margin-top:2px}
+.rule{height:3px;width:60%;margin:16px auto;border-radius:3px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+#card figure{margin:18px 0}
+#card figure img{width:100%;display:block;border-radius:6px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.facts{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 22px;font-size:20px;text-align:center}
+.facts b{color:var(--navy)}
+#card h2{font-size:clamp(34px,7vw,44px);color:var(--navy);margin-top:30px}
+.sample{font-size:14px;color:#8a7650;margin:2px 0 10px}
+#homework{padding-left:1.4em;margin:8px 0}
+#homework li{margin:6px 0}
+#homework li::marker{color:var(--gold);font-weight:700}
+</style>
+<div id="note" role="dialog" aria-modal="true" aria-labelledby="noteTitle">
+<article id="card">
+  <div class="eyebrow">Advance migration notice</div>
+  <h1 id="noteTitle" tabindex="-1">Flying into Forty</h1>
+  <div class="sub">Tess's Big Year</div>
+  <div class="rule"></div>
+  <div class="facts"><span><b>Friday, February 26, 2027</b></span><span>8 pm 'til late</span><span>Oakland, CA</span></div>
+  <figure><img src="flier.jpg" alt="The Flying into Forty flier: a watercolor night scene of Lake Merritt with a barn owl, Anna's hummingbird, night heron and vesper sparrow."></figure>
+
+  <h2>Field homework</h2>
+  <p class="sample">Sample homework, swap in your own</p>
+  <ol id="homework">
+    <li><b>Choose your plumage.</b> Come as a bird, a birdwatcher, or another avian disguise.</li>
+    <li><b>Learn one bird call.</b> You may be asked to perform it.</li>
+    <li><b>Bring your best bird pun.</b> Puns will be judged, harshly.</li>
+    <li><b>Study the field guide.</b> Barn Owl, Anna's Hummingbird, Night Heron and Vesper Sparrow will be on the quiz.</li>
+  </ol>
+
+<!-- RSVP form -->
+<style>
+#rsvp{margin-top:6px}
+#rsvp fieldset{border:0;padding:0;margin:20px 0 0}
+#rsvp legend,#rsvp .lbl{display:block;font-size:19px;color:var(--navy);margin-bottom:8px;padding:0}
+#rsvp .lbl small,#rsvp legend small{color:#7a6a48;font-size:15px}
+.opts{display:flex;flex-wrap:wrap;gap:10px}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.opt span{display:flex;align-items:center;justify-content:center;min-height:48px;padding:8px 16px;border-radius:24px;border:2px solid #c9ad7a;background:#fbf6e8;color:var(--ink);font-size:18px;transition:background .15s,color .15s,transform .15s}
+.opt input:checked+span{background:var(--navy);border-color:var(--navy);color:var(--cream);transform:scale(1.03)}
+.opt input:focus-visible+span{outline:3px solid var(--gold);outline-offset:2px}
+.opt:hover span{border-color:var(--navy)}
+.big .opt{flex:1 1 220px}.big .opt span{min-height:58px;font-size:20px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;margin-top:20px}
+.field label{display:block;font-size:19px;color:var(--navy);margin-bottom:6px}
+.field input,.field textarea{width:100%;font:inherit;font-size:18px;padding:11px 13px;border-radius:10px;border:2px solid #c9ad7a;background:#fffdf6;color:var(--ink);min-height:50px}
+.field textarea{min-height:96px;resize:vertical}
+.field input:focus,.field textarea:focus{border-color:var(--navy);outline:3px solid rgba(225,176,75,.6)}
+.field .err{color:#a8323a;font-size:16px;min-height:0;margin-top:4px}
+[aria-invalid=true]{border-color:#a8323a!important}
+.sub-box{margin-top:14px;padding:16px;border-radius:12px;background:rgba(29,44,98,.06);border:1px dashed #c9ad7a}
+[hidden]{display:none!important}
+#send{display:block;width:100%;margin-top:30px;min-height:60px;border:0;border-radius:14px;background:var(--navy);color:var(--cream);font:700 30px Caveat,cursive;box-shadow:0 6px 0 #0f1838;transition:transform .1s,box-shadow .1s}
+#send:active{transform:translateY(4px);box-shadow:0 2px 0 #0f1838}
+#formMsg{text-align:center;color:#a8323a;min-height:1.4em;margin:10px 0 0}
+</style>
+  <h2>RSVP</h2>
+  <form id="rsvp" novalidate>
+    <fieldset class="big">
+      <legend>Will you be migrating to Oakland?</legend>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="attending" id="attYes" value="Yes"><span>Yes, I'll flock there</span></label>
+        <label class="opt"><input type="radio" name="attending" id="attNo" value="No"><span>Sadly, I must fly elsewhere</span></label>
+      </div>
+    </fieldset>
+
+    <div class="row">
+      <div class="field"><label for="name">Your name</label><input id="name" name="name" autocomplete="name" required><div class="err" id="nameErr"></div></div>
+      <div class="field"><label for="email">Your email</label><input id="email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" required><div class="err" id="emailErr"></div></div>
+    </div>
+
+    <fieldset id="plusWrap" hidden>
+      <legend>Bringing a plus-one?</legend>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="plus" id="plusYes" value="Yes"><span>Yes, a fellow bird</span></label>
+        <label class="opt"><input type="radio" name="plus" id="plusNo" value="No"><span>Flying solo</span></label>
+      </div>
+      <div class="sub-box row" id="plusFields" hidden>
+        <div class="field"><label for="plusName">Plus-one's name</label><input id="plusName" name="plusName" autocomplete="off"><div class="err" id="plusNameErr"></div></div>
+        <div class="field"><label for="plusEmail">Plus-one's email <small>(optional)</small></label><input id="plusEmail" name="plusEmail" type="email" inputmode="email" autocomplete="off" autocapitalize="none"><div class="err" id="plusEmailErr"></div></div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Which bird are you migrating as?</legend>
+      <div class="opts" id="birdOpts"></div>
+      <div class="field" id="birdOtherWrap" hidden style="margin-top:12px"><label for="birdOther">Name your bird</label><input id="birdOther" name="birdOther" placeholder="Blue-footed booby, perhaps?"></div>
+    </fieldset>
+
+    <div class="field" style="margin-top:22px">
+      <label for="silly">If you could borrow one bird ability for the night, what would it be?</label>
+      <p class="sample" style="margin-top:-4px">Sample silly question</p>
+      <textarea id="silly" name="silly" placeholder="Hummingbird stamina for the dance floor…"></textarea>
+    </div>
+
+    <input name="website" id="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
+    <button id="send" type="submit">Roll it up &amp; send it back</button>
+    <p id="formMsg" aria-live="polite"></p>
+  </form>
+</article>
+</div>
+
+<!-- ============ DELIVERED ============ -->
+<style>
+#done{position:fixed;left:50%;top:50%;width:min(90vw,420px);transform:translate(-50%,-50%);z-index:9;visibility:hidden;opacity:0;text-align:center;
+  background:rgba(16,25,60,.9);border:1px solid rgba(225,176,75,.6);border-radius:16px;padding:24px 22px;box-shadow:0 18px 40px rgba(0,0,0,.45)}
+#done h2{font-size:44px}
+#done p{margin:6px 0 16px;color:#e2d9c3}
+#done .btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+#done button{min-height:48px;padding:0 18px;border-radius:24px;border:2px solid var(--gold);background:transparent;color:var(--cream);font-size:18px}
+#done button.pri{background:var(--gold);color:#1b2350}
+#skip{position:fixed;right:max(12px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));z-index:20;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid rgba(245,236,214,.5);background:rgba(16,25,60,.7);color:var(--cream);font-size:17px;backdrop-filter:blur(4px)}
+</style>
+<div id="done" role="status">
+  <h2 id="doneT">Message delivered</h2>
+  <p id="doneP">See you in Oakland on February 26. Further field notes to follow.</p>
+  <div class="btns"><button class="pri" id="again">Read the note again</button><button id="replay">Watch the sparrow again</button></div>
+</div>
+<button id="skip">Skip intro</button>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script>
+{
+/* ---------- settings you'll want to change ---------- */
+const PASSWORD = 'nightheron';   // checked ignoring spaces and capitals, so "Night Heron" works too
+const RSVP_ENDPOINT = 'https://script.google.com/macros/s/AKfycbwRAXxxZijRtYB8qPdHxF1G7XwZs_gVzqjOt4WSVXe-zWIglO4RzIcbZh4f8hZqbb-A/exec'; // Google Apps Script web app
+const BIRDS = ['Barn Owl', "Anna's Hummingbird", 'Night Heron', 'Vesper Sparrow', 'Other'];
+
+const $ = s => document.querySelector(s);
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const store = {get:k=>{try{return localStorage.getItem(k)}catch(e){return null}}, set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+const bird=$('#bird'), bob=$('#bob'), legScroll=$('#legScroll'), loose=$('#loose'), gate=$('#gate'), sheet=$('#sheet'), note=$('#note'), card=$('#card'), done=$('#done'), skip=$('#skip'), caption=$('#caption');
+let state='intro', unlocked=store.get('ff40_unlocked')==='1', tl=null;
+const T = n => reduce ? 0 : n;
+
+/* ---------- scenery ---------- */
+const stars=$('#stars');
+stars.innerHTML = Array.from({length:70},()=>`<i class="star" style="left:${Math.random()*100}%;top:${Math.random()*58}%;animation-delay:${(Math.random()*3).toFixed(2)}s;opacity:${(.4+Math.random()*.6).toFixed(2)};transform:scale(${(.5+Math.random()).toFixed(2)})"></i>`).join('');
+const water=$('#water');
+water.innerHTML = Array.from({length:46},(_, i)=>{const left=i<26?Math.random()*52:58+Math.random()*40;return `<i class="glint" style="left:${left}%;top:${(4+Math.random()*80).toFixed(1)}%;width:${(4+Math.random()*16).toFixed(0)}px;animation-delay:${(Math.random()*2.4).toFixed(2)}s"></i>`}).join('');
+$('#birdOpts').innerHTML = BIRDS.map((b,i)=>`<label class="opt"><input type="radio" name="bird" id="bird${i}" value="${b}"><span>${b}</span></label>`).join('');
+
+/* ---------- geometry ---------- */
+function geo(){
+  const vw=innerWidth, vh=innerHeight, tall=vh>vw*1.1, bw=bird.offsetWidth, bh=bird.offsetHeight;
+  const cx=vw/2, cy=tall?vh*.2:vh*.27;
+  return {vw,vh,tall,bw,bh,cx,cy,restY:cy+bh*.48+(tall?30:40)};
+}
+const at=(cx,cy,scale)=>{const g=geo();return {x:cx-g.bw/2,y:cy-g.bh/2,scale}};
+const perch=()=>{const g=geo();return at(g.vw*(g.tall?.2:.13),g.vh*(g.tall?.11:.14),g.tall?.4:.45)};
+const hover=()=>{const g=geo();return at(g.cx,g.cy,1)};
+
+/* ---------- wings + hovering ---------- */
+const flap = gsap.timeline({repeat:-1,yoyo:true,defaults:{duration:.13,ease:'sine.inOut'}})
+  .fromTo('#wingNear',{rotation:-16,svgOrigin:'122 88'},{rotation:80,svgOrigin:'122 88'},0)
+  .fromTo('#wingFar',{rotation:-8,svgOrigin:'118 84'},{rotation:62,svgOrigin:'118 84'},0);
+if(reduce){flap.pause(.1)}
+if(!reduce) gsap.to(bob,{y:-9,duration:1.1,repeat:-1,yoyo:true,ease:'sine.inOut'});
+
+/* ---------- 1. sparrow flies in ---------- */
+function playIntro(){
+  state='intro'; skip.hidden=false; skip.textContent=unlocked?'Skip to invitation':'Skip intro';
+  const g=geo();
+  legScroll.style.visibility='visible';
+  gsap.set(bird,{...at(g.vw*.08,g.vh*.12,.04),opacity:0});
+  if(reduce){gsap.set(bird,hover());gsap.to([bird,caption],{opacity:1,duration:.6,onComplete:drop});return}
+  tl=gsap.timeline({onComplete:drop})
+    .to(caption,{opacity:1,duration:1},0)
+    .to(bird,{opacity:1,duration:.5},0)
+    .to(bird,{keyframes:[
+      {...at(g.vw*.22,g.vh*.08,.14),duration:1.5,ease:'sine.inOut'},
+      {...at(g.vw*.36,g.vh*.16,.38),duration:1.3,ease:'sine.inOut'},
+      {...at(g.cx,g.cy,1),duration:1.4,ease:'power2.out'}]},0);
+}
+
+/* ---------- 2. scroll drops, password prompt ---------- */
+function drop(){
+  state='drop';
+  gsap.to(caption,{opacity:0,duration:.6});
+  const r=legScroll.getBoundingClientRect(), g=geo(), lw=loose.offsetWidth||96, lh=loose.offsetHeight||28;
+  legScroll.style.visibility='hidden';
+  gsap.set(loose,{display:'block',x:r.left+r.width/2-lw/2,y:r.top+r.height/2-lh/2,scale:r.width/lw,rotation:0,opacity:1});
+  gsap.to(loose,{x:g.cx-lw/2,y:g.restY-lh/2,scale:1,rotation:-6,duration:T(1),ease:'bounce.out',delay:T(.3),
+    onComplete:()=>unlocked?gsap.delayedCall(T(.5),unroll):showGate()});
+}
+function placeGate(){const g=geo();gate.style.top=(g.restY+34)+'px'}
+function showGate(){
+  state='gate'; skip.hidden=true; placeGate();
+  gsap.fromTo(gate,{autoAlpha:0,y:12},{autoAlpha:1,y:0,duration:T(.5)});
+  if(matchMedia('(hover:hover)').matches) $('#pw').focus();
+}
+$('#gateForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const tryPw=$('#pw').value.replace(/\s+/g,'').toLowerCase();
+  if(tryPw===PASSWORD.replace(/\s+/g,'').toLowerCase()){
+    unlocked=true; store.set('ff40_unlocked','1'); $('#pw').blur(); $('#gateMsg').textContent=''; unroll();
+  } else {
+    $('#gateMsg').textContent="Hmm, that's not the right call. Try again.";
+    if(!reduce) gsap.fromTo(loose,{rotation:-6},{keyframes:[{rotation:8},{rotation:-12},{rotation:6},{rotation:-6}],duration:.5});
+  }
+});
+
+/* ---------- 3. scroll unrolls into a sealed envelope ---------- */
+function unroll(){
+  state='unroll'; skip.hidden=false; skip.textContent='Skip to invitation';
+  gsap.to(gate,{autoAlpha:0,duration:T(.3)});
+  const g=geo(), W=sheet.offsetWidth||Math.min(g.vw*.9,440), H=Math.min(g.vh*.8,560), top=Math.max(16,(g.vh-H)/2);
+  gsap.to(bird,{...perch(),duration:T(1.4),ease:'power2.inOut'});
+  $('#sheetIn').style.height=H+'px';
+  gsap.set(sheet,{display:'block',top,height:0,opacity:1,scale:1});
+  gsap.set(['#flap','#letter','#seal','#sheetIn h2','#sheetIn small','#sheetIn .hint'],{clearProps:'all'});
+  const lw=loose.offsetWidth;
+  tl=gsap.timeline({onComplete:()=>{state='envelope';sheet.setAttribute('aria-hidden','false');$('#seal').focus({preventScroll:true})}})
+    .to(loose,{x:g.vw/2-lw/2,y:top-14,rotation:0,scaleX:(W+32)/lw,scaleY:.75,duration:T(.8),ease:'power2.inOut'})
+    .set(loose,{display:'none'})
+    .to(sheet,{height:H,duration:T(1.2),ease:'power2.out'});
+}
+$('#seal').addEventListener('click',()=>{
+  if(state!=='envelope') return;
+  state='opening';
+  tl=gsap.timeline({onComplete:()=>openNote(false)})
+    .to('#seal',{scale:1.4,opacity:0,duration:T(.35)})
+    .to(['#sheetIn h2','#sheetIn small','#sheetIn .hint'],{opacity:0,duration:T(.35)},0)
+    .to('#flap',{rotationX:180,duration:T(.6),ease:'power2.inOut'})
+    .set('#flap',{zIndex:0},T(.65))
+    .to('#letter',{yPercent:-42,duration:T(.7),ease:'power2.out'})
+    .to({},{duration:T(.25)});
+});
+
+/* ---------- 4. the note ---------- */
+function openNote(instant){
+  state='note'; skip.hidden=true;
+  gsap.to(sheet,{opacity:0,scale:.96,duration:T(instant?0:.4),onComplete:()=>{sheet.style.display='none';sheet.setAttribute('aria-hidden','true')}});
+  gsap.set(card,{clearProps:'transform'});
+  note.scrollTop=0;
+  gsap.fromTo(note,{autoAlpha:0},{autoAlpha:1,duration:T(instant?.2:.5)});
+  if(!instant&&!reduce) gsap.fromTo(card,{y:80,scale:.85},{y:0,scale:1,duration:.7,ease:'back.out(1.4)'});
+  setTimeout(()=>$('#noteTitle').focus({preventScroll:true}),50);
+}
+
+/* ---------- skip ---------- */
+skip.addEventListener('click',()=>{
+  if(tl) tl.kill(); gsap.killTweensOf([bird,loose,sheet,caption]);
+  gsap.set(caption,{opacity:0});
+  if(unlocked){ legScroll.style.visibility='hidden'; gsap.set(loose,{display:'none'}); gsap.set(bird,{...perch(),opacity:1}); openNote(true); }
+  else {
+    const g=geo(); gsap.set(bird,{...hover(),opacity:1}); legScroll.style.visibility='hidden';
+    gsap.set(loose,{display:'block',x:g.cx-48,y:g.restY-14,scale:1,rotation:-6,opacity:1}); showGate();
+  }
+});
+
+/* ---------- form behaviour ---------- */
+const form=$('#rsvp');
+form.addEventListener('change',e=>{
+  $('#formMsg').textContent='';
+  const att=form.attending.value, plus=form.plus.value, b=form.bird.value;
+  $('#plusWrap').hidden = att!=='Yes';
+  $('#plusFields').hidden = !(att==='Yes'&&plus==='Yes');
+  $('#birdOtherWrap').hidden = b!=='Other';
+  if(e.target.id==='bird4') $('#birdOther').focus();
+});
+const emailOk=v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+function setErr(id,msg){const el=$('#'+id);el.setAttribute('aria-invalid',msg?'true':'false');$('#'+id+'Err').textContent=msg||''}
+form.addEventListener('submit',e=>{
+  e.preventDefault();
+  const d=Object.fromEntries(new FormData(form)); let first=null;
+  const need=(cond,id,msg)=>{setErr(id,cond?'':msg);if(!cond&&!first)first=$('#'+id)};
+  need((d.name||'').trim(),'name','Every bird needs a name.');
+  need(emailOk((d.email||'').trim()),'email','Please enter an email we can reach you at.');
+  const plusOn=d.attending==='Yes'&&d.plus==='Yes';
+  need(!plusOn||(d.plusName||'').trim(),'plusName',"What's your plus-one's name?");
+  need(!plusOn||!(d.plusEmail||'').trim()||emailOk(d.plusEmail.trim()),'plusEmail','That email looks off.');
+  if(!d.attending){$('#formMsg').textContent='Let us know if you can make it, at the top of the form.';first=first||$('#attYes')}
+  else if(first){$('#formMsg').textContent='A few feathers out of place. See the notes above.'}
+  if(first){first.focus();return}
+  $('#formMsg').textContent='';
+  const row={timestamp:new Date().toLocaleString(),attending:d.attending,name:d.name.trim(),email:d.email.trim(),
+    plusOne:plusOn?'Yes':'No',plusName:plusOn?d.plusName.trim():'',plusEmail:plusOn?(d.plusEmail||'').trim():'',
+    bird:d.bird==='Other'?(d.birdOther||'Other'):(d.bird||''),silly:(d.silly||'').trim(),password:PASSWORD,website:d.website||''};
+  sendRSVP(row); sendOff(row.attending==='Yes');
+});
+function sendRSVP(row){
+  console.log('RSVP', row);
+  store.set('ff40_rsvp',JSON.stringify(row));
+  if(RSVP_ENDPOINT) fetch(RSVP_ENDPOINT,{method:'POST',mode:'no-cors',body:new URLSearchParams(row)}).catch(()=>{});
+}
+
+/* ---------- 5. roll it up, back on the bird, fly away ---------- */
+function sendOff(yes){
+  state='send';
+  $('#doneT').textContent = yes ? 'Message delivered' : 'Message delivered';
+  $('#doneP').textContent = yes ? 'See you in Oakland on February 26. Further field notes to follow.' : 'The flock will miss you. Thanks for letting us know.';
+  const g=geo(), lw=96, lh=28;
+  const originY=Math.max(0,note.scrollTop-card.offsetTop+60);
+  const lineY=Math.max(40,card.getBoundingClientRect().top+originY);
+  const moon=$('#moon').getBoundingClientRect();
+  tl=gsap.timeline({onComplete:showDone})
+    .to(card,{scaleY:.02,transformOrigin:`50% ${originY}px`,duration:T(.9),ease:'power2.in'})
+    .set(loose,{display:'block',x:g.cx-lw/2,y:lineY-lh/2,scaleX:Math.min(g.vw*.9,680)/lw,scaleY:.8,rotation:0,opacity:1})
+    .set(note,{autoAlpha:0})
+    .to(loose,{scaleX:1,scaleY:1,duration:T(.6),ease:'power2.inOut'})
+    .to(bird,{...hover(),duration:T(1.1),ease:'power2.inOut'},'<')
+    .add(()=>{})
+    .to(loose,{duration:T(.8),ease:'power2.inOut',
+      x:()=>{const r=legScroll.getBoundingClientRect();return r.left+r.width/2-lw/2},
+      y:()=>{const r=legScroll.getBoundingClientRect();return r.top+r.height/2-lh/2},
+      scale:()=>legScroll.getBoundingClientRect().width/lw})
+    .add(()=>{legScroll.style.visibility='visible';gsap.set(loose,{display:'none'})})
+    .to({},{duration:T(.4)})
+    .to(bird,{x:moon.left+moon.width/2-g.bw/2,y:moon.top+moon.height/2-g.bh/2,scale:.03,duration:T(2.4),ease:'power1.in'})
+    .to(bird,{opacity:0,duration:T(.5)},'-=.5');
+}
+function showDone(){state='done';gsap.fromTo(done,{autoAlpha:0,y:16},{autoAlpha:1,y:0,duration:T(.6)});$('#again').focus({preventScroll:true})}
+$('#again').addEventListener('click',()=>{gsap.to(done,{autoAlpha:0,duration:T(.3)});gsap.set(bird,{...perch(),opacity:1});legScroll.style.visibility='hidden';openNote(true)});
+$('#replay').addEventListener('click',()=>{gsap.to(done,{autoAlpha:0,duration:T(.3)});playIntro()});
+
+/* ---------- keep things placed on rotate / resize ---------- */
+addEventListener('resize',()=>{
+  const g=geo();
+  if(state==='gate'||state==='drop'){gsap.set(bird,hover());gsap.set(loose,{x:g.cx-48,y:g.restY-14});placeGate()}
+  else if(['unroll','envelope','opening','note','done'].includes(state)) gsap.set(bird,perch());
+});
+
+playIntro();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#rsvp input,#rsvp textarea').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
