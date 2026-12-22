@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Flying into Forty</title>
-<meta name="claude:search" content="An animated birthday invitation website with a watercolor night-sky lake scene. A sparrow flies in carrying a scroll; the guest enters a password, the scroll unrolls into a sealed envelope, and the note inside holds party homework and an RSVP form. On sending, the note rolls back up and the bird flies away. Similar to a Paperless Post style digital invitation.">
+<meta name="claude:search" content="An animated birthday invitation website with a watercolor night-sky lake scene. A sparrow flies in carrying a scroll that unrolls into an envelope with a wax seal; tapping the seal asks for a password, then the note inside holds the event details, party homework and an RSVP form. On sending, the note rolls back up and the bird flies away, returning later to show the flier or to change the RSVP. Similar to a Paperless Post style digital invitation.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
@@ -144,7 +144,8 @@ button{font:inherit;cursor:pointer}
 
 <!-- ============ PASSWORD GATE ============ -->
 <style>
-#gate{position:fixed;left:50%;top:60%;width:min(90vw,360px);margin-left:max(-45vw,-180px);z-index:7;visibility:hidden;opacity:0;
+#veil{position:fixed;inset:0;z-index:9;background:rgba(8,12,32,.55);visibility:hidden;opacity:0}
+#gate{position:fixed;left:50%;top:max(16px,9vh);width:min(90vw,360px);margin-left:max(-45vw,-180px);z-index:9;visibility:hidden;opacity:0;
   background:rgba(16,25,60,.88);border:1px solid rgba(225,176,75,.6);border-radius:14px;padding:18px 20px 20px;text-align:center;box-shadow:0 18px 40px rgba(0,0,0,.45);backdrop-filter:blur(4px)}
 #gate h2{font-size:30px;color:var(--cream)}
 #gate p{margin:4px 0 12px;color:#d9d0bb;font-size:17px}
@@ -153,9 +154,10 @@ button{font:inherit;cursor:pointer}
 #gate button{border:0;border-radius:10px;background:var(--gold);color:#1b2350;padding:0 16px;min-height:48px;font-size:18px}
 #gateMsg{min-height:1.4em;margin:8px 0 0;font-size:16px;color:#f2c98a}
 </style>
+<div id="veil"></div>
 <div id="gate" role="dialog" aria-labelledby="gateT">
-  <h2 id="gateT">A sealed scroll</h2>
-  <p>Only the flock may read it. Whisper the password.<br><small>Hint: Oakland's official bird</small></p>
+  <h2 id="gateT">Break the seal</h2>
+  <p>Only the flock may read this. Whisper the password.<br><small>Hint: Oakland's official bird</small></p>
   <form id="gateForm" autocomplete="off">
     <input id="pw" type="password" aria-label="Password" autocapitalize="none" spellcheck="false" enterkeyhint="go">
     <button>Open</button>
@@ -221,16 +223,37 @@ button{font:inherit;cursor:pointer}
 #homework{padding-left:1.4em;margin:8px 0}
 #homework li{margin:6px 0}
 #homework li::marker{color:var(--gold);font-weight:700}
+.blurb{text-align:center;font-style:italic;margin:18px auto 0;max-width:34em}
+.blurb p{margin:0 0 10px}
+#card[data-mode=invite] .m-review,#card[data-mode=invite] .m-change,
+#card[data-mode=review] .m-invite,#card[data-mode=review] .m-change,#card[data-mode=review] #rsvpSec,
+#card[data-mode=change] .m-invite,#card[data-mode=change] .m-review,#card[data-mode=change] #detailsSec,#card[data-mode=change] #homeworkSec{display:none}
+.acts{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:28px}
+.acts button,.link-btn{min-height:52px;padding:0 22px;border-radius:26px;border:2px solid var(--navy);background:transparent;color:var(--navy);font-size:19px}
+.acts button.pri{background:var(--navy);color:var(--cream)}
+.link-btn{display:block;margin:14px auto 0;border-color:transparent;text-decoration:underline}
 </style>
 <div id="note" role="dialog" aria-modal="true" aria-labelledby="noteTitle">
-<article id="card">
+<article id="card" data-mode="invite">
+  <section class="m-change">
+    <h2 style="margin-top:0;text-align:center" tabindex="-1" data-focus>Change your RSVP</h2>
+    <p style="text-align:center;margin:4px 0 0">Your last answers are filled in. Change anything, then send it back.</p>
+  </section>
+  <section id="detailsSec">
   <div class="eyebrow">Advance migration notice</div>
-  <h1 id="noteTitle" tabindex="-1">Flying into Forty</h1>
+  <h1 id="noteTitle" tabindex="-1" data-focus>Flying into Forty</h1>
   <div class="sub">Tess's Big Year</div>
   <div class="rule"></div>
   <div class="facts"><span><b>Friday, February 26, 2027</b></span><span>8 pm 'til late</span><span>Oakland, CA</span></div>
-  <figure><img src="flier.jpg" alt="The Flying into Forty flier: a watercolor night scene of Lake Merritt with a barn owl, Anna's hummingbird, night heron and vesper sparrow."></figure>
+  <div class="blurb m-invite">
+    <p>A rather unusual gathering of birds is expected in Oakland this February. An extraordinary diversity of plumage, peculiar mating dances, and curious nocturnal behaviors are anticipated.</p>
+    <p>All species welcome. Birds, birdwatchers, bird puns, and other avian oddities encouraged. Come in plumage, field attire, or other avian disguise.</p>
+    <p>Further field notes to follow.</p>
+  </div>
+  <figure class="m-review"><img src="flier.jpg" alt="The Flying into Forty flier: a watercolor night scene of Lake Merritt with a barn owl, Anna's hummingbird, night heron and vesper sparrow." loading="lazy"></figure>
+  </section>
 
+  <section id="homeworkSec">
   <h2>Field homework</h2>
   <p class="sample">Sample homework, swap in your own</p>
   <ol id="homework">
@@ -239,6 +262,8 @@ button{font:inherit;cursor:pointer}
     <li><b>Bring your best bird pun.</b> Puns will be judged, harshly.</li>
     <li><b>Study the field guide.</b> Barn Owl, Anna's Hummingbird, Night Heron and Vesper Sparrow will be on the quiz.</li>
   </ol>
+  </section>
+  <div class="acts m-review"><button class="pri" id="toChange">Change RSVP</button><button id="rollBack">Roll it back up</button></div>
 
 <!-- RSVP form -->
 <style>
@@ -267,7 +292,8 @@ button{font:inherit;cursor:pointer}
 #send:active{transform:translateY(4px);box-shadow:0 2px 0 #0f1838}
 #formMsg{text-align:center;color:#a8323a;min-height:1.4em;margin:10px 0 0}
 </style>
-  <h2>RSVP</h2>
+  <section id="rsvpSec">
+  <h2 class="m-invite">RSVP</h2>
   <form id="rsvp" novalidate>
     <fieldset class="big">
       <legend>Will you be migrating to Oakland?</legend>
@@ -309,7 +335,9 @@ button{font:inherit;cursor:pointer}
     <input name="website" id="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
     <button id="send" type="submit">Roll it up &amp; send it back</button>
     <p id="formMsg" aria-live="polite"></p>
+    <button type="button" class="link-btn m-change" id="neverMind">Never mind, keep my RSVP as it was</button>
   </form>
+  </section>
 </article>
 </div>
 
@@ -327,7 +355,7 @@ button{font:inherit;cursor:pointer}
 <div id="done" role="status">
   <h2 id="doneT">Message delivered</h2>
   <p id="doneP">See you in Oakland on February 26. Further field notes to follow.</p>
-  <div class="btns"><button class="pri" id="again">Read the note again</button><button id="replay">Watch the sparrow again</button></div>
+  <div class="btns"><button class="pri" id="changeBtn">Change RSVP</button><button id="reviewBtn">Review Event Details</button></div>
 </div>
 <button id="skip">Skip intro</button>
 
@@ -342,15 +370,15 @@ const BIRDS = ['Barn Owl', "Anna's Hummingbird", 'Night Heron', 'Vesper Sparrow'
 const $ = s => document.querySelector(s);
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const store = {get:k=>{try{return localStorage.getItem(k)}catch(e){return null}}, set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
-const bird=$('#bird'), bob=$('#bob'), legScroll=$('#legScroll'), loose=$('#loose'), gate=$('#gate'), sheet=$('#sheet'), note=$('#note'), card=$('#card'), done=$('#done'), skip=$('#skip'), caption=$('#caption');
-let state='intro', unlocked=store.get('ff40_unlocked')==='1', tl=null;
+const bird=$('#bird'), bob=$('#bob'), legScroll=$('#legScroll'), loose=$('#loose'), gate=$('#gate'), veil=$('#veil'), sheet=$('#sheet'), note=$('#note'), card=$('#card'), done=$('#done'), skip=$('#skip'), caption=$('#caption'), form=$('#rsvp');
+let state='intro', unlocked=store.get('ff40_unlocked')==='1', tl=null, skipTo=null, last=null;
+try{last=JSON.parse(store.get('ff40_rsvp')||'null')}catch(e){}
 const T = n => reduce ? 0 : n;
+const LW=96, LH=28;
 
 /* ---------- scenery ---------- */
-const stars=$('#stars');
-stars.innerHTML = Array.from({length:70},()=>`<i class="star" style="left:${Math.random()*100}%;top:${Math.random()*58}%;animation-delay:${(Math.random()*3).toFixed(2)}s;opacity:${(.4+Math.random()*.6).toFixed(2)};transform:scale(${(.5+Math.random()).toFixed(2)})"></i>`).join('');
-const water=$('#water');
-water.innerHTML = Array.from({length:46},(_, i)=>{const left=i<26?Math.random()*52:58+Math.random()*40;return `<i class="glint" style="left:${left}%;top:${(4+Math.random()*80).toFixed(1)}%;width:${(4+Math.random()*16).toFixed(0)}px;animation-delay:${(Math.random()*2.4).toFixed(2)}s"></i>`}).join('');
+$('#stars').innerHTML = Array.from({length:70},()=>`<i class="star" style="left:${Math.random()*100}%;top:${Math.random()*58}%;animation-delay:${(Math.random()*3).toFixed(2)}s;opacity:${(.4+Math.random()*.6).toFixed(2)};transform:scale(${(.5+Math.random()).toFixed(2)})"></i>`).join('');
+$('#water').innerHTML = Array.from({length:46},(_, i)=>{const left=i<26?Math.random()*52:58+Math.random()*40;return `<i class="glint" style="left:${left}%;top:${(4+Math.random()*80).toFixed(1)}%;width:${(4+Math.random()*16).toFixed(0)}px;animation-delay:${(Math.random()*2.4).toFixed(2)}s"></i>`}).join('');
 $('#birdOpts').innerHTML = BIRDS.map((b,i)=>`<label class="opt"><input type="radio" name="bird" id="bird${i}" value="${b}"><span>${b}</span></label>`).join('');
 
 /* ---------- geometry ---------- */
@@ -362,116 +390,153 @@ function geo(){
 const at=(cx,cy,scale)=>{const g=geo();return {x:cx-g.bw/2,y:cy-g.bh/2,scale}};
 const perch=()=>{const g=geo();return at(g.vw*(g.tall?.2:.13),g.vh*(g.tall?.11:.14),g.tall?.4:.45)};
 const hover=()=>{const g=geo();return at(g.cx,g.cy,1)};
+const sheetBox=()=>{const g=geo(),H=Math.min(g.vh*.8,560);return {H,top:Math.max(16,(g.vh-H)/2)}};
 
 /* ---------- wings + hovering ---------- */
 const flap = gsap.timeline({repeat:-1,yoyo:true,defaults:{duration:.13,ease:'sine.inOut'}})
   .fromTo('#wingNear',{rotation:-16,svgOrigin:'122 88'},{rotation:80,svgOrigin:'122 88'},0)
   .fromTo('#wingFar',{rotation:-8,svgOrigin:'118 84'},{rotation:62,svgOrigin:'118 84'},0);
-if(reduce){flap.pause(.1)}
-if(!reduce) gsap.to(bob,{y:-9,duration:1.1,repeat:-1,yoyo:true,ease:'sine.inOut'});
+if(reduce) flap.pause(.1); else gsap.to(bob,{y:-9,duration:1.1,repeat:-1,yoyo:true,ease:'sine.inOut'});
 
-/* ---------- 1. sparrow flies in ---------- */
-function playIntro(){
-  state='intro'; skip.hidden=false; skip.textContent=unlocked?'Skip to invitation':'Skip intro';
+/* ---------- skip button: jumps to the end of whatever is animating ---------- */
+function canSkip(label,fn){skipTo=fn;skip.textContent=label;skip.hidden=!fn}
+skip.addEventListener('click',()=>{const f=skipTo;if(!f)return;if(tl)tl.kill();gsap.killTweensOf([bird,loose,sheet,caption,card,note]);canSkip('',null);f()});
+
+/* ---------- the sparrow flies in carrying the scroll, then drops it ---------- */
+function flyIn(then,speed=1){
+  state='flying';
   const g=geo();
   legScroll.style.visibility='visible';
+  gsap.set(loose,{display:'none'});
   gsap.set(bird,{...at(g.vw*.08,g.vh*.12,.04),opacity:0});
-  if(reduce){gsap.set(bird,hover());gsap.to([bird,caption],{opacity:1,duration:.6,onComplete:drop});return}
-  tl=gsap.timeline({onComplete:drop})
-    .to(caption,{opacity:1,duration:1},0)
+  if(reduce){gsap.set(bird,hover());gsap.to(bird,{opacity:1,duration:.4,onComplete:()=>drop(then)});return}
+  tl=gsap.timeline({onComplete:()=>drop(then)})
     .to(bird,{opacity:1,duration:.5},0)
     .to(bird,{keyframes:[
-      {...at(g.vw*.22,g.vh*.08,.14),duration:1.5,ease:'sine.inOut'},
-      {...at(g.vw*.36,g.vh*.16,.38),duration:1.3,ease:'sine.inOut'},
-      {...at(g.cx,g.cy,1),duration:1.4,ease:'power2.out'}]},0);
+      {...at(g.vw*.22,g.vh*.08,.14),duration:1.5*speed,ease:'sine.inOut'},
+      {...at(g.vw*.36,g.vh*.16,.38),duration:1.3*speed,ease:'sine.inOut'},
+      {...at(g.cx,g.cy,1),duration:1.4*speed,ease:'power2.out'}]},0);
 }
-
-/* ---------- 2. scroll drops, password prompt ---------- */
-function drop(){
+function drop(then){
   state='drop';
-  gsap.to(caption,{opacity:0,duration:.6});
-  const r=legScroll.getBoundingClientRect(), g=geo(), lw=loose.offsetWidth||96, lh=loose.offsetHeight||28;
+  const r=legScroll.getBoundingClientRect(), g=geo();
   legScroll.style.visibility='hidden';
-  gsap.set(loose,{display:'block',x:r.left+r.width/2-lw/2,y:r.top+r.height/2-lh/2,scale:r.width/lw,rotation:0,opacity:1});
-  gsap.to(loose,{x:g.cx-lw/2,y:g.restY-lh/2,scale:1,rotation:-6,duration:T(1),ease:'bounce.out',delay:T(.3),
-    onComplete:()=>unlocked?gsap.delayedCall(T(.5),unroll):showGate()});
+  gsap.set(loose,{display:'block',x:r.left+r.width/2-LW/2,y:r.top+r.height/2-LH/2,scale:r.width/LW,rotation:0,opacity:1});
+  tl=gsap.timeline({onComplete:then})
+    .to(loose,{x:g.cx-LW/2,y:g.restY-LH/2,scale:1,rotation:-6,duration:T(1),ease:'bounce.out',delay:T(.3)})
+    .to(bird,{...perch(),duration:T(1.2),ease:'power2.inOut'},T(.6));
 }
-function placeGate(){const g=geo();gate.style.top=(g.restY+34)+'px'}
-function showGate(){
-  state='gate'; skip.hidden=true; placeGate();
-  gsap.fromTo(gate,{autoAlpha:0,y:12},{autoAlpha:1,y:0,duration:T(.5)});
-  if(matchMedia('(hover:hover)').matches) $('#pw').focus();
-}
-$('#gateForm').addEventListener('submit',e=>{
-  e.preventDefault();
-  const tryPw=$('#pw').value.replace(/\s+/g,'').toLowerCase();
-  if(tryPw===PASSWORD.replace(/\s+/g,'').toLowerCase()){
-    unlocked=true; store.set('ff40_unlocked','1'); $('#pw').blur(); $('#gateMsg').textContent=''; unroll();
-  } else {
-    $('#gateMsg').textContent="Hmm, that's not the right call. Try again.";
-    if(!reduce) gsap.fromTo(loose,{rotation:-6},{keyframes:[{rotation:8},{rotation:-12},{rotation:6},{rotation:-6}],duration:.5});
-  }
-});
 
-/* ---------- 3. scroll unrolls into a sealed envelope ---------- */
-function unroll(){
-  state='unroll'; skip.hidden=false; skip.textContent='Skip to invitation';
-  gsap.to(gate,{autoAlpha:0,duration:T(.3)});
-  const g=geo(), W=sheet.offsetWidth||Math.min(g.vw*.9,440), H=Math.min(g.vh*.8,560), top=Math.max(16,(g.vh-H)/2);
-  gsap.to(bird,{...perch(),duration:T(1.4),ease:'power2.inOut'});
-  $('#sheetIn').style.height=H+'px';
-  gsap.set(sheet,{display:'block',top,height:0,opacity:1,scale:1});
+/* ---------- 1. first visit: scroll unrolls to the sealed envelope ---------- */
+function intro(){
+  canSkip(unlocked?'Skip to invitation':'Skip intro',showEnvelopeNow);
+  gsap.to(caption,{opacity:1,duration:T(1)});
+  flyIn(unrollEnvelope);
+}
+function resetEnvelope(){
   gsap.set(['#flap','#letter','#seal','#sheetIn h2','#sheetIn small','#sheetIn .hint'],{clearProps:'all'});
-  const lw=loose.offsetWidth;
-  tl=gsap.timeline({onComplete:()=>{state='envelope';sheet.setAttribute('aria-hidden','false');$('#seal').focus({preventScroll:true})}})
-    .to(loose,{x:g.vw/2-lw/2,y:top-14,rotation:0,scaleX:(W+32)/lw,scaleY:.75,duration:T(.8),ease:'power2.inOut'})
+  $('#sheetIn').style.height=sheetBox().H+'px';
+}
+function unrollEnvelope(){
+  state='unroll';
+  gsap.to(caption,{opacity:0,duration:T(.6)});
+  resetEnvelope();
+  const g=geo(), {H,top}=sheetBox(), W=sheet.offsetWidth||Math.min(g.vw*.9,440);
+  gsap.set(sheet,{display:'block',top,height:0,opacity:1,scale:1});
+  tl=gsap.timeline({onComplete:envelopeReady})
+    .to(loose,{x:g.vw/2-LW/2,y:top-14,rotation:0,scaleX:(W+32)/LW,scaleY:.75,duration:T(.8),ease:'power2.inOut'})
     .set(loose,{display:'none'})
     .to(sheet,{height:H,duration:T(1.2),ease:'power2.out'});
 }
+function showEnvelopeNow(){
+  gsap.set(caption,{opacity:0});
+  legScroll.style.visibility='hidden'; gsap.set(loose,{display:'none'});
+  gsap.set(bird,{...perch(),opacity:1});
+  resetEnvelope();
+  const {H,top}=sheetBox();
+  gsap.set(sheet,{display:'block',top,height:H,opacity:1,scale:1});
+  envelopeReady();
+}
+function envelopeReady(){state='envelope';canSkip('',null);sheet.setAttribute('aria-hidden','false');$('#seal').focus({preventScroll:true})}
+
+/* ---------- 2. tap the seal: password (first time only) ---------- */
 $('#seal').addEventListener('click',()=>{
+  if(state==='unroll'&&tl) tl.progress(1);          // tapped while still unrolling: finish it now
   if(state!=='envelope') return;
+  if(unlocked) openEnvelope(); else showGate();
+});
+function showGate(){
+  state='gate';
+  gsap.set([veil,gate],{autoAlpha:1});           // visible right away so the keyboard can open
+  if(!reduce) gsap.from(gate,{y:-14,duration:.4});
+  $('#pw').value=''; $('#gateMsg').textContent='';
+  $('#pw').focus();
+}
+function hideGate(){gsap.to([veil,gate],{autoAlpha:0,duration:T(.3)})}
+veil.addEventListener('click',()=>{if(state==='gate'){hideGate();state='envelope'}});
+$('#gateForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  if($('#pw').value.replace(/\s+/g,'').toLowerCase()===PASSWORD.replace(/\s+/g,'').toLowerCase()){
+    unlocked=true; store.set('ff40_unlocked','1'); $('#pw').blur(); hideGate(); openEnvelope();
+  } else {
+    $('#gateMsg').textContent="Hmm, that's not the right call. Try again.";
+    if(!reduce) gsap.fromTo('#seal',{rotation:0},{keyframes:[{rotation:10},{rotation:-10},{rotation:6},{rotation:0}],duration:.45});
+  }
+});
+function openEnvelope(){
   state='opening';
-  tl=gsap.timeline({onComplete:()=>openNote(false)})
+  tl=gsap.timeline({onComplete:()=>openNote('invite','envelope')})
     .to('#seal',{scale:1.4,opacity:0,duration:T(.35)})
     .to(['#sheetIn h2','#sheetIn small','#sheetIn .hint'],{opacity:0,duration:T(.35)},0)
     .to('#flap',{rotationX:180,duration:T(.6),ease:'power2.inOut'})
     .set('#flap',{zIndex:0},T(.65))
     .to('#letter',{yPercent:-42,duration:T(.7),ease:'power2.out'})
     .to({},{duration:T(.25)});
-});
-
-/* ---------- 4. the note ---------- */
-function openNote(instant){
-  state='note'; skip.hidden=true;
-  gsap.to(sheet,{opacity:0,scale:.96,duration:T(instant?0:.4),onComplete:()=>{sheet.style.display='none';sheet.setAttribute('aria-hidden','true')}});
-  gsap.set(card,{clearProps:'transform'});
-  note.scrollTop=0;
-  gsap.fromTo(note,{autoAlpha:0},{autoAlpha:1,duration:T(instant?.2:.5)});
-  if(!instant&&!reduce) gsap.fromTo(card,{y:80,scale:.85},{y:0,scale:1,duration:.7,ease:'back.out(1.4)'});
-  setTimeout(()=>$('#noteTitle').focus({preventScroll:true}),50);
 }
 
-/* ---------- skip ---------- */
-skip.addEventListener('click',()=>{
-  if(tl) tl.kill(); gsap.killTweensOf([bird,loose,sheet,caption]);
-  gsap.set(caption,{opacity:0});
-  if(unlocked){ legScroll.style.visibility='hidden'; gsap.set(loose,{display:'none'}); gsap.set(bird,{...perch(),opacity:1}); openNote(true); }
-  else {
-    const g=geo(); gsap.set(bird,{...hover(),opacity:1}); legScroll.style.visibility='hidden';
-    gsap.set(loose,{display:'block',x:g.cx-48,y:g.restY-14,scale:1,rotation:-6,opacity:1}); showGate();
+/* ---------- 3. the note, in one of three modes ---------- */
+// invite: event text + homework + RSVP   review: event text + flier + homework   change: RSVP form only
+function openNote(mode,how){
+  state='note'; canSkip('',null);
+  card.dataset.mode=mode;
+  $('#send').textContent = mode==='change' ? 'Send my changes' : 'Roll it up & send it back';
+  $('#formMsg').textContent='';
+  if(mode==='change') prefill();
+  if(sheet.style.display!=='none') gsap.to(sheet,{opacity:0,scale:.96,duration:T(how==='envelope'?.4:0),onComplete:()=>{sheet.style.display='none';sheet.setAttribute('aria-hidden','true')}});
+  gsap.set(card,{clearProps:'transform'});
+  note.scrollTop=0;
+  gsap.fromTo(note,{autoAlpha:0},{autoAlpha:1,duration:T(how==='instant'?.2:.5)});
+  if(!reduce){
+    if(how==='envelope') gsap.fromTo(card,{y:80,scale:.85},{y:0,scale:1,duration:.7,ease:'back.out(1.4)'});
+    if(how==='unroll') gsap.fromTo(card,{scaleY:.03,transformOrigin:'50% 0%'},{scaleY:1,duration:.9,ease:'power2.out',clearProps:'transform'});
   }
-});
+  setTimeout(()=>{const h=[...card.querySelectorAll('[data-focus]')].find(x=>x.offsetParent);h&&h.focus({preventScroll:true})},60);
+}
+$('#toChange').addEventListener('click',()=>{card.dataset.mode='change';prefill();$('#send').textContent='Send my changes';note.scrollTo({top:0,behavior:reduce?'auto':'smooth'})});
+$('#rollBack').addEventListener('click',()=>sendOff());
+$('#neverMind').addEventListener('click',()=>sendOff());
 
 /* ---------- form behaviour ---------- */
-const form=$('#rsvp');
-form.addEventListener('change',e=>{
-  $('#formMsg').textContent='';
+function syncForm(){
   const att=form.attending.value, plus=form.plus.value, b=form.bird.value;
   $('#plusWrap').hidden = att!=='Yes';
   $('#plusFields').hidden = !(att==='Yes'&&plus==='Yes');
   $('#birdOtherWrap').hidden = b!=='Other';
+}
+form.addEventListener('change',e=>{
+  $('#formMsg').textContent=''; syncForm();
   if(e.target.id==='bird4') $('#birdOther').focus();
 });
+function prefill(){
+  if(!last) return;
+  const pick=(name,val)=>{const r=[...form.querySelectorAll(`input[name=${name}]`)].find(x=>x.value===val);if(r)r.checked=true};
+  pick('attending',last.attending); pick('plus',last.plusOne);
+  $('#name').value=last.name||''; $('#email').value=last.email||'';
+  $('#plusName').value=last.plusName||''; $('#plusEmail').value=last.plusEmail||'';
+  if(last.bird){ if(BIRDS.includes(last.bird)) pick('bird',last.bird); else {pick('bird','Other');$('#birdOther').value=last.bird} }
+  $('#silly').value=last.silly||'';
+  syncForm();
+}
 const emailOk=v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
 function setErr(id,msg){const el=$('#'+id);el.setAttribute('aria-invalid',msg?'true':'false');$('#'+id+'Err').textContent=msg||''}
 form.addEventListener('submit',e=>{
@@ -486,55 +551,64 @@ form.addEventListener('submit',e=>{
   if(!d.attending){$('#formMsg').textContent='Let us know if you can make it, at the top of the form.';first=first||$('#attYes')}
   else if(first){$('#formMsg').textContent='A few feathers out of place. See the notes above.'}
   if(first){first.focus();return}
-  $('#formMsg').textContent='';
-  const row={timestamp:new Date().toLocaleString(),attending:d.attending,name:d.name.trim(),email:d.email.trim(),
+  const row={attending:d.attending,name:d.name.trim(),email:d.email.trim(),
     plusOne:plusOn?'Yes':'No',plusName:plusOn?d.plusName.trim():'',plusEmail:plusOn?(d.plusEmail||'').trim():'',
-    bird:d.bird==='Other'?(d.birdOther||'Other'):(d.bird||''),silly:(d.silly||'').trim(),password:PASSWORD,website:d.website||''};
-  sendRSVP(row); sendOff(row.attending==='Yes');
+    bird:d.bird==='Other'?(d.birdOther||'Other'):(d.bird||''),silly:(d.silly||'').trim()};
+  last=row; store.set('ff40_rsvp',JSON.stringify(row));
+  if(RSVP_ENDPOINT) fetch(RSVP_ENDPOINT,{method:'POST',mode:'no-cors',body:new URLSearchParams({...row,password:PASSWORD,website:d.website||''})}).catch(()=>{});
+  sendOff();
 });
-function sendRSVP(row){
-  console.log('RSVP', row);
-  store.set('ff40_rsvp',JSON.stringify(row));
-  if(RSVP_ENDPOINT) fetch(RSVP_ENDPOINT,{method:'POST',mode:'no-cors',body:new URLSearchParams(row)}).catch(()=>{});
-}
 
-/* ---------- 5. roll it up, back on the bird, fly away ---------- */
-function sendOff(yes){
-  state='send';
-  $('#doneT').textContent = yes ? 'Message delivered' : 'Message delivered';
-  $('#doneP').textContent = yes ? 'See you in Oakland on February 26. Further field notes to follow.' : 'The flock will miss you. Thanks for letting us know.';
-  const g=geo(), lw=96, lh=28;
+/* ---------- 4. roll it up, back on the bird, fly away ---------- */
+function sendOff(){
+  state='send'; canSkip('',null);
+  const g=geo();
   const originY=Math.max(0,note.scrollTop-card.offsetTop+60);
   const lineY=Math.max(40,card.getBoundingClientRect().top+originY);
   const moon=$('#moon').getBoundingClientRect();
+  const leg=k=>()=>{const r=legScroll.getBoundingClientRect();return k==='x'?r.left+r.width/2-LW/2:k==='y'?r.top+r.height/2-LH/2:r.width/LW};
   tl=gsap.timeline({onComplete:showDone})
     .to(card,{scaleY:.02,transformOrigin:`50% ${originY}px`,duration:T(.9),ease:'power2.in'})
-    .set(loose,{display:'block',x:g.cx-lw/2,y:lineY-lh/2,scaleX:Math.min(g.vw*.9,680)/lw,scaleY:.8,rotation:0,opacity:1})
+    .set(loose,{display:'block',x:g.cx-LW/2,y:lineY-LH/2,scaleX:Math.min(g.vw*.9,680)/LW,scaleY:.8,rotation:0,opacity:1})
     .set(note,{autoAlpha:0})
     .to(loose,{scaleX:1,scaleY:1,duration:T(.6),ease:'power2.inOut'})
-    .to(bird,{...hover(),duration:T(1.1),ease:'power2.inOut'},'<')
-    .add(()=>{})
-    .to(loose,{duration:T(.8),ease:'power2.inOut',
-      x:()=>{const r=legScroll.getBoundingClientRect();return r.left+r.width/2-lw/2},
-      y:()=>{const r=legScroll.getBoundingClientRect();return r.top+r.height/2-lh/2},
-      scale:()=>legScroll.getBoundingClientRect().width/lw})
+    .to(bird,{...hover(),opacity:1,duration:T(1.1),ease:'power2.inOut'},'<')
+    .to(loose,{x:leg('x'),y:leg('y'),scale:leg('s'),duration:T(.8),ease:'power2.inOut'})
     .add(()=>{legScroll.style.visibility='visible';gsap.set(loose,{display:'none'})})
     .to({},{duration:T(.4)})
     .to(bird,{x:moon.left+moon.width/2-g.bw/2,y:moon.top+moon.height/2-g.bh/2,scale:.03,duration:T(2.4),ease:'power1.in'})
     .to(bird,{opacity:0,duration:T(.5)},'-=.5');
 }
-function showDone(){state='done';gsap.fromTo(done,{autoAlpha:0,y:16},{autoAlpha:1,y:0,duration:T(.6)});$('#again').focus({preventScroll:true})}
-$('#again').addEventListener('click',()=>{gsap.to(done,{autoAlpha:0,duration:T(.3)});gsap.set(bird,{...perch(),opacity:1});legScroll.style.visibility='hidden';openNote(true)});
-$('#replay').addEventListener('click',()=>{gsap.to(done,{autoAlpha:0,duration:T(.3)});playIntro()});
+function showDone(){
+  state='done';
+  const yes=last&&last.attending==='Yes';
+  $('#doneP').textContent = !last ? 'Further field notes to follow.' : yes ? 'See you in Oakland on February 26. Further field notes to follow.' : 'The flock will miss you. Thanks for letting us know.';
+  gsap.fromTo(done,{autoAlpha:0,y:16},{autoAlpha:1,y:0,duration:T(.6)});
+  $('#changeBtn').focus({preventScroll:true});
+}
+
+/* ---------- 5. come back: the bird returns with the scroll ---------- */
+function bringBack(mode){
+  gsap.to(done,{autoAlpha:0,duration:T(.3)});
+  canSkip('Skip',()=>{gsap.set(bird,{...perch(),opacity:1});legScroll.style.visibility='hidden';gsap.set(loose,{display:'none'});openNote(mode,'instant')});
+  flyIn(()=>unrollNote(mode),.55);
+}
+function unrollNote(mode){
+  const g=geo();
+  tl=gsap.timeline({onComplete:()=>openNote(mode,'unroll')})
+    .to(loose,{x:g.vw/2-LW/2,y:Math.max(16,g.vh*.04),rotation:0,scaleX:Math.min(g.vw*.9,680)/LW,scaleY:.75,duration:T(.8),ease:'power2.inOut'})
+    .set(loose,{display:'none'});
+}
+$('#changeBtn').addEventListener('click',()=>bringBack('change'));
+$('#reviewBtn').addEventListener('click',()=>bringBack('review'));
 
 /* ---------- keep things placed on rotate / resize ---------- */
 addEventListener('resize',()=>{
-  const g=geo();
-  if(state==='gate'||state==='drop'){gsap.set(bird,hover());gsap.set(loose,{x:g.cx-48,y:g.restY-14});placeGate()}
-  else if(['unroll','envelope','opening','note','done'].includes(state)) gsap.set(bird,perch());
+  if(['envelope','gate','opening','note','done'].includes(state)) gsap.set(bird,perch());
+  if(state==='envelope'||state==='gate'){const {H,top}=sheetBox();$('#sheetIn').style.height=H+'px';gsap.set(sheet,{top,height:H})}
 });
 
-playIntro();
+intro();
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#rsvp input,#rsvp textarea').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
