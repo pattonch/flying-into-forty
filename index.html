@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Flying into Forty</title>
-<meta name="claude:search" content="An animated birthday invitation website with a watercolor night-sky lake scene. A sparrow flies in carrying a scroll that unrolls into an envelope with a wax seal; tapping the seal asks for a password, then the note inside holds the event details, party homework and an RSVP form. On sending, the note rolls back up and the bird flies away, returning later to show the flier or to change the RSVP. Similar to a Paperless Post style digital invitation.">
+<meta name="claude:search" content="An animated birthday invitation website with a watercolor night-sky lake scene. A sparrow flies in with a small envelope tied to its leg, drops it, and lands on a branch; tapping the wax seal asks for a password, then a scroll rises from the envelope and unrolls into a note holding the event details, party homework and an RSVP form. On sending, the note rolls back up and the bird flies away, returning later to show the flier or to change the RSVP. Similar to a Paperless Post style digital invitation.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
@@ -40,6 +40,9 @@ button{font:inherit;cursor:pointer}
 #shoreR{right:-2%;width:min(52vw,640px)}
 #grass{position:absolute;left:-10px;bottom:-6px;width:min(38vw,360px)}
 @media (max-aspect-ratio:9/10){#moon{top:13%;right:7%}#water{height:28%}.shore{bottom:28%}#shoreL{width:78vw}#shoreR{width:64vw}}
+#branch{position:absolute;right:0;bottom:0;width:clamp(210px,30vw,400px);aspect-ratio:408/398}
+#branch img{position:absolute;inset:0;width:100%;height:100%}
+#perched{opacity:0}
 #caption{position:absolute;left:0;right:0;top:max(18px,4vh);text-align:center;font-size:clamp(16px,2.2vw,22px);color:var(--cream);opacity:0;letter-spacing:.02em}
 #caption b{display:block;font:700 clamp(30px,5vw,52px)/1.05 Caveat,cursive}
 </style>
@@ -84,15 +87,17 @@ button{font:inherit;cursor:pointer}
     <g stroke="#7f8a3a" stroke-width="3"><path d="M40 220 Q60 150 110 100"/><path d="M110 220 Q90 150 80 90"/><path d="M200 220 Q210 180 260 170"/></g>
   </svg>
 
+  <div id="branch"><img src="branch.webp" alt=""><img id="perched" src="sparrow.webp" alt=""></div>
   <div id="caption">An urgent message, carried by sparrow<b>Advance migration notice</b></div>
 </div>
 
 <!-- ============ THE COURIER: Vesper Sparrow ============ -->
 <style>
 #bird{position:fixed;left:0;top:0;width:clamp(150px,30vw,280px);aspect-ratio:240/180;z-index:5;opacity:0;will-change:transform;pointer-events:none}
+#bob,#flip,#bank{width:100%;height:100%}
 #bird svg{width:100%;height:100%;overflow:visible;display:block;filter:drop-shadow(0 8px 14px rgba(0,0,0,.35))}
 </style>
-<div id="bird" aria-hidden="true"><div id="bob">
+<div id="bird" aria-hidden="true"><div id="bob"><div id="flip"><div id="bank">
 <svg viewBox="0 0 240 180">
   <defs>
     <linearGradient id="bodyG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a6a48"/><stop offset=".42" stop-color="#b3936b"/><stop offset=".58" stop-color="#e8d9bb"/><stop offset="1" stop-color="#f5ecd9"/></linearGradient>
@@ -104,13 +109,16 @@ button{font:inherit;cursor:pointer}
   <path d="M84 98 L26 86 Q18 99 26 113 L84 110 Z" fill="#7a5e42"/>
   <path d="M82 99 L27 87.5" stroke="#f4efe2" stroke-width="3.2" stroke-linecap="round"/><path d="M82 109 L27 111.5" stroke="#f4efe2" stroke-width="3.2" stroke-linecap="round"/>
   <path d="M80 102 L32 96 M80 106 L32 104" stroke="#5c4530" stroke-width="1.4"/>
-  <!-- legs + scroll -->
+  <!-- legs + envelope -->
   <g stroke="#c9a68a" stroke-width="3" stroke-linecap="round"><path d="M112 118 L114 134"/><path d="M124 118 L126 134"/></g>
-  <g id="legScroll">
-    <rect x="98" y="131" width="44" height="13" rx="6.5" fill="#f1e4c3" stroke="#b39463" stroke-width="1.5"/>
-    <ellipse cx="99" cy="137.5" rx="3" ry="6.5" fill="#d9c294" stroke="#b39463"/>
-    <rect x="117" y="130" width="6" height="15" fill="#a8323a"/>
-    <path d="M120 145 l-6 9 M120 145 l5 9" stroke="#a8323a" stroke-width="2.4" stroke-linecap="round"/>
+  <g id="legEnv">
+    <path d="M112.5 131 q6.5 3.5 14 0" stroke="#a8323a" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+    <path d="M117 133 L116 139 M122 133.5 L121 139" stroke="#a8323a" stroke-width="1.5" stroke-linecap="round"/>
+    <g transform="rotate(-5 118 149)">
+      <rect x="101" y="138" width="34" height="22" rx="2" fill="#24367a" stroke="#e1b04b" stroke-width="1.1"/>
+      <path d="M101.5 138.5 L118 151 L134.5 138.5" fill="#33498f" stroke="#e1b04b" stroke-width="1"/>
+      <circle cx="118" cy="151" r="3.8" fill="#9b2d32"/><circle cx="117" cy="150" r="1.2" fill="#c4565b"/>
+    </g>
   </g>
   <!-- body -->
   <path d="M72 102 C80 78 110 68 140 72 C160 75 168 92 160 108 C150 124 112 126 88 116 C80 112 74 108 72 102 Z" fill="url(#bodyG)"/>
@@ -131,7 +139,7 @@ button{font:inherit;cursor:pointer}
     <g stroke="#efe2c4" stroke-width="2" stroke-linecap="round" opacity=".8"><path d="M98 52 L112 76"/><path d="M90 60 L106 84"/></g>
     <path d="M121 88 C117 78 112 72 105 70 C107 80 111 88 117 94 Z" fill="#a9552f"/>
   </g>
-</svg></div></div>
+</svg></div></div></div></div>
 
 <!-- ============ LOOSE SCROLL (drops from the leg) ============ -->
 <style>
@@ -165,42 +173,31 @@ button{font:inherit;cursor:pointer}
   <p id="gateMsg" aria-live="polite"></p>
 </div>
 
-<!-- ============ UNROLLED SCROLL + ENVELOPE ============ -->
+<!-- ============ THE ENVELOPE (comes off the bird's leg) ============ -->
 <style>
-#sheet{position:fixed;left:calc(50% - min(45vw,220px));width:min(90vw,440px);height:0;z-index:8;display:none}
-#sheet .paper{position:absolute;inset:0;overflow:hidden;background:radial-gradient(circle at 30% 20%,#fbf5e4,#efe1bf 70%,#e2cd9d);box-shadow:0 20px 50px rgba(0,0,0,.5)}
-#sheet .rod{position:absolute;left:-16px;right:-16px;height:20px;border-radius:10px;background:linear-gradient(#f0dfb4,#c3a26c 55%,#7c6038);box-shadow:0 4px 10px rgba(0,0,0,.35);z-index:2}
-#sheet .rod.t{top:-10px}#sheet .rod.b{bottom:-10px}
-#sheet .in{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:28px 22px;text-align:center;color:var(--ink)}
-#sheet .in small{font-size:16px;color:#6b5a3a}
-#sheet .in h2{font-size:clamp(34px,8vw,46px);color:var(--navy)}
-.env{position:relative;width:min(100%,290px);aspect-ratio:1.55;perspective:900px;margin-top:8px}
+#envWrap{position:fixed;left:0;top:0;width:min(78vw,340px);z-index:8;display:none}
+.env{position:relative;width:100%;aspect-ratio:1.55;perspective:900px;filter:drop-shadow(0 14px 22px rgba(0,0,0,.45))}
 .env>div{position:absolute;border-radius:6px}
-.env .back{inset:0;background:linear-gradient(#e1b04b 0 4%,#1d2c62 4%)}
-.env .letter{left:7%;right:7%;top:7%;height:86%;background:var(--paper);z-index:1;display:grid;place-items:start center;padding-top:10%;font:700 26px Caveat,cursive;color:var(--navy);box-shadow:0 2px 6px rgba(0,0,0,.2)}
-.env .pocket{inset:0;z-index:2;background:#2a3e80;clip-path:polygon(0 0,50% 54%,100% 0,100% 100%,0 100%)}
+.env .back{inset:0;background:linear-gradient(#e1b04b 0 4%,#1d2c62 4%);box-shadow:inset 0 0 0 2px rgba(225,176,75,.75)}
+.env .rolled{left:14%;right:14%;top:24%;height:15%;z-index:1;border-radius:999px;background:linear-gradient(#fbf4e2,#eadbb6 45%,#c9ad7a);box-shadow:0 3px 8px rgba(0,0,0,.35)}
+.env .rolled i{position:absolute;left:46%;top:-6%;bottom:-6%;width:8%;background:#a8323a;border-radius:2px}
+.env .pocket{inset:0;z-index:2;background:#2a3e80;clip-path:polygon(0 0,50% 54%,100% 0,100% 100%,0 100%);box-shadow:inset 0 -2px 0 rgba(225,176,75,.75)}
 .env .flap{left:0;right:0;top:0;height:62%;z-index:3;background:#33498f;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:50% 0}
 #seal{position:absolute;left:50%;top:62%;width:66px;height:66px;margin:-33px 0 0 -33px;z-index:4;border:0;border-radius:50%;
   background:radial-gradient(circle at 40% 35%,#c4464b,#9b2d32 60%,#6e1d22);box-shadow:0 3px 8px rgba(0,0,0,.45),inset 0 0 0 5px rgba(0,0,0,.12);color:#f3c9b8;font:700 28px Caveat,cursive}
 #seal::after{content:"";position:absolute;inset:-8px;border-radius:50%;border:2px solid var(--lamp);animation:pulse 1.8s ease-out infinite}
 @keyframes pulse{from{opacity:.9;transform:scale(.9)}to{opacity:0;transform:scale(1.25)}}
-#sheet .hint{font-size:17px;color:#6b5a3a}
+#envHint{position:absolute;left:-20%;right:-20%;top:calc(100% + 16px);text-align:center;color:var(--cream);font-size:19px;text-shadow:0 2px 8px rgba(0,0,0,.7);opacity:0}
 </style>
-<div id="sheet" aria-hidden="true">
-  <div class="rod t"></div>
-  <div class="paper"><div class="in" id="sheetIn">
-    <small>Advance migration notice</small>
-    <h2>Flying into Forty</h2>
-    <div class="env" id="env">
-      <div class="back"></div>
-      <div class="letter" id="letter">Tess's Big Year</div>
-      <div class="pocket"></div>
-      <div class="flap" id="flap"></div>
-      <button id="seal" aria-label="Break the seal and open the invitation">40</button>
-    </div>
-    <div class="hint">Tap the wax seal to open</div>
-  </div></div>
-  <div class="rod b"></div>
+<div id="envWrap" aria-hidden="true">
+  <div class="env" id="env">
+    <div class="back"></div>
+    <div class="rolled" id="rolled"><i></i></div>
+    <div class="pocket"></div>
+    <div class="flap" id="flap"></div>
+    <button id="seal" aria-label="Break the seal and open the invitation">40</button>
+  </div>
+  <div id="envHint">Tap the wax seal to open</div>
 </div>
 
 <!-- ============ THE NOTE: invitation, homework, RSVP ============ -->
@@ -370,8 +367,8 @@ const BIRDS = ['Barn Owl', "Anna's Hummingbird", 'Night Heron', 'Vesper Sparrow'
 const $ = s => document.querySelector(s);
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const store = {get:k=>{try{return localStorage.getItem(k)}catch(e){return null}}, set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
-const bird=$('#bird'), bob=$('#bob'), legScroll=$('#legScroll'), loose=$('#loose'), gate=$('#gate'), veil=$('#veil'), sheet=$('#sheet'), note=$('#note'), card=$('#card'), done=$('#done'), skip=$('#skip'), caption=$('#caption'), form=$('#rsvp');
-let state='intro', unlocked=store.get('ff40_unlocked')==='1', tl=null, skipTo=null, last=null;
+const bird=$('#bird'), bob=$('#bob'), flip=$('#flip'), bank=$('#bank'), legEnv=$('#legEnv'), perched=$('#perched'), loose=$('#loose'), envWrap=$('#envWrap'), gate=$('#gate'), veil=$('#veil'), note=$('#note'), card=$('#card'), done=$('#done'), skip=$('#skip'), caption=$('#caption'), form=$('#rsvp');
+let state='intro', unlocked=store.get('ff40_unlocked')==='1', tl=null, tl2=null, skipTo=null, last=null, facing=1;
 try{last=JSON.parse(store.get('ff40_rsvp')||'null')}catch(e){}
 const T = n => reduce ? 0 : n;
 const LW=96, LH=28;
@@ -381,93 +378,134 @@ $('#stars').innerHTML = Array.from({length:70},()=>`<i class="star" style="left:
 $('#water').innerHTML = Array.from({length:46},(_, i)=>{const left=i<26?Math.random()*52:58+Math.random()*40;return `<i class="glint" style="left:${left}%;top:${(4+Math.random()*80).toFixed(1)}%;width:${(4+Math.random()*16).toFixed(0)}px;animation-delay:${(Math.random()*2.4).toFixed(2)}s"></i>`}).join('');
 $('#birdOpts').innerHTML = BIRDS.map((b,i)=>`<label class="opt"><input type="radio" name="bird" id="bird${i}" value="${b}"><span>${b}</span></label>`).join('');
 
-/* ---------- geometry ---------- */
+/* ---------- geometry (all bird positions are the bird's centre + its scale) ---------- */
 function geo(){
   const vw=innerWidth, vh=innerHeight, tall=vh>vw*1.1, bw=bird.offsetWidth, bh=bird.offsetHeight;
-  const cx=vw/2, cy=tall?vh*.2:vh*.27;
-  return {vw,vh,tall,bw,bh,cx,cy,restY:cy+bh*.48+(tall?30:40)};
+  return {vw,vh,tall,bw,bh,cx:vw/2,cy:tall?vh*.2:vh*.27};
 }
-const at=(cx,cy,scale)=>{const g=geo();return {x:cx-g.bw/2,y:cy-g.bh/2,scale}};
-const perch=()=>{const g=geo();return at(g.vw*(g.tall?.2:.13),g.vh*(g.tall?.11:.14),g.tall?.4:.45)};
-const hover=()=>{const g=geo();return at(g.cx,g.cy,1)};
-const sheetBox=()=>{const g=geo(),H=Math.min(g.vh*.8,560);return {H,top:Math.max(16,(g.vh-H)/2)}};
+const restC=()=>{const g=geo();return {x:g.vw/2,y:g.tall?g.vh*.5:g.vh*.56}};   // where the envelope rests
+function landT(){   // bird placement that lines up with the perched sparrow on the branch
+  const r=perched.getBoundingClientRect(), k=r.width/408, g=geo(), u=266*k/165;
+  return {x:r.left+211*k-19.5*u, y:r.top+135*k-10*u, s:u*240/g.bw};
+}
+function center(){const g=geo();return {x:gsap.getProperty(bird,'x')+g.bw/2,y:gsap.getProperty(bird,'y')+g.bh/2,s:gsap.getProperty(bird,'scale')}}
+function place(p){const g=geo();gsap.set(bird,{x:p.x-g.bw/2,y:p.y-g.bh/2,scale:p.s})}
+function setFace(d,instant){if(d===facing)return;facing=d;gsap.to(flip,{scaleX:d,duration:instant?0:T(.22),ease:'power2.out'})}
+
+/* ---------- smooth flight: a Catmull-Rom curve through the waypoints, travelled at an even pace ---------- */
+function cr(a,b,c,d,u){const f=k=>.5*(2*b[k]+(-a[k]+c[k])*u+(2*a[k]-5*b[k]+4*c[k]-d[k])*u*u+(-a[k]+3*b[k]-3*c[k]+d[k])*u*u*u);return {x:f('x'),y:f('y'),s:Math.max(.01,f('s'))}}
+function curve(P){
+  const S=[], n=P.length-1, bw=bird.offsetWidth;
+  for(let i=0;i<n;i++){const p0=P[Math.max(0,i-1)],p1=P[i],p2=P[i+1],p3=P[Math.min(n,i+2)];for(let k=0;k<48;k++)S.push(cr(p0,p1,p2,p3,k/48))}
+  S.push({x:P[n].x,y:P[n].y,s:P[n].s});
+  const L=[0];for(let i=1;i<S.length;i++){const a=S[i-1],b=S[i];L.push(L[i-1]+Math.hypot(b.x-a.x,b.y-a.y,(b.s-a.s)*bw*.6))}
+  return {S,L,len:L[L.length-1]||1};
+}
+function along(c,t){
+  const d=t*c.len,L=c.L;let lo=0,hi=L.length-1;
+  while(hi-lo>1){const m=(lo+hi)>>1;if(L[m]<d)lo=m;else hi=m}
+  const u=(d-L[lo])/((L[hi]-L[lo])||1),a=c.S[lo],b=c.S[hi];
+  return {x:a.x+(b.x-a.x)*u,y:a.y+(b.y-a.y)*u,s:a.s+(b.s-a.s)*u};
+}
+function fly(waypoints,dur,ease='sine.inOut'){
+  const o={t:0};let c,prev;
+  return gsap.to(o,{t:1,duration:T(dur),ease,
+    onStart(){c=curve([center(),...waypoints()]);prev=along(c,0)},
+    onUpdate(){
+      if(!c) return;                                   // rendered before it starts (timeline set-up): nothing to do yet
+      const p=along(c,o.t),vx=p.x-prev.x,vy=p.y-prev.y;
+      place(p);
+      if(Math.abs(vx)>.8) setFace(vx>0?1:-1);                       // face the way it's flying
+      if(Math.hypot(vx,vy)>.4) gsap.set(bank,{rotation:Math.max(-16,Math.min(16,Math.atan2(vy,Math.abs(vx))*57.3*.45))});  // tilt into climbs and dives
+      prev=p;
+    },
+    onComplete(){gsap.to(bank,{rotation:0,duration:T(.4)})}});
+}
 
 /* ---------- wings + hovering ---------- */
 const flap = gsap.timeline({repeat:-1,yoyo:true,defaults:{duration:.13,ease:'sine.inOut'}})
   .fromTo('#wingNear',{rotation:-16,svgOrigin:'122 88'},{rotation:80,svgOrigin:'122 88'},0)
   .fromTo('#wingFar',{rotation:-8,svgOrigin:'118 84'},{rotation:62,svgOrigin:'118 84'},0);
-if(reduce) flap.pause(.1); else gsap.to(bob,{y:-9,duration:1.1,repeat:-1,yoyo:true,ease:'sine.inOut'});
+if(reduce) flap.pause(.1); else gsap.to(bob,{y:-8,duration:1.1,repeat:-1,yoyo:true,ease:'sine.inOut'});
+
+/* ---------- perching on the branch ---------- */
+function land(){   // swoop past the branch, turn, and settle on it facing left like the flier
+  return gsap.timeline()
+    .add(fly(()=>{const t=landT(),c=center(),k=geo().bw*t.s/240;   // k = pixels per drawing unit at perch size
+      return [
+      {x:(c.x+t.x)/2,y:Math.min(c.y,t.y)-60*k,s:(c.s+t.s)/2},
+      {x:t.x-10*k,y:t.y-150*k,s:t.s*1.1},     // up above the branch
+      {x:t.x+45*k,y:t.y-60*k,s:t.s*1.04},     // drift past to the right...
+      t]},2.3,'sine.inOut'))                   // ...and settle back onto it, turning to face left
+    .to(perched,{opacity:1,duration:T(.3)})
+    .to(bird,{opacity:0,duration:T(.25)},'<');
+}
+function perchNow(){gsap.set(bird,{opacity:0});gsap.set(perched,{opacity:1});gsap.set(bank,{rotation:0})}
+function takeOff(){gsap.set(bank,{rotation:0});setFace(-1,true);place(landT());gsap.set(bird,{opacity:1});gsap.set(perched,{opacity:0})}
 
 /* ---------- skip button: jumps to the end of whatever is animating ---------- */
 function canSkip(label,fn){skipTo=fn;skip.textContent=label;skip.hidden=!fn}
-skip.addEventListener('click',()=>{const f=skipTo;if(!f)return;if(tl)tl.kill();gsap.killTweensOf([bird,loose,sheet,caption,card,note]);canSkip('',null);f()});
+skip.addEventListener('click',()=>{const f=skipTo;if(!f)return;if(tl)tl.kill();if(tl2)tl2.kill();gsap.killTweensOf([bird,loose,envWrap,caption,card,note,perched]);canSkip('',null);f()});
 
-/* ---------- the sparrow flies in carrying the scroll, then drops it ---------- */
+/* ---------- the sparrow flies in with the envelope tied to its leg ---------- */
 function flyIn(then,speed=1){
   state='flying';
   const g=geo();
-  legScroll.style.visibility='visible';
-  gsap.set(loose,{display:'none'});
-  gsap.set(bird,{...at(g.vw*.08,g.vh*.12,.04),opacity:0});
-  if(reduce){gsap.set(bird,hover());gsap.to(bird,{opacity:1,duration:.4,onComplete:()=>drop(then)});return}
-  tl=gsap.timeline({onComplete:()=>drop(then)})
-    .to(bird,{opacity:1,duration:.5},0)
-    .to(bird,{keyframes:[
-      {...at(g.vw*.22,g.vh*.08,.14),duration:1.5*speed,ease:'sine.inOut'},
-      {...at(g.vw*.36,g.vh*.16,.38),duration:1.3*speed,ease:'sine.inOut'},
-      {...at(g.cx,g.cy,1),duration:1.4*speed,ease:'power2.out'}]},0);
-}
-function drop(then){
-  state='drop';
-  const r=legScroll.getBoundingClientRect(), g=geo();
-  legScroll.style.visibility='hidden';
-  gsap.set(loose,{display:'block',x:r.left+r.width/2-LW/2,y:r.top+r.height/2-LH/2,scale:r.width/LW,rotation:0,opacity:1});
+  legEnv.style.visibility='visible';
+  gsap.set([envWrap,loose],{display:'none'});
+  gsap.set(perched,{opacity:0}); gsap.set(bank,{rotation:0}); setFace(1,true);
+  place({x:g.vw*.05,y:g.vh*.1,s:.04}); gsap.set(bird,{opacity:0});
   tl=gsap.timeline({onComplete:then})
-    .to(loose,{x:g.cx-LW/2,y:g.restY-LH/2,scale:1,rotation:-6,duration:T(1),ease:'bounce.out',delay:T(.3)})
-    .to(bird,{...perch(),duration:T(1.2),ease:'power2.inOut'},T(.6));
+    .to(bird,{opacity:1,duration:T(.5)},0)
+    .add(fly(()=>{const g=geo();return [{x:g.vw*.2,y:g.vh*.05,s:.13},{x:g.vw*.38,y:g.vh*.09,s:.38},{x:g.cx,y:g.cy,s:1}]},4.2*speed,'power1.inOut'),0);
 }
 
-/* ---------- 1. first visit: scroll unrolls to the sealed envelope ---------- */
-function intro(){
-  canSkip(unlocked?'Skip to invitation':'Skip intro',showEnvelopeNow);
-  gsap.to(caption,{opacity:1,duration:T(1)});
-  flyIn(unrollEnvelope);
-}
-function resetEnvelope(){
-  gsap.set(['#flap','#letter','#seal','#sheetIn h2','#sheetIn small','#sheetIn .hint'],{clearProps:'all'});
-  $('#sheetIn').style.height=sheetBox().H+'px';
-}
-function unrollEnvelope(){
-  state='unroll';
+/* ---------- the envelope comes off the leg and floats down; the bird goes to its branch ---------- */
+function resetEnvelope(){gsap.set(['#flap','#seal','#rolled','#envHint'],{clearProps:'all'})}
+function release(next,speed=1){
+  state='release';
   gsap.to(caption,{opacity:0,duration:T(.6)});
+  const r=legEnv.getBoundingClientRect();
+  legEnv.style.visibility='hidden';
   resetEnvelope();
-  const g=geo(), {H,top}=sheetBox(), W=sheet.offsetWidth||Math.min(g.vw*.9,440);
-  gsap.set(sheet,{display:'block',top,height:0,opacity:1,scale:1});
-  tl=gsap.timeline({onComplete:envelopeReady})
-    .to(loose,{x:g.vw/2-LW/2,y:top-14,rotation:0,scaleX:(W+32)/LW,scaleY:.75,duration:T(.8),ease:'power2.inOut'})
-    .set(loose,{display:'none'})
-    .to(sheet,{height:H,duration:T(1.2),ease:'power2.out'});
+  gsap.set(envWrap,{display:'block'});
+  gsap.set(envWrap,{xPercent:-50,yPercent:-50,x:r.left+r.width/2,y:r.top+r.height/2,scale:r.width/envWrap.offsetWidth,rotation:-5,opacity:1});
+  const R=restC();
+  tl=gsap.timeline()
+    .to(envWrap,{y:'+=8',duration:T(.3),ease:'power1.out'})                       // the twine slips loose
+    .to(envWrap,{x:R.x,y:R.y,scale:1,duration:T(1.8*speed),ease:'power2.inOut'})
+    .to(envWrap,{keyframes:[{rotation:7},{rotation:-4},{rotation:2},{rotation:0}],duration:T(1.8*speed),ease:'sine.inOut'},'<')
+    .add(()=>{if(next==='wait')envelopeReady();else openEnvelope(next)})
+    .add(land(),T(.6*speed));
 }
-function showEnvelopeNow(){
-  gsap.set(caption,{opacity:0});
-  legScroll.style.visibility='hidden'; gsap.set(loose,{display:'none'});
-  gsap.set(bird,{...perch(),opacity:1});
-  resetEnvelope();
-  const {H,top}=sheetBox();
-  gsap.set(sheet,{display:'block',top,height:H,opacity:1,scale:1});
-  envelopeReady();
+function envelopeReady(){
+  state='envelope'; canSkip('',null);
+  envWrap.setAttribute('aria-hidden','false');
+  gsap.to('#envHint',{opacity:1,duration:T(.5)});
+  $('#seal').focus({preventScroll:true});
 }
-function envelopeReady(){state='envelope';canSkip('',null);sheet.setAttribute('aria-hidden','false');$('#seal').focus({preventScroll:true})}
 
-/* ---------- 2. tap the seal: password (first time only) ---------- */
+/* ---------- 1. first visit ---------- */
+function intro(){
+  canSkip(unlocked?'Skip to invitation':'Skip intro',()=>{
+    gsap.set(caption,{opacity:0}); legEnv.style.visibility='hidden'; gsap.set(loose,{display:'none'});
+    perchNow(); resetEnvelope();
+    const R=restC(); gsap.set(envWrap,{display:'block',xPercent:-50,yPercent:-50,x:R.x,y:R.y,scale:1,rotation:0,opacity:1});
+    envelopeReady();
+  });
+  gsap.to(caption,{opacity:1,duration:T(1)});
+  flyIn(()=>release('wait'));
+}
+
+/* ---------- 2. tap the seal: password (first time only), then it opens ---------- */
 $('#seal').addEventListener('click',()=>{
-  if(state==='unroll'&&tl) tl.progress(1);          // tapped while still unrolling: finish it now
+  if(state==='release'&&tl) tl.progress(1);          // tapped while it was still floating down
   if(state!=='envelope') return;
-  if(unlocked) openEnvelope(); else showGate();
+  if(unlocked) openEnvelope('invite'); else showGate();
 });
 function showGate(){
   state='gate';
-  gsap.set([veil,gate],{autoAlpha:1});           // visible right away so the keyboard can open
+  gsap.set([veil,gate],{autoAlpha:1});           // visible right away so the phone keyboard can open
   if(!reduce) gsap.from(gate,{y:-14,duration:.4});
   $('#pw').value=''; $('#gateMsg').textContent='';
   $('#pw').focus();
@@ -477,21 +515,27 @@ veil.addEventListener('click',()=>{if(state==='gate'){hideGate();state='envelope
 $('#gateForm').addEventListener('submit',e=>{
   e.preventDefault();
   if($('#pw').value.replace(/\s+/g,'').toLowerCase()===PASSWORD.replace(/\s+/g,'').toLowerCase()){
-    unlocked=true; store.set('ff40_unlocked','1'); $('#pw').blur(); hideGate(); openEnvelope();
+    unlocked=true; store.set('ff40_unlocked','1'); $('#pw').blur(); hideGate(); openEnvelope('invite');
   } else {
     $('#gateMsg').textContent="Hmm, that's not the right call. Try again.";
-    if(!reduce) gsap.fromTo('#seal',{rotation:0},{keyframes:[{rotation:10},{rotation:-10},{rotation:6},{rotation:0}],duration:.45});
+    if(!reduce) gsap.fromTo(envWrap,{rotation:0},{keyframes:[{rotation:4},{rotation:-4},{rotation:2},{rotation:0}],duration:.45});
   }
 });
-function openEnvelope(){
-  state='opening';
-  tl=gsap.timeline({onComplete:()=>openNote('invite','envelope')})
+// seal breaks, flap opens, the rolled scroll rises out and unrolls into the note
+function openEnvelope(mode){
+  state='opening'; canSkip('',null);
+  tl=gsap.timeline()
     .to('#seal',{scale:1.4,opacity:0,duration:T(.35)})
-    .to(['#sheetIn h2','#sheetIn small','#sheetIn .hint'],{opacity:0,duration:T(.35)},0)
+    .to('#envHint',{opacity:0,duration:T(.3)},0)
     .to('#flap',{rotationX:180,duration:T(.6),ease:'power2.inOut'})
-    .set('#flap',{zIndex:0},T(.65))
-    .to('#letter',{yPercent:-42,duration:T(.7),ease:'power2.out'})
-    .to({},{duration:T(.25)});
+    .set('#flap',{zIndex:0},'-=.3')
+    .to('#rolled',{yPercent:-260,duration:T(.7),ease:'power2.out'})
+    .add(()=>{const r=$('#rolled').getBoundingClientRect();
+      gsap.set(loose,{display:'block',x:r.left+r.width/2-LW/2,y:r.top+r.height/2-LH/2,scaleX:r.width/LW,scaleY:r.height/LH,rotation:0,opacity:1});
+      gsap.set('#rolled',{opacity:0})})
+    .to(envWrap,{y:'+=60',opacity:0,duration:T(.6),ease:'power1.in'})
+    .to(loose,{x:()=>geo().vw/2-LW/2,y:()=>Math.max(16,geo().vh*.04),scaleX:()=>Math.min(geo().vw*.9,680)/LW,scaleY:.75,duration:T(.8),ease:'power2.inOut'},'<')
+    .add(()=>{gsap.set([loose,envWrap],{display:'none'});envWrap.setAttribute('aria-hidden','true');openNote(mode,'unroll')});
 }
 
 /* ---------- 3. the note, in one of three modes ---------- */
@@ -502,14 +546,10 @@ function openNote(mode,how){
   $('#send').textContent = mode==='change' ? 'Send my changes' : 'Roll it up & send it back';
   $('#formMsg').textContent='';
   if(mode==='change') prefill();
-  if(sheet.style.display!=='none') gsap.to(sheet,{opacity:0,scale:.96,duration:T(how==='envelope'?.4:0),onComplete:()=>{sheet.style.display='none';sheet.setAttribute('aria-hidden','true')}});
   gsap.set(card,{clearProps:'transform'});
   note.scrollTop=0;
   gsap.fromTo(note,{autoAlpha:0},{autoAlpha:1,duration:T(how==='instant'?.2:.5)});
-  if(!reduce){
-    if(how==='envelope') gsap.fromTo(card,{y:80,scale:.85},{y:0,scale:1,duration:.7,ease:'back.out(1.4)'});
-    if(how==='unroll') gsap.fromTo(card,{scaleY:.03,transformOrigin:'50% 0%'},{scaleY:1,duration:.9,ease:'power2.out',clearProps:'transform'});
-  }
+  if(!reduce&&how==='unroll') gsap.fromTo(card,{scaleY:.03,transformOrigin:'50% 0%'},{scaleY:1,duration:.9,ease:'power2.out',clearProps:'transform'});
   setTimeout(()=>{const h=[...card.querySelectorAll('[data-focus]')].find(x=>x.offsetParent);h&&h.focus({preventScroll:true})},60);
 }
 $('#toChange').addEventListener('click',()=>{card.dataset.mode='change';prefill();$('#send').textContent='Send my changes';note.scrollTo({top:0,behavior:reduce?'auto':'smooth'})});
@@ -559,24 +599,34 @@ form.addEventListener('submit',e=>{
   sendOff();
 });
 
-/* ---------- 4. roll it up, back on the bird, fly away ---------- */
+/* ---------- 4. roll it up, seal it in the envelope, the bird collects it and flies off ---------- */
 function sendOff(){
   state='send'; canSkip('',null);
-  const g=geo();
+  const g=geo(), R=restC();
   const originY=Math.max(0,note.scrollTop-card.offsetTop+60);
   const lineY=Math.max(40,card.getBoundingClientRect().top+originY);
-  const moon=$('#moon').getBoundingClientRect();
-  const leg=k=>()=>{const r=legScroll.getBoundingClientRect();return k==='x'?r.left+r.width/2-LW/2:k==='y'?r.top+r.height/2-LH/2:r.width/LW};
+  resetEnvelope();
+  gsap.set('#flap',{rotationX:180,zIndex:0}); gsap.set('#seal',{scale:0,opacity:0}); gsap.set('#rolled',{yPercent:-260,opacity:0});
+  const rr=k=>()=>{const r=$('#rolled').getBoundingClientRect();return {x:r.left+r.width/2-LW/2,y:r.top+r.height/2-LH/2,sx:r.width/LW,sy:r.height/LH}[k]};
+  const lr=k=>()=>{const r=legEnv.getBoundingClientRect();return {x:r.left+r.width/2,y:r.top+r.height/2,s:r.width/envWrap.offsetWidth}[k]};
   tl=gsap.timeline({onComplete:showDone})
     .to(card,{scaleY:.02,transformOrigin:`50% ${originY}px`,duration:T(.9),ease:'power2.in'})
     .set(loose,{display:'block',x:g.cx-LW/2,y:lineY-LH/2,scaleX:Math.min(g.vw*.9,680)/LW,scaleY:.8,rotation:0,opacity:1})
     .set(note,{autoAlpha:0})
-    .to(loose,{scaleX:1,scaleY:1,duration:T(.6),ease:'power2.inOut'})
-    .to(bird,{...hover(),opacity:1,duration:T(1.1),ease:'power2.inOut'},'<')
-    .to(loose,{x:leg('x'),y:leg('y'),scale:leg('s'),duration:T(.8),ease:'power2.inOut'})
-    .add(()=>{legScroll.style.visibility='visible';gsap.set(loose,{display:'none'})})
-    .to({},{duration:T(.4)})
-    .to(bird,{x:moon.left+moon.width/2-g.bw/2,y:moon.top+moon.height/2-g.bh/2,scale:.03,duration:T(2.4),ease:'power1.in'})
+    .set(envWrap,{display:'block',xPercent:-50,yPercent:-50,x:R.x,y:R.y+30,scale:1,rotation:0,opacity:0})
+    .to(envWrap,{opacity:1,y:R.y,duration:T(.5)})
+    .to(loose,{x:rr('x'),y:rr('y'),scaleX:rr('sx'),scaleY:rr('sy'),duration:T(.8),ease:'power2.inOut'},'<')
+    .set(loose,{display:'none'}).set('#rolled',{opacity:1})
+    .to('#rolled',{yPercent:0,duration:T(.5),ease:'power2.in'})
+    .set('#flap',{zIndex:3})
+    .to('#flap',{rotationX:0,duration:T(.5),ease:'power2.inOut'})
+    .to('#seal',{scale:1,opacity:1,duration:T(.35),ease:'back.out(2)'})
+    .add(takeOff)
+    .add(fly(()=>{const g=geo(),R=restC();return [{x:g.vw*.62,y:R.y-g.bh*.95,s:.8},{x:R.x,y:R.y-g.bh*.58,s:1}]},1.7))
+    .to(envWrap,{x:lr('x'),y:lr('y'),scale:lr('s'),rotation:-5,duration:T(.7),ease:'power2.inOut'})
+    .add(()=>{gsap.set(envWrap,{display:'none'});legEnv.style.visibility='visible'})
+    .to({},{duration:T(.3)})
+    .add(fly(()=>{const m=$('#moon').getBoundingClientRect(),g=geo();return [{x:g.vw*.66,y:g.vh*.22,s:.5},{x:m.left+m.width/2,y:m.top+m.height/2,s:.03}]},2.4,'power1.in'))
     .to(bird,{opacity:0,duration:T(.5)},'-=.5');
 }
 function showDone(){
@@ -585,27 +635,28 @@ function showDone(){
   $('#doneP').textContent = !last ? 'Further field notes to follow.' : yes ? 'See you in Oakland on February 26. Further field notes to follow.' : 'The flock will miss you. Thanks for letting us know.';
   gsap.fromTo(done,{autoAlpha:0,y:16},{autoAlpha:1,y:0,duration:T(.6)});
   $('#changeBtn').focus({preventScroll:true});
+  // message delivered: the sparrow comes home to its branch
+  const g=geo();
+  legEnv.style.visibility='hidden'; setFace(-1,true); gsap.set(bank,{rotation:0});
+  place({x:g.vw+40,y:g.vh*.18,s:.3}); gsap.set(bird,{opacity:1});
+  tl2=gsap.timeline({delay:T(.6)}).add(land());
 }
 
-/* ---------- 5. come back: the bird returns with the scroll ---------- */
+/* ---------- 5. come back: the bird leaves its branch, fetches the envelope and returns ---------- */
 function bringBack(mode){
   gsap.to(done,{autoAlpha:0,duration:T(.3)});
-  canSkip('Skip',()=>{gsap.set(bird,{...perch(),opacity:1});legScroll.style.visibility='hidden';gsap.set(loose,{display:'none'});openNote(mode,'instant')});
-  flyIn(()=>unrollNote(mode),.55);
-}
-function unrollNote(mode){
-  const g=geo();
-  tl=gsap.timeline({onComplete:()=>openNote(mode,'unroll')})
-    .to(loose,{x:g.vw/2-LW/2,y:Math.max(16,g.vh*.04),rotation:0,scaleX:Math.min(g.vw*.9,680)/LW,scaleY:.75,duration:T(.8),ease:'power2.inOut'})
-    .set(loose,{display:'none'});
+  if(tl2) tl2.kill();
+  canSkip('Skip',()=>{perchNow();legEnv.style.visibility='hidden';gsap.set([envWrap,loose],{display:'none'});openNote(mode,'instant')});
+  if(gsap.getProperty(perched,'opacity')>.5) takeOff();
+  tl=gsap.timeline({onComplete:()=>flyIn(()=>release(mode,.6),.6)})
+    .add(fly(()=>{const g=geo();return [{x:g.vw*.55,y:g.vh*.14,s:.4},{x:-60,y:g.vh*.04,s:.12}]},1.5,'power1.in'));
 }
 $('#changeBtn').addEventListener('click',()=>bringBack('change'));
 $('#reviewBtn').addEventListener('click',()=>bringBack('review'));
 
 /* ---------- keep things placed on rotate / resize ---------- */
 addEventListener('resize',()=>{
-  if(['envelope','gate','opening','note','done'].includes(state)) gsap.set(bird,perch());
-  if(state==='envelope'||state==='gate'){const {H,top}=sheetBox();$('#sheetIn').style.height=H+'px';gsap.set(sheet,{top,height:H})}
+  if(state==='envelope'||state==='gate'){const R=restC();gsap.set(envWrap,{x:R.x,y:R.y})}
 });
 
 intro();
