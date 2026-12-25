@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Flying into Forty</title>
-<meta name="claude:search" content="An animated birthday invitation website with a watercolor night scene of a lake, a city skyline, a colonnaded pavilion, a night heron on a rock and rippling light reflections. A sparrow flies in with a small envelope tied to its leg, drops it, and lands on a branch; tapping the wax seal asks for a password, then a scroll rises from the envelope and unrolls into a note holding the event details, party homework and an RSVP form. On sending, the note rolls back up and the bird flies away, returning later to show the flier or to change the RSVP. Similar to a Paperless Post style digital invitation.">
+<meta name="claude:search" content="An animated birthday invitation website with a watercolor night scene of a lake, a city skyline, a colonnaded pavilion, a night heron on a rock and rippling light reflections. A watercolor sparrow glides in with a small envelope tied to its leg, drops it in passing, and settles on a branch; tapping the wax seal asks for a password, then a scroll rises from the envelope and unrolls into a note holding the event details, party homework and an RSVP form. On sending, the note rolls back up and the bird flies away, returning later to show the flier or to change the RSVP. Similar to a Paperless Post style digital invitation.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
@@ -54,55 +54,34 @@ button{font:inherit;cursor:pointer}
   <div id="caption">An urgent message, carried by sparrow<b>Advance migration notice</b></div>
 </div>
 
-<!-- ============ THE COURIER: Vesper Sparrow ============ -->
+<!-- ============ THE COURIER: Vesper Sparrow, the flier's painting with spread wings ============ -->
 <style>
-#bird{position:fixed;left:0;top:0;width:clamp(150px,30vw,280px);aspect-ratio:240/180;z-index:5;opacity:0;will-change:transform;pointer-events:none}
-#bob,#flip,#bank{width:100%;height:100%}
-#bird svg{width:100%;height:100%;overflow:visible;display:block;filter:drop-shadow(0 8px 14px rgba(0,0,0,.35))}
+/* the bird is laid out on the same 408x398 canvas as the perched sparrow, so landing lines up exactly */
+#bird{position:fixed;left:0;top:0;width:clamp(170px,28vw,300px);aspect-ratio:408/398;z-index:5;opacity:0;will-change:transform;pointer-events:none}
+#flip,#bank,#pitch{position:absolute;inset:0}
+#pitch{transform-origin:51.72% 33.92%}
+#pitch img,#pitch svg{position:absolute;display:block}
+#body,#legsImg,#legSvg{inset:0;width:100%;height:100%}
+#legSvg{overflow:visible}
+#wingNear,#wingFar{width:78.43%;transform-origin:10.625% 88.89%}
+#wingNear{left:40.69%;top:-35.68%}
+#wingFar{left:43.14%;top:-36.68%}
 </style>
-<div id="bird" aria-hidden="true"><div id="bob"><div id="flip"><div id="bank">
-<svg viewBox="0 0 240 180">
-  <defs>
-    <linearGradient id="bodyG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a6a48"/><stop offset=".42" stop-color="#b3936b"/><stop offset=".58" stop-color="#e8d9bb"/><stop offset="1" stop-color="#f5ecd9"/></linearGradient>
-    <linearGradient id="wingG" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#9a7a55"/><stop offset="1" stop-color="#5e4630"/></linearGradient>
-  </defs>
-  <!-- far wing -->
-  <g id="wingFar"><path d="M118 84 C110 52 94 30 66 16 C76 34 80 48 84 60 C76 56 66 54 58 55 C74 68 92 80 104 96 Z" fill="#6a5038"/></g>
-  <!-- tail with the Vesper's white outer feathers -->
-  <path d="M84 98 L26 86 Q18 99 26 113 L84 110 Z" fill="#7a5e42"/>
-  <path d="M82 99 L27 87.5" stroke="#f4efe2" stroke-width="3.2" stroke-linecap="round"/><path d="M82 109 L27 111.5" stroke="#f4efe2" stroke-width="3.2" stroke-linecap="round"/>
-  <path d="M80 102 L32 96 M80 106 L32 104" stroke="#5c4530" stroke-width="1.4"/>
-  <!-- legs + envelope -->
-  <g stroke="#c9a68a" stroke-width="3" stroke-linecap="round"><path d="M112 118 L114 134"/><path d="M124 118 L126 134"/></g>
-  <g id="legEnv">
-    <path d="M112.5 131 q6.5 3.5 14 0" stroke="#a8323a" stroke-width="2.2" fill="none" stroke-linecap="round"/>
-    <path d="M117 133 L116 139 M122 133.5 L121 139" stroke="#a8323a" stroke-width="1.5" stroke-linecap="round"/>
-    <g transform="rotate(-5 118 149)">
-      <rect x="101" y="138" width="34" height="22" rx="2" fill="#24367a" stroke="#e1b04b" stroke-width="1.1"/>
-      <path d="M101.5 138.5 L118 151 L134.5 138.5" fill="#33498f" stroke="#e1b04b" stroke-width="1"/>
-      <circle cx="118" cy="151" r="3.8" fill="#9b2d32"/><circle cx="117" cy="150" r="1.2" fill="#c4565b"/>
+<div id="bird" aria-hidden="true"><div id="flip"><div id="bank"><div id="pitch">
+  <img id="wingFar" src="wing-far.webp" alt="">
+  <img id="legsImg" src="fly-legs.webp" alt="">
+  <img id="body" src="fly-body.webp" alt="">
+  <svg id="legSvg" viewBox="0 0 408 398"><g id="legs">
+    <!-- the envelope hangs on red twine from the sparrow's feet (rotated to hang straight down in flight) -->
+    <g id="legEnv" transform="rotate(38 158 238)">
+      <path d="M150 236 q8 6 17 0 M158 239 L158 256" stroke="#a8323a" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+      <rect x="129" y="255" width="58" height="38" rx="3" fill="#24367a" stroke="#e1b04b" stroke-width="1.8"/>
+      <path d="M130 256 L158 277 L186 256" fill="#33498f" stroke="#e1b04b" stroke-width="1.6"/>
+      <circle cx="158" cy="277" r="6.5" fill="#9b2d32"/><circle cx="156" cy="275" r="2" fill="#c4565b"/>
     </g>
-  </g>
-  <!-- body -->
-  <path d="M72 102 C80 78 110 68 140 72 C160 75 168 92 160 108 C150 124 112 126 88 116 C80 112 74 108 72 102 Z" fill="url(#bodyG)"/>
-  <g stroke="#5f442c" stroke-width="2.2" stroke-linecap="round"><path d="M128 98 l3 6"/><path d="M138 96 l2 6"/><path d="M146 100 l2 6"/><path d="M122 106 l3 6"/><path d="M134 106 l2 6"/><path d="M144 110 l1 5"/><path d="M112 108 l3 5"/><path d="M152 104 l1 5"/><path d="M104 104 l3 5"/></g>
-  <g stroke="#5f442c" stroke-width="2" stroke-linecap="round" opacity=".8"><path d="M96 86 l10 -2"/><path d="M110 80 l10 -1"/><path d="M124 78 l9 0"/><path d="M90 94 l9 -2"/></g>
-  <!-- head -->
-  <circle cx="150" cy="74" r="19" fill="#a68560"/>
-  <ellipse cx="157" cy="81" rx="11" ry="9" fill="#ecdec2"/>
-  <path d="M145 75 Q153 70 161 77 Q157 87 148 84 Z" fill="#8a6a49" stroke="#5a4029" stroke-width="1.4"/>
-  <g stroke="#5a4029" stroke-width="1.8" stroke-linecap="round"><path d="M140 62 l6 -3"/><path d="M148 58 l6 -1"/><path d="M137 70 l5 -3"/></g>
-  <path d="M165 85 Q160 93 151 96" stroke="#5a4029" stroke-width="2" fill="none" stroke-linecap="round"/>
-  <circle cx="160" cy="69" r="5.2" fill="#f8f2e4"/><circle cx="160.5" cy="69" r="3.2" fill="#1b1816"/><circle cx="161.6" cy="67.8" r="1" fill="#fff"/>
-  <path d="M167 71 L183 76.5 L167 82 Z" fill="#cfae92" stroke="#8e6f57" stroke-width="1"/><path d="M167 76.5 L183 76.5" stroke="#8e6f57" stroke-width="1"/>
-  <!-- near wing: streaked, with the chestnut shoulder patch -->
-  <g id="wingNear">
-    <path d="M122 88 C114 56 98 32 68 16 C74 28 78 40 82 52 C72 46 62 44 54 44 C70 60 86 78 100 98 Z" fill="url(#wingG)" stroke="#4e3a27" stroke-width="1.2"/>
-    <g stroke="#3f2f20" stroke-width="1.5" stroke-linecap="round" opacity=".85"><path d="M76 26 L96 58"/><path d="M68 48 L96 76"/><path d="M84 36 L104 66"/><path d="M62 50 L90 80"/></g>
-    <g stroke="#efe2c4" stroke-width="2" stroke-linecap="round" opacity=".8"><path d="M98 52 L112 76"/><path d="M90 60 L106 84"/></g>
-    <path d="M121 88 C117 78 112 72 105 70 C107 80 111 88 117 94 Z" fill="#a9552f"/>
-  </g>
-</svg></div></div></div></div>
+  </g></svg>
+  <img id="wingNear" src="wing.webp" alt="">
+</div></div></div></div>
 
 <!-- ============ LOOSE SCROLL (drops from the leg) ============ -->
 <style>
@@ -330,8 +309,8 @@ const BIRDS = ['Barn Owl', "Anna's Hummingbird", 'Night Heron', 'Vesper Sparrow'
 const $ = s => document.querySelector(s);
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const store = {get:k=>{try{return localStorage.getItem(k)}catch(e){return null}}, set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
-const bird=$('#bird'), bob=$('#bob'), flip=$('#flip'), bank=$('#bank'), legEnv=$('#legEnv'), perched=$('#perched'), loose=$('#loose'), envWrap=$('#envWrap'), gate=$('#gate'), veil=$('#veil'), note=$('#note'), card=$('#card'), done=$('#done'), skip=$('#skip'), caption=$('#caption'), form=$('#rsvp');
-let state='intro', unlocked=store.get('ff40_unlocked')==='1', tl=null, tl2=null, skipTo=null, last=null, facing=1;
+const bird=$('#bird'), flip=$('#flip'), bank=$('#bank'), pitchEl=$('#pitch'), wN=$('#wingNear'), wF=$('#wingFar'), legsG=$('#legs'), legEnv=$('#legEnv'), perched=$('#perched'), loose=$('#loose'), envWrap=$('#envWrap'), gate=$('#gate'), veil=$('#veil'), note=$('#note'), card=$('#card'), done=$('#done'), skip=$('#skip'), caption=$('#caption'), form=$('#rsvp');
+let state='intro', unlocked=store.get('ff40_unlocked')==='1', tl=null, tl2=null, tlEnv=null, skipTo=null, last=null, facing=-1, settling=false;
 try{last=JSON.parse(store.get('ff40_rsvp')||'null')}catch(e){}
 const T = n => reduce ? 0 : n;
 const LW=96, LH=28;
@@ -391,16 +370,18 @@ $('#birdOpts').innerHTML = BIRDS.map((b,i)=>`<label class="opt"><input type="rad
 /* ---------- geometry (all bird positions are the bird's centre + its scale) ---------- */
 function geo(){
   const vw=innerWidth, vh=innerHeight, tall=vh>vw*1.1, bw=bird.offsetWidth, bh=bird.offsetHeight;
-  return {vw,vh,tall,bw,bh,cx:vw/2,cy:tall?vh*.2:vh*.27};
+  return {vw,vh,tall,bw,bh,cx:vw/2,horizon:vh*(tall?.70:.66)};
 }
 const restC=()=>{const g=geo();return {x:g.vw/2,y:g.tall?g.vh*.5:g.vh*.56}};   // where the envelope rests
-function landT(){   // bird placement that lines up with the perched sparrow on the branch
-  const r=perched.getBoundingClientRect(), k=r.width/408, g=geo(), u=266*k/165;
-  return {x:r.left+211*k-19.5*u, y:r.top+135*k-10*u, s:u*240/g.bw};
+const moonC=()=>{const r=$('#moon').getBoundingClientRect();return {x:r.left+r.width/2,y:r.top+r.height/2}};
+function landT(){   // the bird shares the perched sparrow's canvas, so landing = matching its box exactly
+  const r=perched.getBoundingClientRect();
+  return {x:r.left+r.width/2, y:r.top+r.height/2, s:r.width/bird.offsetWidth};
 }
 function center(){const g=geo();return {x:gsap.getProperty(bird,'x')+g.bw/2,y:gsap.getProperty(bird,'y')+g.bh/2,s:gsap.getProperty(bird,'scale')}}
 function place(p){const g=geo();gsap.set(bird,{x:p.x-g.bw/2,y:p.y-g.bh/2,scale:p.s})}
-function setFace(d,instant){if(d===facing)return;facing=d;gsap.to(flip,{scaleX:d,duration:instant?0:T(.22),ease:'power2.out'})}
+// the painting faces left; flip it to face right
+function setFace(d,instant){if(d===facing)return;facing=d;gsap.to(flip,{scaleX:-d,duration:instant?0:T(.25),ease:'power2.out'})}
 
 /* ---------- smooth flight: a Catmull-Rom curve through the waypoints, travelled at an even pace ---------- */
 function cr(a,b,c,d,u){const f=k=>.5*(2*b[k]+(-a[k]+c[k])*u+(2*a[k]-5*b[k]+4*c[k]-d[k])*u*u+(-a[k]+3*b[k]-3*c[k]+d[k])*u*u*u);return {x:f('x'),y:f('y'),s:Math.max(.01,f('s'))}}
@@ -408,7 +389,7 @@ function curve(P){
   const S=[], n=P.length-1, bw=bird.offsetWidth;
   for(let i=0;i<n;i++){const p0=P[Math.max(0,i-1)],p1=P[i],p2=P[i+1],p3=P[Math.min(n,i+2)];for(let k=0;k<48;k++)S.push(cr(p0,p1,p2,p3,k/48))}
   S.push({x:P[n].x,y:P[n].y,s:P[n].s});
-  const L=[0];for(let i=1;i<S.length;i++){const a=S[i-1],b=S[i];L.push(L[i-1]+Math.hypot(b.x-a.x,b.y-a.y,(b.s-a.s)*bw*.6))}
+  const L=[0];for(let i=1;i<S.length;i++){const a=S[i-1],b=S[i];L.push(L[i-1]+Math.hypot(b.x-a.x,b.y-a.y,(b.s-a.s)*bw*.5))}
   return {S,L,len:L[L.length-1]||1};
 }
 function along(c,t){
@@ -417,76 +398,117 @@ function along(c,t){
   const u=(d-L[lo])/((L[hi]-L[lo])||1),a=c.S[lo],b=c.S[hi];
   return {x:a.x+(b.x-a.x)*u,y:a.y+(b.y-a.y)*u,s:a.s+(b.s-a.s)*u};
 }
-function fly(waypoints,dur,ease='sine.inOut'){
-  const o={t:0};let c,prev;
+// opt.flaps / opt.events: [[k, …]] where k is the waypoint number (0 = where it starts)
+function fly(waypoints,dur,ease='sine.inOut',opt={}){
+  const o={t:0};let c,prev,marks=[];
+  const at=k=>k<=0?0:c.L[Math.min(c.L.length-1,k*48)]/c.len;
   return gsap.to(o,{t:1,duration:T(dur),ease,
-    onStart(){c=curve([center(),...waypoints()]);prev=along(c,0)},
+    onStart(){
+      c=curve([center(),...waypoints()]);prev=along(c,0);
+      marks=[...(opt.flaps||[]).map(([k,n])=>({f:at(k),fn:()=>flaps(n)})),...(opt.events||[]).map(([k,fn])=>({f:at(k),fn}))];
+    },
     onUpdate(){
       if(!c) return;                                   // rendered before it starts (timeline set-up): nothing to do yet
       const p=along(c,o.t),vx=p.x-prev.x,vy=p.y-prev.y;
       place(p);
       if(Math.abs(vx)>.8) setFace(vx>0?1:-1);                       // face the way it's flying
-      if(Math.hypot(vx,vy)>.4) gsap.set(bank,{rotation:Math.max(-16,Math.min(16,Math.atan2(vy,Math.abs(vx))*57.3*.45))});  // tilt into climbs and dives
+      if(!settling&&Math.hypot(vx,vy)>.4) gsap.set(bank,{rotation:-Math.max(-14,Math.min(14,Math.atan2(vy,Math.abs(vx))*57.3*.4))});  // dip into dives, lift into climbs
+      for(const m of marks) if(!m.done&&o.t>=m.f){m.done=1;m.fn()}
       prev=p;
     },
-    onComplete(){gsap.to(bank,{rotation:0,duration:T(.4)})}});
+    onComplete(){for(const m of marks) if(!m.done){m.done=1;m.fn()} if(!settling) gsap.to(bank,{rotation:0,duration:T(.4)})}});
 }
 
-/* ---------- wings + hovering ---------- */
-const flap = gsap.timeline({repeat:-1,yoyo:true,defaults:{duration:.13,ease:'sine.inOut'}})
-  .fromTo('#wingNear',{rotation:-16,svgOrigin:'122 88'},{rotation:80,svgOrigin:'122 88'},0)
-  .fromTo('#wingFar',{rotation:-8,svgOrigin:'118 84'},{rotation:62,svgOrigin:'118 84'},0);
-if(reduce) flap.pause(.1); else gsap.to(bob,{y:-8,duration:1.1,repeat:-1,yoyo:true,ease:'sine.inOut'});
+/* ---------- wings: mostly gliding, with a flap or two ---------- */
+const PITCH=-38;                       // tips the perched pose forward into level flight
+const LEGS={fly:0, perch:0};           // the painted legs keep their perched angle (they hang below the body in flight)
+const legsTo=(a,d=0)=>gsap.to(legsG,{rotation:a,svgOrigin:'172 198',duration:T(d),ease:'sine.inOut'});
+gsap.set(legsG,{rotation:LEGS.fly,svgOrigin:'172 198'});
+const W={glide:40, up:-6, down:100};   // wing angles (0 = raised); +38 cancels the body's pitch
+const wingSet=(ang,i)=>38+ang-(i?8:0);
+function wingsGlide(){gsap.set([wN,wF],{rotation:i=>wingSet(W.glide,i),scale:i=>i?.62:.72,opacity:1})}
+function flaps(n=2){
+  const t=gsap.timeline();
+  for(let k=0;k<n;k++){
+    t.to([wN,wF],{rotation:i=>wingSet(W.up,i),duration:T(.12),ease:'sine.out'})
+     .to([wN,wF],{rotation:i=>wingSet(W.down,i),scaleY:i=>(i?.62:.72)*.82,duration:T(.16),ease:'sine.in'})
+     .to([wN,wF],{scaleY:i=>i?.62:.72,duration:T(.12)},'>-.04');
+  }
+  return t.to([wN,wF],{rotation:i=>wingSet(W.glide,i),duration:T(.24),ease:'sine.out'});
+}
+function flare(){   // on the final approach: tip back upright, legs down, level wings, face left like the painting
+  settling=true; setFace(-1);
+  return gsap.timeline()
+    .to(pitchEl,{rotation:0,duration:T(.75),ease:'sine.inOut'},0)
+    .to(bank,{rotation:0,duration:T(.45),ease:'sine.out'},0)
+    .add(legsTo(LEGS.perch,.6),.1);
+}
+function foldWings(){
+  return gsap.to([wN,wF],{rotation:i=>wingSet(W.glide+30,i),scale:.06,opacity:0,duration:T(.28),ease:'power2.in'});
+}
+function unfold(){
+  return gsap.timeline()
+    .add(()=>{settling=false})
+    .to(pitchEl,{rotation:PITCH,duration:T(.35),ease:'power2.in'},0)
+    .add(legsTo(LEGS.fly,.4),0)
+    .to([wN,wF],{rotation:i=>wingSet(W.up,i),scale:i=>i?.62:.72,opacity:1,duration:T(.18),ease:'power2.out'},0)
+    .add(flaps(2));
+}
 
 /* ---------- perching on the branch ---------- */
-function land(){   // swoop past the branch, turn, and settle on it facing left like the flier
+function land(){   // glide past the branch, turn, two braking flaps, tip upright and settle facing left like the flier
   return gsap.timeline()
-    .add(fly(()=>{const t=landT(),c=center(),k=geo().bw*t.s/240;   // k = pixels per drawing unit at perch size
+    .add(fly(()=>{const t=landT(),c=center(),k=geo().bw*t.s/408;   // k = screen pixels per unit of the painting
+      // one smooth descending curve in from the right, so it faces left (like the painting) all the way down
       return [
-      {x:(c.x+t.x)/2,y:Math.min(c.y,t.y)-60*k,s:(c.s+t.s)/2},
-      {x:t.x-10*k,y:t.y-150*k,s:t.s*1.1},     // up above the branch
-      {x:t.x+45*k,y:t.y-60*k,s:t.s*1.04},     // drift past to the right...
-      t]},2.3,'sine.inOut'))                   // ...and settle back onto it, turning to face left
-    .to(perched,{opacity:1,duration:T(.3)})
-    .to(bird,{opacity:0,duration:T(.25)},'<');
+      {x:Math.max(c.x-40*k,t.x+230*k),y:Math.min(c.y,t.y-260*k),s:(c.s+t.s)/2},
+      {x:t.x+120*k,y:t.y-150*k,s:t.s*1.04},
+      {x:t.x+45*k,y:t.y-45*k,s:t.s*1.01},
+      t]},2.6,'sine.inOut',{flaps:[[2,2]],events:[[3,()=>flare()]]}))
+    .add(()=>{place(landT());gsap.set(bank,{rotation:0});gsap.set(pitchEl,{rotation:0});setFace(-1,true);gsap.set(flip,{scaleX:1});gsap.set(legsG,{rotation:LEGS.perch,svgOrigin:'172 198'})})
+    .add(foldWings())
+    .to(perched,{opacity:1,duration:T(.3)},'-=.12')
+    .to(bird,{opacity:0,duration:T(.3)},'<');
 }
-function perchNow(){gsap.set(bird,{opacity:0});gsap.set(perched,{opacity:1});gsap.set(bank,{rotation:0})}
-function takeOff(){gsap.set(bank,{rotation:0});setFace(-1,true);place(landT());gsap.set(bird,{opacity:1});gsap.set(perched,{opacity:0})}
+function perchNow(){settling=true;gsap.set(bird,{opacity:0});gsap.set(perched,{opacity:1});gsap.set(bank,{rotation:0});gsap.set(pitchEl,{rotation:0});gsap.set([wN,wF],{opacity:0,scale:.06});gsap.set(legsG,{rotation:LEGS.perch,svgOrigin:'172 198'});setFace(-1,true)}
+function fromBranch(){perchNow();place(landT());gsap.set(bird,{opacity:1});gsap.set(perched,{opacity:0})}   // swap the painting for the flying bird, same spot
+function enterFrom(p,face){settling=false;gsap.set(bank,{rotation:0});gsap.set(pitchEl,{rotation:PITCH});gsap.set(legsG,{rotation:LEGS.fly,svgOrigin:'172 198'});wingsGlide();setFace(face,true);place(p);gsap.set(bird,{opacity:1});gsap.set(perched,{opacity:0})}
+function homeToBranch(){   // empty-handed, back from off the page to settle on the branch
+  return gsap.timeline()
+    .add(()=>{const g=geo();legEnv.style.visibility='hidden';enterFrom({x:g.vw+g.bw*.8,y:g.vh*.16,s:.9},-1)})
+    .add(land());
+}
 
 /* ---------- skip button: jumps to the end of whatever is animating ---------- */
 function canSkip(label,fn){skipTo=fn;skip.textContent=label;skip.hidden=!fn}
-skip.addEventListener('click',()=>{const f=skipTo;if(!f)return;if(tl)tl.kill();if(tl2)tl2.kill();gsap.killTweensOf([bird,loose,envWrap,caption,card,note,perched]);canSkip('',null);f()});
+skip.addEventListener('click',()=>{const f=skipTo;if(!f)return;[tl,tl2,tlEnv].forEach(x=>x&&x.kill());gsap.killTweensOf([bird,loose,envWrap,caption,card,note,perched,pitchEl,wN,wF]);canSkip('',null);f()});
 
-/* ---------- the sparrow flies in with the envelope tied to its leg ---------- */
-function flyIn(then,speed=1){
-  state='flying';
-  const g=geo();
-  legEnv.style.visibility='visible';
-  gsap.set([envWrap,loose],{display:'none'});
-  gsap.set(perched,{opacity:0}); gsap.set(bank,{rotation:0}); setFace(1,true);
-  place({x:g.vw*.05,y:g.vh*.1,s:.04}); gsap.set(bird,{opacity:0});
-  tl=gsap.timeline({onComplete:then})
-    .to(bird,{opacity:1,duration:T(.5)},0)
-    .add(fly(()=>{const g=geo();return [{x:g.vw*.2,y:g.vh*.05,s:.13},{x:g.vw*.38,y:g.vh*.09,s:.38},{x:g.cx,y:g.cy,s:1}]},4.2*speed,'power1.inOut'),0);
+/* ---------- delivery: glides in from far over the lake, lets go of the envelope as it passes, glides off the page ---------- */
+function deliver(next,speed=1){
+  return gsap.timeline()
+    .add(()=>{state='flying';const g=geo();legEnv.style.visibility='visible';gsap.set([envWrap,loose],{display:'none'});
+      enterFrom({x:g.vw*.16,y:g.horizon-g.vh*.06,s:.05},1);gsap.set(bird,{opacity:0})})
+    .to(bird,{opacity:1,duration:T(.5)})
+    .add(fly(()=>{const g=geo(),R=restC(),passY=R.y-g.bh*.5;
+      return [{x:g.vw*.3,y:g.vh*.44,s:.18},{x:g.vw*.42,y:passY-g.vh*.05,s:.75},{x:R.x,y:passY,s:1.35},{x:g.vw*.8,y:g.vh*.5,s:2.0},{x:g.vw+g.bw*1.8,y:g.vh*.72,s:2.6}]},
+      4.8*speed,'sine.in',{flaps:[[2,1]],events:[[3,()=>release(next,speed)]]}),'<')
+    .to(bird,{opacity:0,duration:T(.01)});
 }
 
-/* ---------- the envelope comes off the leg and floats down; the bird goes to its branch ---------- */
+/* ---------- the envelope comes off the leg and floats down ---------- */
 function resetEnvelope(){gsap.set(['#flap','#seal','#rolled','#envHint'],{clearProps:'all'})}
 function release(next,speed=1){
-  state='release';
+  state='floating';
   gsap.to(caption,{opacity:0,duration:T(.6)});
   const r=legEnv.getBoundingClientRect();
   legEnv.style.visibility='hidden';
   resetEnvelope();
   gsap.set(envWrap,{display:'block'});
-  gsap.set(envWrap,{xPercent:-50,yPercent:-50,x:r.left+r.width/2,y:r.top+r.height/2,scale:r.width/envWrap.offsetWidth,rotation:-5,opacity:1});
+  gsap.set(envWrap,{xPercent:-50,yPercent:-50,x:r.left+r.width/2,y:r.top+r.height/2,scale:r.width/envWrap.offsetWidth,rotation:8,opacity:1});
   const R=restC();
-  tl=gsap.timeline()
-    .to(envWrap,{y:'+=8',duration:T(.3),ease:'power1.out'})                       // the twine slips loose
-    .to(envWrap,{x:R.x,y:R.y,scale:1,duration:T(1.8*speed),ease:'power2.inOut'})
-    .to(envWrap,{keyframes:[{rotation:7},{rotation:-4},{rotation:2},{rotation:0}],duration:T(1.8*speed),ease:'sine.inOut'},'<')
-    .add(()=>{if(next==='wait')envelopeReady();else openEnvelope(next)})
-    .add(land(),T(.6*speed));
+  tlEnv=gsap.timeline({onComplete:()=>{if(next==='wait')envelopeReady();else openEnvelope(next)}})
+    .to(envWrap,{x:R.x,y:R.y,scale:1,duration:T(1.9*speed),ease:'power2.out'})
+    .to(envWrap,{keyframes:[{rotation:-6},{rotation:4},{rotation:-2},{rotation:0}],duration:T(1.9*speed),ease:'sine.inOut'},'<');
 }
 function envelopeReady(){
   state='envelope'; canSkip('',null);
@@ -504,12 +526,12 @@ function intro(){
     envelopeReady();
   });
   gsap.to(caption,{opacity:1,duration:T(1)});
-  flyIn(()=>release('wait'));
+  tl=gsap.timeline().add(deliver('wait')).to({},{duration:T(.6)}).add(homeToBranch()).add(()=>{if(state!=='flying')canSkip('',null)});
 }
 
 /* ---------- 2. tap the seal: password (first time only), then it opens ---------- */
 $('#seal').addEventListener('click',()=>{
-  if(state==='release'&&tl) tl.progress(1);          // tapped while it was still floating down
+  if(state==='floating'&&tlEnv) tlEnv.progress(1);   // tapped while it was still floating down
   if(state!=='envelope') return;
   if(unlocked) openEnvelope('invite'); else showGate();
 });
@@ -609,7 +631,7 @@ form.addEventListener('submit',e=>{
   sendOff();
 });
 
-/* ---------- 4. roll it up, seal it in the envelope, the bird collects it and flies off ---------- */
+/* ---------- 4. roll it up, seal it in the envelope; the bird leaves its branch, swoops in to collect it and carries it off to the moon ---------- */
 function sendOff(){
   state='send'; canSkip('',null);
   const g=geo(), R=restC();
@@ -618,8 +640,7 @@ function sendOff(){
   resetEnvelope();
   gsap.set('#flap',{rotationX:180,zIndex:0}); gsap.set('#seal',{scale:0,opacity:0}); gsap.set('#rolled',{yPercent:-260,opacity:0});
   const rr=k=>()=>{const r=$('#rolled').getBoundingClientRect();return {x:r.left+r.width/2-LW/2,y:r.top+r.height/2-LH/2,sx:r.width/LW,sy:r.height/LH}[k]};
-  const lr=k=>()=>{const r=legEnv.getBoundingClientRect();return {x:r.left+r.width/2,y:r.top+r.height/2,s:r.width/envWrap.offsetWidth}[k]};
-  tl=gsap.timeline({onComplete:showDone})
+  tl=gsap.timeline({onComplete:()=>{showDone();tl2=homeToBranch().delay(T(.5))}})
     .to(card,{scaleY:.02,transformOrigin:`50% ${originY}px`,duration:T(.9),ease:'power2.in'})
     .set(loose,{display:'block',x:g.cx-LW/2,y:lineY-LH/2,scaleX:Math.min(g.vw*.9,680)/LW,scaleY:.8,rotation:0,opacity:1})
     .set(note,{autoAlpha:0})
@@ -631,13 +652,19 @@ function sendOff(){
     .set('#flap',{zIndex:3})
     .to('#flap',{rotationX:0,duration:T(.5),ease:'power2.inOut'})
     .to('#seal',{scale:1,opacity:1,duration:T(.35),ease:'back.out(2)'})
-    .add(takeOff)
-    .add(fly(()=>{const g=geo(),R=restC();return [{x:g.vw*.62,y:R.y-g.bh*.95,s:.8},{x:R.x,y:R.y-g.bh*.58,s:1}]},1.7))
-    .to(envWrap,{x:lr('x'),y:lr('y'),scale:lr('s'),rotation:-5,duration:T(.7),ease:'power2.inOut'})
-    .add(()=>{gsap.set(envWrap,{display:'none'});legEnv.style.visibility='visible'})
-    .to({},{duration:T(.3)})
-    .add(fly(()=>{const m=$('#moon').getBoundingClientRect(),g=geo();return [{x:g.vw*.66,y:g.vh*.22,s:.5},{x:m.left+m.width/2,y:m.top+m.height/2,s:.03}]},2.4,'power1.in'))
+    // straight from the branch to the envelope, snatch it in passing, then up and away to the moon
+    .add(()=>{fromBranch();legEnv.style.visibility='hidden'})
+    .add(unfold())
+    .add(fly(()=>{const g=geo(),R=restC(),m=moonC(),passY=R.y-g.bh*.32;
+      return [{x:R.x+g.vw*.16,y:passY-g.vh*.05,s:1.22},{x:R.x,y:passY,s:1.18},{x:R.x-g.vw*.045,y:passY-g.vh*.13,s:.95},{x:m.x,y:m.y,s:.04}]},
+      4.2,'sine.inOut',{events:[[2,collect]],flaps:[[3,2]]}),'<.2')
     .to(bird,{opacity:0,duration:T(.5)},'-=.5');
+}
+function collect(){   // the envelope rises to the passing bird's leg
+  const from={x:gsap.getProperty(envWrap,'x'),y:gsap.getProperty(envWrap,'y'),s:gsap.getProperty(envWrap,'scale')},o={t:0};
+  gsap.to(o,{t:1,duration:T(.32),ease:'power2.in',onUpdate(){const r=legEnv.getBoundingClientRect();
+      gsap.set(envWrap,{x:from.x+(r.left+r.width/2-from.x)*o.t,y:from.y+(r.top+r.height/2-from.y)*o.t,scale:from.s+(r.width/envWrap.offsetWidth-from.s)*o.t,rotation:8*o.t})},
+    onComplete(){gsap.set(envWrap,{display:'none'});legEnv.style.visibility='visible'}});
 }
 function showDone(){
   state='done';
@@ -645,21 +672,21 @@ function showDone(){
   $('#doneP').textContent = !last ? 'Further field notes to follow.' : yes ? 'See you in Oakland on February 26. Further field notes to follow.' : 'The flock will miss you. Thanks for letting us know.';
   gsap.fromTo(done,{autoAlpha:0,y:16},{autoAlpha:1,y:0,duration:T(.6)});
   $('#changeBtn').focus({preventScroll:true});
-  // message delivered: the sparrow comes home to its branch
-  const g=geo();
-  legEnv.style.visibility='hidden'; setFace(-1,true); gsap.set(bank,{rotation:0});
-  place({x:g.vw+40,y:g.vh*.18,s:.3}); gsap.set(bird,{opacity:1});
-  tl2=gsap.timeline({delay:T(.6)}).add(land());
 }
 
-/* ---------- 5. come back: the bird leaves its branch, fetches the envelope and returns ---------- */
+/* ---------- 5. come back: off the branch and off the page, then the delivery glide again ---------- */
 function bringBack(mode){
   gsap.to(done,{autoAlpha:0,duration:T(.3)});
   if(tl2) tl2.kill();
   canSkip('Skip',()=>{perchNow();legEnv.style.visibility='hidden';gsap.set([envWrap,loose],{display:'none'});openNote(mode,'instant')});
-  if(gsap.getProperty(perched,'opacity')>.5) takeOff();
-  tl=gsap.timeline({onComplete:()=>flyIn(()=>release(mode,.6),.6)})
-    .add(fly(()=>{const g=geo();return [{x:g.vw*.55,y:g.vh*.14,s:.4},{x:-60,y:g.vh*.04,s:.12}]},1.5,'power1.in'));
+  tl=gsap.timeline()
+    .add(()=>{if(gsap.getProperty(perched,'opacity')>.5) fromBranch()})
+    .add(unfold())
+    .add(fly(()=>{const g=geo();return [{x:g.vw*.6,y:g.vh*.2,s:.9},{x:-g.bw*1.2,y:-g.bh*.3,s:.8}]},1.5,'power1.in'),'<.15')
+    .to({},{duration:T(.4)})
+    .add(deliver(mode,.65))
+    .to({},{duration:T(.5)})
+    .add(homeToBranch());
 }
 $('#changeBtn').addEventListener('click',()=>bringBack('change'));
 $('#reviewBtn').addEventListener('click',()=>bringBack('review'));
