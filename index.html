@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Flying into Forty</title>
-<meta name="claude:search" content="An animated birthday invitation website with a watercolor night-sky lake scene. A sparrow flies in with a small envelope tied to its leg, drops it, and lands on a branch; tapping the wax seal asks for a password, then a scroll rises from the envelope and unrolls into a note holding the event details, party homework and an RSVP form. On sending, the note rolls back up and the bird flies away, returning later to show the flier or to change the RSVP. Similar to a Paperless Post style digital invitation.">
+<meta name="claude:search" content="An animated birthday invitation website with a watercolor night scene of a lake, a city skyline, a colonnaded pavilion, a night heron on a rock and rippling light reflections. A sparrow flies in with a small envelope tied to its leg, drops it, and lands on a branch; tapping the wax seal asks for a password, then a scroll rises from the envelope and unrolls into a note holding the event details, party homework and an RSVP form. On sending, the note rolls back up and the bird flies away, returning later to show the flier or to change the RSVP. Similar to a Paperless Post style digital invitation.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
@@ -22,71 +22,34 @@ button{font:inherit;cursor:pointer}
 </head>
 <body>
 
-<!-- ============ SCENE: Lake Merritt at night ============ -->
+<!-- ============ SCENE: Lake Merritt at night, painted in the flier's watercolor style ============ -->
 <style>
-#scene{position:fixed;inset:0;overflow:hidden;background:linear-gradient(#141f48 0%,#1f2f6a 35%,#2c418a 62%,#22336f 66%)}
-#scene .wash{position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:soft-light;opacity:.9}
-#moon{position:absolute;right:9%;top:7%;width:clamp(64px,9vw,120px);aspect-ratio:1;border-radius:50%;
-  background:radial-gradient(circle at 38% 35%,#fffbe9 0 30%,#f3e6bf 60%,#e2cf9c 100%);
-  box-shadow:0 0 40px 12px rgba(255,240,190,.35),0 0 120px 40px rgba(255,240,190,.15)}
-#moon i{position:absolute;border-radius:50%;background:rgba(190,165,110,.35)}
-.star{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff6d8;animation:tw 3s ease-in-out infinite}
-@keyframes tw{50%{opacity:.25}}
-#water{position:absolute;left:0;right:0;bottom:0;height:34%;background:linear-gradient(#1d2d66,#141e48 60%,#0f1738)}
-.glint{position:absolute;height:3px;border-radius:2px;background:var(--lamp);opacity:.75;animation:sh 2.4s ease-in-out infinite}
-@keyframes sh{50%{opacity:.25;transform:scaleX(.6)}}
-.shore{position:absolute;bottom:34%;display:block}
-#shoreL{left:-2%;width:min(62vw,760px)}
-#shoreR{right:-2%;width:min(52vw,640px)}
-#grass{position:absolute;left:-10px;bottom:-6px;width:min(38vw,360px)}
-@media (max-aspect-ratio:9/10){#moon{top:13%;right:7%}#water{height:28%}.shore{bottom:28%}#shoreL{width:78vw}#shoreR{width:64vw}}
+#scene{position:fixed;inset:0;overflow:hidden;background:#3a4f86 url(sky.webp) center top/cover no-repeat;--horizon:34%}
+#moon{position:absolute;right:7%;top:5%;width:clamp(80px,10vw,140px);filter:drop-shadow(0 0 30px rgba(255,240,200,.35))}
+.star{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff6dc;opacity:.7;box-shadow:0 0 4px #fff6dc;animation:tw 3.4s ease-in-out infinite}
+@keyframes tw{50%{opacity:.2}}
+#far{position:absolute;left:0;right:0;bottom:calc(var(--horizon) - 1px);height:clamp(34px,6vh,62px);background:url(far-shore.webp) left bottom/auto 100% repeat-x}
+#water{position:absolute;left:0;right:0;bottom:0;height:var(--horizon);background:#33467a url(water.webp) center top/cover no-repeat;overflow:hidden}
+#ripples{position:absolute;inset:0;width:100%;height:100%}
+.shore{position:absolute;bottom:calc(var(--horizon) - 2px);display:block}
+#shoreL{left:0;width:clamp(180px,41vw,580px)}
+#shoreR{right:0;width:clamp(160px,36vw,520px)}
+#heron{position:absolute;left:0;bottom:0;width:clamp(140px,24vw,330px)}
 #branch{position:absolute;right:0;bottom:0;width:clamp(210px,30vw,400px);aspect-ratio:408/398}
 #branch img{position:absolute;inset:0;width:100%;height:100%}
 #perched{opacity:0}
-#caption{position:absolute;left:0;right:0;top:max(18px,4vh);text-align:center;font-size:clamp(16px,2.2vw,22px);color:var(--cream);opacity:0;letter-spacing:.02em}
+@media (max-aspect-ratio:9/10){#scene{--horizon:30%}#shoreL{width:56vw}#shoreR{width:48vw}#heron{width:40vw}#branch{width:52vw}}
+#caption{position:absolute;left:0;right:0;top:max(18px,4vh);text-align:center;font-size:clamp(16px,2.2vw,22px);color:var(--cream);opacity:0;letter-spacing:.02em;text-shadow:0 2px 10px rgba(10,20,50,.6)}
 #caption b{display:block;font:700 clamp(30px,5vw,52px)/1.05 Caveat,cursive}
 </style>
 <div id="scene" aria-hidden="true">
-  <svg class="wash"><filter id="wc"><feTurbulence type="fractalNoise" baseFrequency=".008 .012" numOctaves="4" seed="7"/><feColorMatrix values="0 0 0 0 .45  0 0 0 0 .55  0 0 0 0 .95  0 0 0 1.1 -.35"/></filter><rect width="100%" height="100%" filter="url(#wc)"/></svg>
   <div id="stars"></div>
-  <div id="moon"><i style="width:22%;height:22%;left:22%;top:30%"></i><i style="width:14%;height:14%;left:58%;top:52%"></i><i style="width:10%;height:10%;left:48%;top:20%"></i><i style="width:18%;height:18%;left:34%;top:64%"></i></div>
-
-  <!-- left shore: trees, downtown, Tribune tower, string lights -->
-  <svg id="shoreL" class="shore" viewBox="0 0 760 260">
-    <g fill="#283a78"><rect x="250" y="120" width="44" height="140"/><rect x="300" y="96" width="38" height="164"/><rect x="420" y="110" width="40" height="150"/><rect x="466" y="132" width="34" height="128"/><rect x="190" y="140" width="46" height="120"/></g>
-    <g fill="#f7d46e" opacity=".85"><rect x="258" y="132" width="6" height="6"/><rect x="274" y="148" width="6" height="6"/><rect x="308" y="110" width="6" height="6"/><rect x="322" y="130" width="6" height="6"/><rect x="430" y="124" width="6" height="6"/><rect x="444" y="150" width="6" height="6"/><rect x="474" y="146" width="6" height="6"/><rect x="198" y="154" width="6" height="6"/><rect x="214" y="170" width="6" height="6"/><rect x="308" y="160" width="6" height="6"/></g>
-    <!-- Tribune tower -->
-    <rect x="350" y="78" width="54" height="182" fill="#c4553f"/>
-    <rect x="356" y="96" width="42" height="12" fill="#f0e0c0"/><text x="377" y="105.5" font-size="9" text-anchor="middle" fill="#a3262b" font-family="sans-serif" font-weight="700">TRIBUNE</text>
-    <path d="M346 80 L377 40 L408 80 Z" fill="#3aa39a"/><rect x="374" y="18" width="6" height="24" fill="#3aa39a"/>
-    <circle cx="377" cy="16" r="5" fill="#fff6d8"/><circle cx="377" cy="16" r="14" fill="#fff6d8" opacity=".25"/>
-    <g fill="#f7d46e"><rect x="362" y="124" width="7" height="8"/><rect x="386" y="124" width="7" height="8"/><rect x="362" y="150" width="7" height="8"/><rect x="386" y="170" width="7" height="8"/></g>
-    <g fill="#16224c"><circle cx="40" cy="190" r="60"/><circle cx="120" cy="170" r="58"/><circle cx="200" cy="210" r="46"/><circle cx="540" cy="200" r="54"/><circle cx="620" cy="186" r="62"/><circle cx="700" cy="210" r="52"/><rect x="0" y="210" width="760" height="50"/></g>
-    <path d="M0 214 Q190 196 380 220 T760 214" fill="none" stroke="#f7d46e" stroke-width="1" opacity=".5"/>
-    <g fill="#ffe28a"><circle cx="30" cy="213" r="3"/><circle cx="80" cy="209" r="3"/><circle cx="130" cy="205" r="3"/><circle cx="180" cy="203" r="3"/><circle cx="230" cy="205" r="3"/><circle cx="280" cy="209" r="3"/><circle cx="330" cy="214" r="3"/><circle cx="380" cy="219" r="3"/><circle cx="430" cy="219" r="3"/><circle cx="480" cy="216" r="3"/><circle cx="530" cy="212" r="3"/><circle cx="580" cy="210" r="3"/><circle cx="630" cy="210" r="3"/><circle cx="680" cy="212" r="3"/><circle cx="730" cy="214" r="3"/></g>
-  </svg>
-
-  <!-- right shore: the colonnaded pavilion -->
-  <svg id="shoreR" class="shore" viewBox="0 0 640 240">
-    <g fill="#16224c"><circle cx="560" cy="120" r="70"/><circle cx="620" cy="150" r="60"/><circle cx="60" cy="190" r="50"/><rect x="0" y="200" width="640" height="40"/></g>
-    <path d="M250 86 L330 56 L410 86 Z" fill="#b8553c"/>
-    <rect x="258" y="86" width="144" height="120" fill="#efe3c8"/>
-    <path d="M300 206 V142 a30 30 0 0 1 60 0 V206 Z" fill="#f7c95a"/>
-    <circle cx="276" cy="112" r="8" fill="#c4553f"/><circle cx="384" cy="112" r="8" fill="#c4553f"/>
-    <rect x="90" y="150" width="168" height="10" fill="#efe3c8"/><rect x="402" y="150" width="190" height="10" fill="#efe3c8"/>
-    <g fill="#efe3c8"><rect x="96" y="160" width="7" height="46"/><rect x="124" y="160" width="7" height="46"/><rect x="152" y="160" width="7" height="46"/><rect x="180" y="160" width="7" height="46"/><rect x="208" y="160" width="7" height="46"/><rect x="236" y="160" width="7" height="46"/>
-      <rect x="412" y="160" width="7" height="46"/><rect x="440" y="160" width="7" height="46"/><rect x="468" y="160" width="7" height="46"/><rect x="496" y="160" width="7" height="46"/><rect x="524" y="160" width="7" height="46"/><rect x="552" y="160" width="7" height="46"/><rect x="580" y="160" width="7" height="46"/></g>
-    <g fill="#f7d46e" opacity=".7"><rect x="103" y="164" width="21" height="40"/><rect x="159" y="164" width="21" height="40"/><rect x="215" y="164" width="21" height="40"/><rect x="419" y="164" width="21" height="40"/><rect x="475" y="164" width="21" height="40"/><rect x="531" y="164" width="21" height="40"/></g>
-    <rect x="80" y="204" width="520" height="6" fill="#d9c9a6"/>
-  </svg>
-
-  <div id="water"></div>
-
-  <svg id="grass" viewBox="0 0 360 220" fill="none" stroke-linecap="round">
-    <g stroke="#c9a54a" stroke-width="4"><path d="M20 220 Q30 120 70 40"/><path d="M60 220 Q70 140 40 70"/><path d="M90 220 Q110 120 160 70"/><path d="M130 220 Q120 150 150 110"/><path d="M170 220 Q190 160 240 130"/></g>
-    <g stroke="#7f8a3a" stroke-width="3"><path d="M40 220 Q60 150 110 100"/><path d="M110 220 Q90 150 80 90"/><path d="M200 220 Q210 180 260 170"/></g>
-  </svg>
-
+  <img id="moon" src="moon.webp" alt="">
+  <div id="far"></div>
+  <img id="shoreL" class="shore" src="shore-left.webp" alt="">
+  <img id="shoreR" class="shore" src="shore-right.webp" alt="">
+  <div id="water"><canvas id="ripples"></canvas></div>
+  <img id="heron" src="heron.webp" alt="">
   <div id="branch"><img src="branch.webp" alt=""><img id="perched" src="sparrow.webp" alt=""></div>
   <div id="caption">An urgent message, carried by sparrow<b>Advance migration notice</b></div>
 </div>
@@ -374,8 +337,55 @@ const T = n => reduce ? 0 : n;
 const LW=96, LH=28;
 
 /* ---------- scenery ---------- */
-$('#stars').innerHTML = Array.from({length:70},()=>`<i class="star" style="left:${Math.random()*100}%;top:${Math.random()*58}%;animation-delay:${(Math.random()*3).toFixed(2)}s;opacity:${(.4+Math.random()*.6).toFixed(2)};transform:scale(${(.5+Math.random()).toFixed(2)})"></i>`).join('');
-$('#water').innerHTML = Array.from({length:46},(_, i)=>{const left=i<26?Math.random()*52:58+Math.random()*40;return `<i class="glint" style="left:${left}%;top:${(4+Math.random()*80).toFixed(1)}%;width:${(4+Math.random()*16).toFixed(0)}px;animation-delay:${(Math.random()*2.4).toFixed(2)}s"></i>`}).join('');
+$('#stars').innerHTML = Array.from({length:34},()=>`<i class="star" style="left:${Math.random()*100}%;top:${Math.random()*50}%;animation-delay:${(Math.random()*3.4).toFixed(2)}s;transform:scale(${(.4+Math.random()*.7).toFixed(2)})"></i>`).join('');
+
+/* ---------- reflections of the shore lights, rippling on the lake ---------- */
+{
+  // reflection columns traced from the flier: [position across the shore image (0-1), brightness]
+  const LIGHTS={left:[[0.0725, 0.56], [0.1208, 0.55], [0.1957, 0.54], [0.244, 0.59], [0.3382, 0.46], [0.3841, 0.56], [0.4034, 0.61], [0.4517, 0.75], [0.5362, 0.65], [0.6063, 0.74], [0.6715, 0.83], [0.7391, 0.54], [0.7681, 0.53], [0.8357, 0.81], [0.8961, 0.77], [0.9589, 0.79]],right:[[0.0412, 0.4], [0.0907, 0.65], [0.1566, 0.78], [0.2225, 0.92], [0.3022, 0.97], [0.4313, 0.95], [0.5, 0.63], [0.5632, 0.92], [0.6566, 0.9], [0.7582, 0.81], [0.8187, 0.87], [0.8709, 0.83], [0.9533, 0.86], [0.9918, 0.66]]};
+  const cv=$('#ripples'), ctx=cv.getContext('2d'), water=$('#water');
+  const RES=.5;   // drawn at half resolution and scaled up, which softens the strokes like watercolor
+  let cols=[], strokes=[], W=0, H=0, last=0;
+  function layout(){
+    const wr=water.getBoundingClientRect(); W=Math.round(wr.width*RES); H=Math.round(wr.height*RES); cv.width=W; cv.height=H;
+    cols=[];
+    for(const side of ['left','right']){
+      const r=$(side==='left'?'#shoreL':'#shoreR').getBoundingClientRect(), k=r.width/(side==='left'?414:364);
+      for(const [f,b] of LIGHTS[side]) cols.push({x:(r.left+f*r.width-wr.left)*RES, w:Math.max(3,13*k*RES*(.55+b*.6)), len:H*(.4+.5*b), b, ph:Math.random()*6.28});
+    }
+    // faint pale ripple strokes drifting across the open water
+    strokes=Array.from({length:Math.round(W/14)},()=>({x:Math.random()*W,y:H*(.08+Math.random()*.9),l:8+Math.random()*26,v:(Math.random()<.5?-1:1)*(.6+Math.random()*1.4),ph:Math.random()*6.28}));
+  }
+  const hash=n=>{const x=Math.sin(n)*43758.5453;return x-Math.floor(x)};
+  function draw(t){
+    ctx.clearRect(0,0,W,H);
+    const time=t/1000;
+    for(const c of cols){
+      const step=2.6;
+      for(let y=0;y<c.len;y+=step){
+        const d=y/c.len;
+        const row=y/step|0, rnd=hash(row*7.13+c.ph*31);                // fixed per-stroke randomness
+        if(Math.sin(y*.45+c.ph+time*2.2)+rnd*.6>1.05) continue;        // breaks in the column
+        const wob=Math.sin(time*1.6+y*.22+c.ph)*(.8+y*.06)+(rnd-.5)*2;  // sideways ripple, wider further out
+        const w=c.w*(1.15-d*.8)*(.55+.5*rnd)*(.8+.25*Math.sin(time*2.6+y*.4+c.ph));
+        ctx.globalAlpha=Math.min(1,.35+c.b*.8)*Math.pow(1-d,1.15);
+        ctx.fillStyle=(y/step|0)%3?'#ffd979':'#f5b14a';
+        ctx.fillRect(c.x+wob-w/2,y,w,2);
+      }
+    }
+    for(const r of strokes){
+      r.x+=r.v*.06; if(r.x<-40)r.x=W+20; if(r.x>W+40)r.x=-20;
+      ctx.globalAlpha=.10+.08*Math.sin(time*.9+r.ph);
+      ctx.fillStyle='#dfe6ff';
+      ctx.fillRect(r.x,r.y,r.l,1.2);
+    }
+    ctx.globalAlpha=1;
+  }
+  function loop(t){ if(!document.hidden&&t-last>33){draw(t);last=t} requestAnimationFrame(loop) }
+  const go=()=>{layout(); if(reduce) draw(0)};
+  addEventListener('resize',go);
+  Promise.all(['#shoreL','#shoreR'].map(q=>{const im=$(q);return im.complete?0:new Promise(r=>{im.onload=im.onerror=r})})).then(()=>{go(); if(!reduce) requestAnimationFrame(loop)});
+}
 $('#birdOpts').innerHTML = BIRDS.map((b,i)=>`<label class="opt"><input type="radio" name="bird" id="bird${i}" value="${b}"><span>${b}</span></label>`).join('');
 
 /* ---------- geometry (all bird positions are the bird's centre + its scale) ---------- */
