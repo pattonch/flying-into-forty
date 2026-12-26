@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Flying into Forty</title>
-<meta name="claude:search" content="An animated birthday invitation website with a watercolor night scene of a lake, a city skyline, a colonnaded pavilion, a night heron on a rock and rippling light reflections. A watercolor sparrow glides in with a small envelope tied to its leg, drops it in passing, and settles on a branch; tapping the wax seal asks for a password, then a scroll rises from the envelope and unrolls into a note holding the event details, party homework and an RSVP form. On sending, the note rolls back up and the bird flies away, returning later to show the flier or to change the RSVP. Similar to a Paperless Post style digital invitation.">
+<meta name="claude:search" content="An animated birthday invitation website with a watercolor night scene of a lake, a city skyline, a colonnaded pavilion and a night heron. A watercolor sparrow glides in with a small envelope tied to its leg and settles on a branch; tapping the red wax seal asks for a password, then a quarter-folded parchment letter unfolds to show the event details, an RSVP form and field homework. After sending, a field guide shows the details and the RSVP summary. Similar to a Paperless Post style digital invitation.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600;700&family=Kalam:wght@300;400;700&display=swap" rel="stylesheet">
 <style>
 /* Palette from the flier: night navy, cream lettering, gold rules, lamp light, sparrow browns */
 :root{color-scheme:dark;--navy:#1d2c62;--deep:#121b40;--sky:#2b3f86;--cream:#f5ecd6;--paper:#f3e8cf;--ink:#1f2a52;--gold:#e1b04b;--lamp:#f7d46e;--brown:#8b6b4a;--wax:#9b2d32}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;background:var(--deep);color:var(--cream);font:18px/1.5 "Patrick Hand",system-ui,sans-serif;overflow:hidden}
-h1,h2,h3{font-family:Caveat,cursive;font-weight:700;line-height:1.05;margin:0}
+body{margin:0;background:var(--deep);color:var(--cream);font:18px/1.5 Kalam,"Segoe Print","Comic Sans MS",system-ui,sans-serif;overflow:hidden}
+h1,h2,h3{font-family:"Dancing Script",cursive;font-weight:600;line-height:1.1;margin:0}
 button{font:inherit;cursor:pointer}
 :focus-visible{outline:3px solid var(--lamp);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -40,7 +40,7 @@ button{font:inherit;cursor:pointer}
 #perched{opacity:0}
 @media (max-aspect-ratio:9/10){#scene{--horizon:30%}#shoreL{width:56vw}#shoreR{width:48vw}#heron{width:40vw}#branch{width:52vw}}
 #caption{position:absolute;left:0;right:0;top:max(18px,4vh);text-align:center;font-size:clamp(16px,2.2vw,22px);color:var(--cream);opacity:0;letter-spacing:.02em;text-shadow:0 2px 10px rgba(10,20,50,.6)}
-#caption b{display:block;font:700 clamp(30px,5vw,52px)/1.05 Caveat,cursive}
+#caption b{display:block;font:600 clamp(34px,5.4vw,58px)/1.1 "Dancing Script",cursive}
 </style>
 <div id="scene" aria-hidden="true">
   <div id="stars"></div>
@@ -97,7 +97,7 @@ button{font:inherit;cursor:pointer}
 #veil{position:fixed;inset:0;z-index:9;background:rgba(8,12,32,.55);visibility:hidden;opacity:0}
 #gate{position:fixed;left:50%;top:max(16px,9vh);width:min(90vw,360px);margin-left:max(-45vw,-180px);z-index:9;visibility:hidden;opacity:0;
   background:rgba(16,25,60,.88);border:1px solid rgba(225,176,75,.6);border-radius:14px;padding:18px 20px 20px;text-align:center;box-shadow:0 18px 40px rgba(0,0,0,.45);backdrop-filter:blur(4px)}
-#gate h2{font-size:30px;color:var(--cream)}
+#gate h2{font-size:36px;color:var(--cream)}
 #gate p{margin:4px 0 12px;color:#d9d0bb;font-size:17px}
 #gate form{display:flex;gap:8px}
 #gate input{flex:1;font:inherit;font-size:18px;padding:10px 12px;border-radius:10px;border:2px solid #c9ad7a;background:var(--paper);color:var(--ink);min-height:48px}
@@ -118,46 +118,73 @@ button{font:inherit;cursor:pointer}
 <!-- ============ THE ENVELOPE (comes off the bird's leg) ============ -->
 <style>
 #envWrap{position:fixed;left:0;top:0;width:min(78vw,340px);z-index:8;display:none}
-.env{position:relative;width:100%;aspect-ratio:1.55;perspective:900px;filter:drop-shadow(0 14px 22px rgba(0,0,0,.45))}
-.env>div{position:absolute;border-radius:6px}
-.env .back{inset:0;background:linear-gradient(#e1b04b 0 4%,#1d2c62 4%);box-shadow:inset 0 0 0 2px rgba(225,176,75,.75)}
-.env .rolled{left:14%;right:14%;top:24%;height:15%;z-index:1;border-radius:999px;background:linear-gradient(#fbf4e2,#eadbb6 45%,#c9ad7a);box-shadow:0 3px 8px rgba(0,0,0,.35)}
-.env .rolled i{position:absolute;left:46%;top:-6%;bottom:-6%;width:8%;background:#a8323a;border-radius:2px}
-.env .pocket{inset:0;z-index:2;background:#2a3e80;clip-path:polygon(0 0,50% 54%,100% 0,100% 100%,0 100%);box-shadow:inset 0 -2px 0 rgba(225,176,75,.75)}
-.env .flap{left:0;right:0;top:0;height:62%;z-index:3;background:#33498f;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:50% 0}
-#seal{position:absolute;left:50%;top:62%;width:66px;height:66px;margin:-33px 0 0 -33px;z-index:4;border:0;border-radius:50%;
-  background:radial-gradient(circle at 40% 35%,#c4464b,#9b2d32 60%,#6e1d22);box-shadow:0 3px 8px rgba(0,0,0,.45),inset 0 0 0 5px rgba(0,0,0,.12);color:#f3c9b8;font:700 28px Caveat,cursive}
-#seal::after{content:"";position:absolute;inset:-8px;border-radius:50%;border:2px solid var(--lamp);animation:pulse 1.8s ease-out infinite}
+.env{position:relative;width:100%;aspect-ratio:1.55;perspective:900px;filter:drop-shadow(0 12px 18px rgba(10,20,50,.4))}
+.env>div{position:absolute}
+.env .back{inset:0;background:url(env-back.webp) 0 0/100% 100%}
+.env .inletter{left:27%;width:46%;top:5%;height:88%;z-index:1;background:#f0dfbb url(parchment.webp) 0 0/640px;box-shadow:inset 0 0 18px rgba(130,85,35,.38),0 2px 6px rgba(0,0,0,.25)}
+.env .pocket{inset:0;z-index:2;background:url(env-pocket.webp) 0 0/100% 100%}
+.env .flap{inset:0;z-index:3;background:url(env-flap.webp) 0 0/100% 100%;transform-origin:50% 0}
+#seal{position:absolute;left:50%;top:62%;width:80px;height:100px;margin:-39px 0 0 -40px;z-index:4;border:0;padding:0;background:url(seal.webp) center/contain no-repeat;cursor:pointer}
+#seal::after{content:"";position:absolute;left:50%;top:39%;width:92px;height:92px;margin:-46px 0 0 -46px;border-radius:50%;border:2px solid var(--lamp);animation:pulse 1.8s ease-out infinite}
 @keyframes pulse{from{opacity:.9;transform:scale(.9)}to{opacity:0;transform:scale(1.25)}}
 #envHint{position:absolute;left:-20%;right:-20%;top:calc(100% + 16px);text-align:center;color:var(--cream);font-size:19px;text-shadow:0 2px 8px rgba(0,0,0,.7);opacity:0}
 </style>
 <div id="envWrap" aria-hidden="true">
   <div class="env" id="env">
     <div class="back"></div>
-    <div class="rolled" id="rolled"><i></i></div>
+    <div class="inletter" id="inLetter"><span class="crease"></span></div>
     <div class="pocket"></div>
     <div class="flap" id="flap"></div>
-    <button id="seal" aria-label="Break the seal and open the invitation">40</button>
+    <button id="seal" aria-label="Break the wax seal and open the invitation"></button>
   </div>
   <div id="envHint">Tap the wax seal to open</div>
+</div>
+
+<!-- ============ THE FOLDED LETTER (animates between the envelope and the open card) ============ -->
+<style>
+#fold{position:fixed;left:0;top:0;z-index:11;display:none;transform-origin:0 0;perspective:1600px;transform-style:preserve-3d;pointer-events:none}
+#fold>div{position:absolute;top:0;width:50%;height:100%;transform-style:preserve-3d}
+#fL{left:0}#fR{left:50%;transform-origin:0 50%}
+#fold .q{position:absolute;left:0;width:100%;height:50%;transform-origin:50% 0}
+#fold .q.t{top:0}#fold .q.b{top:50%}
+#fR .q{background-position-x:calc(var(--W) / -2)}
+#fold .q.b{background-position-y:calc(var(--H) / -2)}
+#fold .q{background-color:#efdcb6;background-image:url(parchment.webp);background-size:640px;background-repeat:repeat}
+#fL .q.t{box-shadow:inset 26px 26px 34px -18px rgba(125,80,30,.55)}
+#fR .q.t{box-shadow:inset -26px 26px 40px -18px rgba(125,80,30,.55)}
+#fL .q.b{box-shadow:inset 26px -26px 40px -18px rgba(125,80,30,.55)}
+#fR .q.b{box-shadow:inset -26px -26px 40px -18px rgba(125,80,30,.55)}
+.inletter .crease{position:absolute;inset:0;background:linear-gradient(90deg,transparent 49.5%,rgba(110,75,35,.22) 50%,transparent 50.6%),linear-gradient(180deg,transparent 49.5%,rgba(110,75,35,.2) 50%,transparent 50.6%)}
+</style>
+<div id="fold" aria-hidden="true">
+  <div id="fL"><div class="q t parch"></div><div class="q b parch"></div></div>
+  <div id="fR"><div class="q t parch"></div><div class="q b parch"></div></div>
 </div>
 
 <!-- ============ THE NOTE: invitation, homework, RSVP ============ -->
 <style>
 #note{position:fixed;inset:0;z-index:10;overflow-y:auto;visibility:hidden;opacity:0;background:rgba(10,15,38,.55);padding:max(16px,4vh) 12px 60px;-webkit-overflow-scrolling:touch}
-#card{max-width:680px;margin:0 auto;background:radial-gradient(circle at 20% 0%,#fdf8ea,#f3e8cf 55%,#eadab4);color:var(--ink);border-radius:8px;padding:clamp(22px,5vw,48px);box-shadow:0 30px 70px rgba(0,0,0,.55);position:relative}
-#card::before,#card::after{content:"";position:absolute;left:-12px;right:-12px;height:18px;border-radius:9px;background:linear-gradient(#f0dfb4,#c3a26c 55%,#7c6038)}
-#card::before{top:-9px}#card::after{bottom:-9px}
+/* aged parchment: the texture tiles from the sheet's top-left corner, so the folding letter and the card line up exactly */
+.parch{background-color:#efdcb6;background-image:
+  radial-gradient(120px 90px at 0 0,rgba(125,80,30,.30),transparent 70%),radial-gradient(120px 90px at 100% 0,rgba(125,80,30,.26),transparent 70%),
+  radial-gradient(140px 100px at 0 100%,rgba(125,80,30,.26),transparent 70%),radial-gradient(140px 100px at 100% 100%,rgba(125,80,30,.30),transparent 70%),
+  url(parchment.webp);background-size:auto,auto,auto,auto,640px;background-repeat:no-repeat,no-repeat,no-repeat,no-repeat,repeat;background-position:0 0}
+#card{max-width:680px;margin:0 auto;color:var(--ink);border-radius:3px;padding:clamp(22px,5vw,48px);position:relative;
+  box-shadow:inset 0 0 38px rgba(125,80,30,.42),inset 0 0 110px rgba(150,105,50,.20),0 24px 60px rgba(0,0,0,.5)}
+#card::before{content:"";position:absolute;inset:0;pointer-events:none;background:
+  linear-gradient(90deg,transparent calc(50% - 1px),rgba(110,75,35,.16) 50%,rgba(255,250,235,.35) calc(50% + 1px),transparent calc(50% + 2px)),
+  linear-gradient(180deg,transparent calc(var(--crease,50%) - 1px),rgba(110,75,35,.14) var(--crease,50%),rgba(255,250,235,.3) calc(var(--crease,50%) + 1px),transparent calc(var(--crease,50%) + 2px))}
+#cardBody{position:relative}
 #card .eyebrow{text-align:center;color:#6b5a3a;font-size:17px}
 #card h1:focus{outline:none}
-#card h1{text-align:center;font-size:clamp(46px,10vw,72px);color:var(--navy)}
-#card .sub{text-align:center;font:700 clamp(28px,6vw,38px) Caveat,cursive;color:#3a4d8f;margin-top:2px}
+#card h1{text-align:center;font-size:clamp(50px,11vw,80px);color:var(--navy);line-height:1.05}
+#card .sub{text-align:center;font:500 clamp(24px,4.8vw,32px)/1.25 "Dancing Script",cursive;color:#3a4d8f;margin-top:6px}
 .rule{height:3px;width:60%;margin:16px auto;border-radius:3px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
 #card figure{margin:18px 0}
 #card figure img{width:100%;display:block;border-radius:6px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
 .facts{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 22px;font-size:20px;text-align:center}
 .facts b{color:var(--navy)}
-#card h2{font-size:clamp(34px,7vw,44px);color:var(--navy);margin-top:30px}
+#card h2{font-size:clamp(34px,7vw,46px);color:var(--navy);margin-top:30px}
 .sample{font-size:14px;color:#8a7650;margin:2px 0 10px}
 #homework{padding-left:1.4em;margin:8px 0}
 #homework li{margin:6px 0}
@@ -166,43 +193,87 @@ button{font:inherit;cursor:pointer}
 .blurb p{margin:0 0 10px}
 #card[data-mode=invite] .m-review,#card[data-mode=invite] .m-change,
 #card[data-mode=review] .m-invite,#card[data-mode=review] .m-change,#card[data-mode=review] #rsvpSec,
-#card[data-mode=change] .m-invite,#card[data-mode=change] .m-review,#card[data-mode=change] #detailsSec,#card[data-mode=change] #homeworkSec{display:none}
+#card[data-mode=change] .m-invite,#card[data-mode=change] .m-review{display:none}
 .acts{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:28px}
 .acts button,.link-btn{min-height:52px;padding:0 22px;border-radius:26px;border:2px solid var(--navy);background:transparent;color:var(--navy);font-size:19px}
 .acts button.pri{background:var(--navy);color:var(--cream)}
 .link-btn{display:block;margin:14px auto 0;border-color:transparent;text-decoration:underline}
 </style>
 <div id="note" role="dialog" aria-modal="true" aria-labelledby="noteTitle">
-<article id="card" data-mode="invite">
+<article id="card" class="parch" data-mode="invite"><div id="cardBody">
+<style>
+#card .lede{text-align:center;font-size:19px;margin:18px auto 0;max-width:30em}
+.details{margin:18px auto 0;max-width:28em;display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:19px}
+.details dt{font-weight:700;color:var(--navy);text-align:right}
+.details dd{margin:0}
+@media (max-width:520px){.details{grid-template-columns:1fr;text-align:center;gap:0}.details dt{text-align:center;margin-top:10px}}
+.prose{margin:20px auto 0;max-width:34em}
+.prose p{margin:0 0 12px}
+#card a{color:#2b3f86;text-decoration-thickness:1.5px;text-underline-offset:3px}
+#card a:hover{color:#9b2d32}
+.hw{padding-left:1.4em;margin:8px 0}
+.hw li{margin:10px 0}
+.hw li::marker{color:#b07c1f;font-weight:700}
+.hw b{color:var(--navy)}
+.signoff{text-align:center;font-style:italic;margin-top:20px}
+.guide-h{margin-top:26px!important}
+.status{list-style:none;padding:0;margin:8px 0}
+.status li{margin:4px 0}
+.status b{color:var(--navy)}
+.update{text-align:center;margin-top:24px;font-size:19px}
+</style>
+  <!-- change mode -->
   <section class="m-change">
-    <h2 style="margin-top:0;text-align:center" tabindex="-1" data-focus>Change your RSVP</h2>
+    <h2 style="margin-top:0;text-align:center" tabindex="-1" data-focus>Change in migration plans?</h2>
     <p style="text-align:center;margin:4px 0 0">Your last answers are filled in. Change anything, then send it back.</p>
   </section>
-  <section id="detailsSec">
-  <div class="eyebrow">Advance migration notice</div>
-  <h1 id="noteTitle" tabindex="-1" data-focus>Flying into Forty</h1>
-  <div class="sub">Tess's Big Year</div>
-  <div class="rule"></div>
-  <div class="facts"><span><b>Friday, February 26, 2027</b></span><span>8 pm 'til late</span><span>Oakland, CA</span></div>
-  <div class="blurb m-invite">
-    <p>A rather unusual gathering of birds is expected in Oakland this February. An extraordinary diversity of plumage, peculiar mating dances, and curious nocturnal behaviors are anticipated.</p>
-    <p>All species welcome. Birds, birdwatchers, bird puns, and other avian oddities encouraged. Come in plumage, field attire, or other avian disguise.</p>
-    <p>Further field notes to follow.</p>
-  </div>
-  <figure class="m-review"><img src="flier.jpg" alt="The Flying into Forty flier: a watercolor night scene of Lake Merritt with a barn owl, Anna's hummingbird, night heron and vesper sparrow." loading="lazy"></figure>
+
+  <!-- the invitation -->
+  <section class="m-invite">
+    <h1 id="noteTitle" tabindex="-1" data-focus>Flying into Forty</h1>
+    <div class="sub">A gathering of the flock for Tess's Big Year</div>
+    <div class="rule"></div>
+    <p class="lede">Your presence is requested at a rather unusual gathering of birds in honor of Tess's 40th birthday.</p>
+    <dl class="details">
+      <dt>Date</dt><dd>Friday, February 26, 2027</dd>
+      <dt>Hours of observation</dt><dd>8 pm 'til late</dd>
+      <dt>Habitat</dt><dd>5447 Telegraph Ave, Oakland, CA</dd>
+    </dl>
+    <div class="prose">
+      <p>For one night, enter the world of birds. Shake your tail feathers to a rotating flock of DJs, sip and snack as the birds do, observe exotic species in their unnatural habitats, and discover curious experiences hidden throughout the venue. Together, we'll help Tess take flight into her next decade.</p>
+      <p>Early birds will catch the worm. Night owls may also be handsomely rewarded.</p>
+    </div>
   </section>
 
-  <section id="homeworkSec">
-  <h2>Field homework</h2>
-  <p class="sample">Sample homework, swap in your own</p>
-  <ol id="homework">
-    <li><b>Choose your plumage.</b> Come as a bird, a birdwatcher, or another avian disguise.</li>
-    <li><b>Learn one bird call.</b> You may be asked to perform it.</li>
-    <li><b>Bring your best bird pun.</b> Puns will be judged, harshly.</li>
-    <li><b>Study the field guide.</b> Barn Owl, Anna's Hummingbird, Night Heron and Vesper Sparrow will be on the quiz.</li>
-  </ol>
+  <!-- review mode: the field guide -->
+  <section class="m-review">
+    <h1 style="font-size:clamp(44px,9vw,66px)" tabindex="-1" data-focus>Your Migration Field Guide</h1>
+    <p class="lede">Your sighting is confirmed. Here's everything you need to prepare for the gathering.</p>
+    <div class="rule"></div>
+    <h2 style="text-align:center;margin-top:10px">Flying into Forty: Tess's Big Year</h2>
+    <dl class="details">
+      <dt>When</dt><dd>Friday, February 26, 2027<br>8 pm 'til late</dd>
+      <dt>Where</dt><dd>5447 Telegraph Ave, Oakland, CA<br><a href="https://www.google.com/maps/search/?api=1&amp;query=5447+Telegraph+Ave+Oakland+CA" target="_blank" rel="noopener">Get directions</a></dd>
+    </dl>
+    <h2 class="guide-h">What to expect</h2>
+    <div class="prose" style="margin-top:6px">
+      <p>For one night, enter the world of birds. Shake your tail feathers to a rotating flock of DJs, sip and snack as the birds do, observe exotic species in their unnatural habitats, and discover curious experiences hidden throughout the venue. Together, we'll help Tess take flight into her next decade.</p>
+      <p><b>Early birds will catch the worm. Night owls may also be handsomely rewarded.</b></p>
+    </div>
+    <h2 class="guide-h">Field homework</h2>
+    <ol class="hw">
+      <li><b>Prepare your plumage.</b> Costumes are required. All species are welcome: birds, birdwatchers, bird puns, and mythical feathered creatures. Interpret liberally. The more magnificent, imaginative, or ridiculous, the better.</li>
+      <li><b>Familiarize yourself with the field.</b> Watch <a href="https://www.youtube.com/watch?v=zl-wAqplQAo" target="_blank" rel="noopener">LISTERS</a>.</li>
+    </ol>
+    <h2 class="guide-h">Your RSVP</h2>
+    <ul class="status">
+      <li><b>Migration status:</b> <span id="gStatus"></span></li>
+      <li><b>Registered bird:</b> <span id="gName"></span></li>
+      <li id="gGuestRow"><b>Fellow bird:</b> <span id="gGuest"></span></li>
+    </ul>
+    <p class="update">Change in migration plans?<br><a href="#" id="toChange">Update your RSVP</a></p>
+    <div class="acts"><button id="rollBack">Fold it back up</button></div>
   </section>
-  <div class="acts m-review"><button class="pri" id="toChange">Change RSVP</button><button id="rollBack">Roll it back up</button></div>
 
 <!-- RSVP form -->
 <style>
@@ -227,7 +298,7 @@ button{font:inherit;cursor:pointer}
 [aria-invalid=true]{border-color:#a8323a!important}
 .sub-box{margin-top:14px;padding:16px;border-radius:12px;background:rgba(29,44,98,.06);border:1px dashed #c9ad7a}
 [hidden]{display:none!important}
-#send{display:block;width:100%;margin-top:30px;min-height:60px;border:0;border-radius:14px;background:var(--navy);color:var(--cream);font:700 30px Caveat,cursive;box-shadow:0 6px 0 #0f1838;transition:transform .1s,box-shadow .1s}
+#send{display:block;width:100%;margin-top:30px;min-height:60px;border:0;border-radius:14px;background:var(--navy);color:var(--cream);font:600 30px/1 "Dancing Script",cursive;box-shadow:0 6px 0 #0f1838;transition:transform .1s,box-shadow .1s}
 #send:active{transform:translateY(4px);box-shadow:0 2px 0 #0f1838}
 #formMsg{text-align:center;color:#a8323a;min-height:1.4em;margin:10px 0 0}
 </style>
@@ -259,25 +330,29 @@ button{font:inherit;cursor:pointer}
       </div>
     </fieldset>
 
-    <fieldset>
-      <legend>Which bird are you migrating as?</legend>
-      <div class="opts" id="birdOpts"></div>
-      <div class="field" id="birdOtherWrap" hidden style="margin-top:12px"><label for="birdOther">Name your bird</label><input id="birdOther" name="birdOther" placeholder="Blue-footed booby, perhaps?"></div>
-    </fieldset>
-
     <div class="field" style="margin-top:22px">
-      <label for="silly">If you could borrow one bird ability for the night, what would it be?</label>
-      <p class="sample" style="margin-top:-4px">Sample silly question</p>
-      <textarea id="silly" name="silly" placeholder="Hummingbird stamina for the dance floor…"></textarea>
+      <label for="silly">What would someone have to put in a bird feeder to lure you out of hiding?</label>
+      <p class="sample" style="margin-top:-4px">(Your response may be of scientific interest.)</p>
+      <textarea id="silly" name="silly"></textarea>
     </div>
 
     <input name="website" id="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
-    <button id="send" type="submit">Roll it up &amp; send it back</button>
+    <button id="send" type="submit">Fold it up &amp; send it back</button>
     <p id="formMsg" aria-live="polite"></p>
     <button type="button" class="link-btn m-change" id="neverMind">Never mind, keep my RSVP as it was</button>
   </form>
   </section>
-</article>
+
+  <!-- field homework, at the bottom of the invitation -->
+  <section class="m-invite">
+    <h2>Field homework</h2>
+    <ol class="hw">
+      <li><b>Prepare your plumage.</b><br>Costumes are required. All species are welcome: birds, birdwatchers, bird puns, and mythical feathered creatures. Interpret liberally. The more magnificent, imaginative, or ridiculous, the better.</li>
+      <li><b>Familiarize yourself with the field.</b><br>Watch <a href="https://www.youtube.com/watch?v=zl-wAqplQAo" target="_blank" rel="noopener">LISTERS: A Glimpse Into Extreme Birdwatching</a>, an introduction to the wonderfully unhinged world of competitive birdwatching and the pursuit of a Big Year. First spotted by Tom.</li>
+    </ol>
+    <p class="signoff">Until then, keep your feathers ruffled and your eyes to the skies.</p>
+  </section>
+</div></article>
 </div>
 
 <!-- ============ DELIVERED ============ -->
@@ -292,8 +367,8 @@ button{font:inherit;cursor:pointer}
 #skip{position:fixed;right:max(12px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));z-index:20;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid rgba(245,236,214,.5);background:rgba(16,25,60,.7);color:var(--cream);font-size:17px;backdrop-filter:blur(4px)}
 </style>
 <div id="done" role="status">
-  <h2 id="doneT">Message delivered</h2>
-  <p id="doneP">See you in Oakland on February 26. Further field notes to follow.</p>
+  <h2 id="doneT">Sighting confirmed!</h2>
+  <p id="doneP"></p>
   <div class="btns"><button class="pri" id="changeBtn">Change RSVP</button><button id="reviewBtn">Review Event Details</button></div>
 </div>
 <button id="skip">Skip intro</button>
@@ -304,7 +379,6 @@ button{font:inherit;cursor:pointer}
 /* ---------- settings you'll want to change ---------- */
 const PASSWORD = 'nightheron';   // checked ignoring spaces and capitals, so "Night Heron" works too
 const RSVP_ENDPOINT = 'https://script.google.com/macros/s/AKfycbwRAXxxZijRtYB8qPdHxF1G7XwZs_gVzqjOt4WSVXe-zWIglO4RzIcbZh4f8hZqbb-A/exec'; // Google Apps Script web app
-const BIRDS = ['Barn Owl', "Anna's Hummingbird", 'Night Heron', 'Vesper Sparrow', 'Other'];
 
 const $ = s => document.querySelector(s);
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -365,14 +439,13 @@ $('#stars').innerHTML = Array.from({length:34},()=>`<i class="star" style="left:
   addEventListener('resize',go);
   Promise.all(['#shoreL','#shoreR'].map(q=>{const im=$(q);return im.complete?0:new Promise(r=>{im.onload=im.onerror=r})})).then(()=>{go(); if(!reduce) requestAnimationFrame(loop)});
 }
-$('#birdOpts').innerHTML = BIRDS.map((b,i)=>`<label class="opt"><input type="radio" name="bird" id="bird${i}" value="${b}"><span>${b}</span></label>`).join('');
 
 /* ---------- geometry (all bird positions are the bird's centre + its scale) ---------- */
 function geo(){
   const vw=innerWidth, vh=innerHeight, tall=vh>vw*1.1, bw=bird.offsetWidth, bh=bird.offsetHeight;
   return {vw,vh,tall,bw,bh,cx:vw/2,horizon:vh*(tall?.70:.66)};
 }
-const restC=()=>{const g=geo();return {x:g.vw/2,y:g.tall?g.vh*.5:g.vh*.56}};   // where the envelope rests
+const restC=()=>{const g=geo();return {x:g.vw/2,y:g.tall?g.vh*.45:g.vh*.47}};   // where the envelope rests: in the sky, clear of the skyline
 const moonC=()=>{const r=$('#moon').getBoundingClientRect();return {x:r.left+r.width/2,y:r.top+r.height/2}};
 function landT(){   // the bird shares the perched sparrow's canvas, so landing = matching its box exactly
   const r=perched.getBoundingClientRect();
@@ -481,7 +554,7 @@ function homeToBranch(){   // empty-handed, back from off the page to settle on 
 
 /* ---------- skip button: jumps to the end of whatever is animating ---------- */
 function canSkip(label,fn){skipTo=fn;skip.textContent=label;skip.hidden=!fn}
-skip.addEventListener('click',()=>{const f=skipTo;if(!f)return;[tl,tl2,tlEnv].forEach(x=>x&&x.kill());gsap.killTweensOf([bird,loose,envWrap,caption,card,note,perched,pitchEl,wN,wF]);canSkip('',null);f()});
+skip.addEventListener('click',()=>{const f=skipTo;if(!f)return;[tl,tl2,tlEnv].forEach(x=>x&&x.kill());gsap.killTweensOf([bird,loose,envWrap,caption,card,note,perched,pitchEl,wN,wF,'#fold','#fR','#fold .q','#cardBody','#inLetter','#flap','#seal']);gsap.set('#fold',{display:'none'});canSkip('',null);f()});
 
 /* ---------- delivery: glides in from far over the lake, lets go of the envelope as it passes, glides off the page ---------- */
 function deliver(next,speed=1){
@@ -496,7 +569,7 @@ function deliver(next,speed=1){
 }
 
 /* ---------- the envelope comes off the leg and floats down ---------- */
-function resetEnvelope(){gsap.set(['#flap','#seal','#rolled','#envHint'],{clearProps:'all'})}
+function resetEnvelope(){gsap.set(['#flap','#seal','#inLetter','#envHint'],{clearProps:'transform,opacity,zIndex'})}
 function release(next,speed=1){
   state='floating';
   gsap.to(caption,{opacity:0,duration:T(.6)});
@@ -553,51 +626,82 @@ $('#gateForm').addEventListener('submit',e=>{
     if(!reduce) gsap.fromTo(envWrap,{rotation:0},{keyframes:[{rotation:4},{rotation:-4},{rotation:2},{rotation:0}],duration:.45});
   }
 });
-// seal breaks, flap opens, the rolled scroll rises out and unrolls into the note
+// the folded letter: a sheet the size of the visible top of the card, folded in quarters
+const foldEl=$('#fold'), fR=$('#fR'), qB=[...document.querySelectorAll('#fold .q.b')], cardBody=$('#cardBody'), inL=$('#inLetter');
+let G=null;
+function sheetGeom(){
+  const r=card.getBoundingClientRect(), g=geo();
+  return {x:r.left, y:r.top, W:r.width, H:Math.max(200,Math.min(r.height, g.vh-r.top-16, r.width*1.3))};
+}
+function setSheet(g){
+  G=g; foldEl.style.width=g.W+'px'; foldEl.style.height=g.H+'px';
+  foldEl.style.setProperty('--W',g.W+'px'); foldEl.style.setProperty('--H',g.H+'px');
+  card.style.setProperty('--crease',g.H/2+'px');                      // the open card keeps the fold creases
+  inL.style.height=(inL.offsetWidth*g.H/g.W)+'px';                     // the folded packet in the envelope has the same proportions
+}
+const folded=on=>{gsap.set(fR,{rotationY:on?-180:0});gsap.set(qB,{rotationX:on?-180:0})};
+function prepNote(mode){   // lay the card out (still invisible) so the letter knows where it will land
+  card.dataset.mode=mode;
+  $('#send').textContent = mode==='change' ? 'Send my changes' : 'Fold it up & send it back';
+  $('#formMsg').textContent='';
+  if(mode==='change') prefill();
+  if(mode==='review') fillGuide();
+  gsap.set(card,{clearProps:'transform'}); gsap.set(note,{autoAlpha:0}); note.scrollTop=0; gsap.set(cardBody,{opacity:0});
+}
 function openEnvelope(mode){
   state='opening'; canSkip('',null);
+  prepNote(mode); setSheet(sheetGeom()); folded(true);
+  const mid=()=>{const g=geo();return {x:g.vw/2,y:g.vh/2}};
   tl=gsap.timeline()
-    .to('#seal',{scale:1.4,opacity:0,duration:T(.35)})
+    .to('#seal',{scale:1.18,opacity:0,duration:T(.35),ease:'power1.in'})
     .to('#envHint',{opacity:0,duration:T(.3)},0)
     .to('#flap',{rotationX:180,duration:T(.6),ease:'power2.inOut'})
     .set('#flap',{zIndex:0},'-=.3')
-    .to('#rolled',{yPercent:-260,duration:T(.7),ease:'power2.out'})
-    .add(()=>{const r=$('#rolled').getBoundingClientRect();
-      gsap.set(loose,{display:'block',x:r.left+r.width/2-LW/2,y:r.top+r.height/2-LH/2,scaleX:r.width/LW,scaleY:r.height/LH,rotation:0,opacity:1});
-      gsap.set('#rolled',{opacity:0})})
-    .to(envWrap,{y:'+=60',opacity:0,duration:T(.6),ease:'power1.in'})
-    .to(loose,{x:()=>geo().vw/2-LW/2,y:()=>Math.max(16,geo().vh*.04),scaleX:()=>Math.min(geo().vw*.9,680)/LW,scaleY:.75,duration:T(.8),ease:'power2.inOut'},'<')
-    .add(()=>{gsap.set([loose,envWrap],{display:'none'});envWrap.setAttribute('aria-hidden','true');openNote(mode,'unroll')});
+    .to(inL,{yPercent:-72,duration:T(.75),ease:'power2.out'})                       // the letter slips out
+    .add(()=>{const r=inL.getBoundingClientRect();
+      gsap.set(foldEl,{display:'block',x:r.left,y:r.top,scale:r.width/(G.W/2),opacity:1}); gsap.set(inL,{opacity:0})})
+    .to(envWrap,{y:'+=70',opacity:0,duration:T(.6),ease:'power1.in'})
+    .to(foldEl,{x:()=>mid().x-G.W/4,y:()=>mid().y-G.H/4,scale:1,duration:T(.8),ease:'power2.inOut'},'<')
+    .to(fR,{rotationY:0,duration:T(.75),ease:'power2.inOut'},'+=.1')                    // unfold the side...
+    .to(foldEl,{x:()=>mid().x-G.W/2,duration:T(.75),ease:'power2.inOut'},'<')
+    .to(qB,{rotationX:0,duration:T(.75),ease:'power2.inOut'},'+=.05')                   // ...then the bottom
+    .to(foldEl,{x:()=>G.x,y:()=>G.y,duration:T(.75),ease:'power2.inOut'},'<')
+    .add(()=>{gsap.set([envWrap],{display:'none'});envWrap.setAttribute('aria-hidden','true');revealNote()});
+}
+function revealNote(){   // the open sheet becomes the card; then the writing fades in
+  state='note'; canSkip('',null);
+  gsap.to(note,{autoAlpha:1,duration:T(.35)});
+  gsap.to(foldEl,{opacity:0,duration:T(.2),delay:T(.3),onComplete:()=>gsap.set(foldEl,{display:'none'})});
+  gsap.to(cardBody,{opacity:1,duration:T(.9),delay:T(.35),ease:'sine.out'});
+  setTimeout(()=>{const h=[...card.querySelectorAll('[data-focus]')].find(x=>x.offsetParent);h&&h.focus({preventScroll:true})},400);
 }
 
 /* ---------- 3. the note, in one of three modes ---------- */
 // invite: event text + homework + RSVP   review: event text + flier + homework   change: RSVP form only
-function openNote(mode,how){
+function openNote(mode){   // straight to the open letter (used by Skip)
+  prepNote(mode); setSheet(sheetGeom());
+  gsap.set(cardBody,{opacity:1}); gsap.to(note,{autoAlpha:1,duration:T(.2)});
   state='note'; canSkip('',null);
-  card.dataset.mode=mode;
-  $('#send').textContent = mode==='change' ? 'Send my changes' : 'Roll it up & send it back';
-  $('#formMsg').textContent='';
-  if(mode==='change') prefill();
-  gsap.set(card,{clearProps:'transform'});
-  note.scrollTop=0;
-  gsap.fromTo(note,{autoAlpha:0},{autoAlpha:1,duration:T(how==='instant'?.2:.5)});
-  if(!reduce&&how==='unroll') gsap.fromTo(card,{scaleY:.03,transformOrigin:'50% 0%'},{scaleY:1,duration:.9,ease:'power2.out',clearProps:'transform'});
-  setTimeout(()=>{const h=[...card.querySelectorAll('[data-focus]')].find(x=>x.offsetParent);h&&h.focus({preventScroll:true})},60);
 }
-$('#toChange').addEventListener('click',()=>{card.dataset.mode='change';prefill();$('#send').textContent='Send my changes';note.scrollTo({top:0,behavior:reduce?'auto':'smooth'})});
+function fillGuide(){   // the RSVP summary in the field guide (from this browser's last RSVP)
+  const r=last||{};
+  $('#gStatus').textContent = r.attending==='Yes' ? 'Sighting confirmed: flying in' : r.attending==='No' ? 'Migrating elsewhere: not attending' : 'Not yet recorded';
+  $('#gName').textContent = r.name||'';
+  $('#gGuest').textContent = r.plusName||'';
+  $('#gGuestRow').hidden = !(r.plusOne==='Yes'&&r.plusName);
+}
+$('#toChange').addEventListener('click',e=>{e.preventDefault();card.dataset.mode='change';prefill();$('#send').textContent='Send my changes';note.scrollTo({top:0,behavior:reduce?'auto':'smooth'})});
 $('#rollBack').addEventListener('click',()=>sendOff());
 $('#neverMind').addEventListener('click',()=>sendOff());
 
 /* ---------- form behaviour ---------- */
 function syncForm(){
-  const att=form.attending.value, plus=form.plus.value, b=form.bird.value;
+  const att=form.attending.value, plus=form.plus.value;
   $('#plusWrap').hidden = att!=='Yes';
   $('#plusFields').hidden = !(att==='Yes'&&plus==='Yes');
-  $('#birdOtherWrap').hidden = b!=='Other';
 }
 form.addEventListener('change',e=>{
   $('#formMsg').textContent=''; syncForm();
-  if(e.target.id==='bird4') $('#birdOther').focus();
 });
 function prefill(){
   if(!last) return;
@@ -605,7 +709,6 @@ function prefill(){
   pick('attending',last.attending); pick('plus',last.plusOne);
   $('#name').value=last.name||''; $('#email').value=last.email||'';
   $('#plusName').value=last.plusName||''; $('#plusEmail').value=last.plusEmail||'';
-  if(last.bird){ if(BIRDS.includes(last.bird)) pick('bird',last.bird); else {pick('bird','Other');$('#birdOther').value=last.bird} }
   $('#silly').value=last.silly||'';
   syncForm();
 }
@@ -625,7 +728,7 @@ form.addEventListener('submit',e=>{
   if(first){first.focus();return}
   const row={attending:d.attending,name:d.name.trim(),email:d.email.trim(),
     plusOne:plusOn?'Yes':'No',plusName:plusOn?d.plusName.trim():'',plusEmail:plusOn?(d.plusEmail||'').trim():'',
-    bird:d.bird==='Other'?(d.birdOther||'Other'):(d.bird||''),silly:(d.silly||'').trim()};
+    bird:'',silly:(d.silly||'').trim()};
   last=row; store.set('ff40_rsvp',JSON.stringify(row));
   if(RSVP_ENDPOINT) fetch(RSVP_ENDPOINT,{method:'POST',mode:'no-cors',body:new URLSearchParams({...row,password:PASSWORD,website:d.website||''})}).catch(()=>{});
   sendOff();
@@ -635,23 +738,27 @@ form.addEventListener('submit',e=>{
 function sendOff(){
   state='send'; canSkip('',null);
   const g=geo(), R=restC();
-  const originY=Math.max(0,note.scrollTop-card.offsetTop+60);
-  const lineY=Math.max(40,card.getBoundingClientRect().top+originY);
   resetEnvelope();
-  gsap.set('#flap',{rotationX:180,zIndex:0}); gsap.set('#seal',{scale:0,opacity:0}); gsap.set('#rolled',{yPercent:-260,opacity:0});
-  const rr=k=>()=>{const r=$('#rolled').getBoundingClientRect();return {x:r.left+r.width/2-LW/2,y:r.top+r.height/2-LH/2,sx:r.width/LW,sy:r.height/LH}[k]};
+  const mid=()=>{const g=geo();return {x:g.vw/2,y:g.vh/2}};
+  const inRect=k=>()=>{const r=inL.getBoundingClientRect();return {x:r.left,y:r.top,s:r.width/(G.W/2)}[k]};
   tl=gsap.timeline({onComplete:()=>{showDone();tl2=homeToBranch().delay(T(.5))}})
-    .to(card,{scaleY:.02,transformOrigin:`50% ${originY}px`,duration:T(.9),ease:'power2.in'})
-    .set(loose,{display:'block',x:g.cx-LW/2,y:lineY-LH/2,scaleX:Math.min(g.vw*.9,680)/LW,scaleY:.8,rotation:0,opacity:1})
-    .set(note,{autoAlpha:0})
-    .set(envWrap,{display:'block',xPercent:-50,yPercent:-50,x:R.x,y:R.y+30,scale:1,rotation:0,opacity:0})
-    .to(envWrap,{opacity:1,y:R.y,duration:T(.5)})
-    .to(loose,{x:rr('x'),y:rr('y'),scaleX:rr('sx'),scaleY:rr('sy'),duration:T(.8),ease:'power2.inOut'},'<')
-    .set(loose,{display:'none'}).set('#rolled',{opacity:1})
-    .to('#rolled',{yPercent:0,duration:T(.5),ease:'power2.in'})
+    .to(cardBody,{opacity:0,duration:T(.45)})
+    .to(note,{scrollTop:0,duration:T(.45),ease:'power1.inOut'},'<')
+    .add(()=>{setSheet(sheetGeom());folded(false);gsap.set(foldEl,{display:'block',x:G.x,y:G.y,scale:1,opacity:1});
+      gsap.set('#flap',{rotationX:180,zIndex:0});gsap.set('#seal',{scale:0,opacity:0});gsap.set(inL,{yPercent:-72,opacity:0});gsap.set('#envHint',{opacity:0})})
+    .to(note,{autoAlpha:0,duration:T(.3)})
+    .to(qB,{rotationX:-180,duration:T(.7),ease:'power2.inOut'})                        // fold up the bottom...
+    .to(foldEl,{x:()=>mid().x-G.W/2,y:()=>mid().y-G.H/4,duration:T(.7),ease:'power2.inOut'},'<')
+    .to(fR,{rotationY:-180,duration:T(.7),ease:'power2.inOut'},'+=.05')               // ...then the side
+    .to(foldEl,{x:()=>mid().x-G.W/4,duration:T(.7),ease:'power2.inOut'},'<')
+    .add(()=>{const R=restC();gsap.set(envWrap,{display:'block',xPercent:-50,yPercent:-50,x:R.x,y:R.y+40,scale:1,rotation:0,opacity:0});inL.style.height=(inL.offsetWidth*G.H/G.W)+'px'})
+    .to(envWrap,{opacity:1,y:()=>restC().y,duration:T(.5)})
+    .to(foldEl,{x:inRect('x'),y:inRect('y'),scale:inRect('s'),duration:T(.8),ease:'power2.inOut'},'<')
+    .add(()=>{gsap.set(foldEl,{display:'none'});gsap.set(inL,{opacity:1})})
+    .to(inL,{yPercent:0,duration:T(.5),ease:'power2.in'})                                // slips into the envelope
     .set('#flap',{zIndex:3})
     .to('#flap',{rotationX:0,duration:T(.5),ease:'power2.inOut'})
-    .to('#seal',{scale:1,opacity:1,duration:T(.35),ease:'back.out(2)'})
+    .fromTo('#seal',{scale:1.35,opacity:0},{scale:1,opacity:1,duration:T(.4),ease:'back.out(2)'})   // a fresh seal is pressed
     // straight from the branch to the envelope, snatch it in passing, then up and away to the moon
     .add(()=>{fromBranch();legEnv.style.visibility='hidden'})
     .add(unfold())
@@ -669,7 +776,9 @@ function collect(){   // the envelope rises to the passing bird's leg
 function showDone(){
   state='done';
   const yes=last&&last.attending==='Yes';
-  $('#doneP').textContent = !last ? 'Further field notes to follow.' : yes ? 'See you in Oakland on February 26. Further field notes to follow.' : 'The flock will miss you. Thanks for letting us know.';
+  $('#doneT').textContent = yes ? 'Sighting confirmed!' : 'Migration noted.';
+  $('#doneP').textContent = yes ? "You've officially been added to the life list. Prepare your plumage, practice your calls, and we'll see you in the wild on February 26."
+                                : 'Your absence from the flock will be felt. May favorable winds carry you wherever you fly.';
   gsap.fromTo(done,{autoAlpha:0,y:16},{autoAlpha:1,y:0,duration:T(.6)});
   $('#changeBtn').focus({preventScroll:true});
 }
@@ -678,7 +787,7 @@ function showDone(){
 function bringBack(mode){
   gsap.to(done,{autoAlpha:0,duration:T(.3)});
   if(tl2) tl2.kill();
-  canSkip('Skip',()=>{perchNow();legEnv.style.visibility='hidden';gsap.set([envWrap,loose],{display:'none'});openNote(mode,'instant')});
+  canSkip('Skip',()=>{perchNow();legEnv.style.visibility='hidden';gsap.set([envWrap,loose],{display:'none'});openNote(mode)});
   tl=gsap.timeline()
     .add(()=>{if(gsap.getProperty(perched,'opacity')>.5) fromBranch()})
     .add(unfold())
