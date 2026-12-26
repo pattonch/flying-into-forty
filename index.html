@@ -12,7 +12,7 @@
 /* Palette from the flier: night navy, cream lettering, gold rules, lamp light, sparrow browns */
 :root{color-scheme:dark;--navy:#1d2c62;--deep:#121b40;--sky:#2b3f86;--cream:#f5ecd6;--paper:#f3e8cf;--ink:#1f2a52;--gold:#e1b04b;--lamp:#f7d46e;--brown:#8b6b4a;--wax:#9b2d32}
 *{box-sizing:border-box;min-width:0}
-html,body{height:100%}
+html,body{height:100%;height:100dvh}
 body{margin:0;background:var(--deep);color:var(--cream);font:18px/1.5 Kalam,"Segoe Print","Comic Sans MS",system-ui,sans-serif;overflow:hidden}
 h1,h2,h3{font-family:"Dancing Script",cursive;font-weight:600;line-height:1.1;margin:0}
 button{font:inherit;cursor:pointer}
@@ -197,7 +197,7 @@ button{font:inherit;cursor:pointer}
 .blurb p{margin:0 0 10px}
 #card[data-mode=invite] .m-review,#card[data-mode=invite] .m-change,
 #card[data-mode=review] .m-invite,#card[data-mode=review] .m-change,#card[data-mode=review] #rsvpSec,
-#card[data-mode=change] .m-invite,#card[data-mode=change] .m-review{display:none}
+#card[data-mode=change] .m-invite,#card[data-mode=change] .m-review,#card[data-mode=review] #sendWrap{display:none}
 .acts{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:28px}
 .acts button,.link-btn{min-height:52px;padding:0 22px;border-radius:26px;border:2px solid var(--navy);background:transparent;color:var(--navy);font-size:19px}
 .acts button.pri{background:var(--navy);color:var(--cream)}
@@ -304,6 +304,7 @@ button{font:inherit;cursor:pointer}
 [hidden]{display:none!important}
 #send{display:block;width:100%;margin-top:30px;min-height:60px;border:0;border-radius:14px;background:var(--navy);color:var(--cream);font:600 30px/1 "Dancing Script",cursive;box-shadow:0 6px 0 #0f1838;transition:transform .1s,box-shadow .1s}
 #send:active{transform:translateY(4px);box-shadow:0 2px 0 #0f1838}
+@media (max-width:420px){#send{font-size:25px;padding:8px 10px}}
 #formMsg{text-align:center;color:#a8323a;min-height:1.4em;margin:10px 0 0}
 </style>
   <section id="rsvpSec">
@@ -323,10 +324,10 @@ button{font:inherit;cursor:pointer}
     </div>
 
     <fieldset id="plusWrap" hidden>
-      <legend>Bringing a plus-one?</legend>
+      <legend>Bringing a wingman / wingwoman / winghuman?<br><small>The more, the featherier.</small></legend>
       <div class="opts">
-        <label class="opt"><input type="radio" name="plus" id="plusYes" value="Yes"><span>Yes, a fellow bird</span></label>
-        <label class="opt"><input type="radio" name="plus" id="plusNo" value="No"><span>Flying solo</span></label>
+        <label class="opt"><input type="radio" name="plus" id="plusYes" value="Yes"><span>Yes, birds of a feather flock together</span></label>
+        <label class="opt"><input type="radio" name="plus" id="plusNo" value="No"><span>No, I'm flying solo</span></label>
       </div>
       <div class="sub-box row" id="plusFields" hidden>
         <div class="field"><label for="plusName">Plus-one's name</label><input id="plusName" name="plusName" autocomplete="off"><div class="err" id="plusNameErr"></div></div>
@@ -341,9 +342,6 @@ button{font:inherit;cursor:pointer}
     </div>
 
     <input name="website" id="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
-    <button id="send" type="submit">Fold it up &amp; send it back</button>
-    <p id="formMsg" aria-live="polite"></p>
-    <button type="button" class="link-btn m-change" id="neverMind">Never mind, keep my RSVP as it was</button>
   </form>
   </section>
 
@@ -356,14 +354,22 @@ button{font:inherit;cursor:pointer}
     </ol>
     <p class="signoff">Until then, keep your feathers ruffled and your eyes to the skies.</p>
   </section>
+
+  <!-- send: at the very bottom; still submits the RSVP form above -->
+  <div id="sendWrap">
+    <button id="send" type="submit" form="rsvp">Fold it up &amp; send it back</button>
+    <p id="formMsg" aria-live="polite"></p>
+    <button type="button" class="link-btn m-change" id="neverMind">Never mind, keep my RSVP as it was</button>
+  </div>
 </div></article>
 </div>
 
 <!-- ============ DELIVERED ============ -->
 <style>
-#done{position:fixed;left:50%;top:50%;width:min(90vw,420px);transform:translate(-50%,-50%);z-index:9;visibility:hidden;opacity:0;text-align:center;
+#done{position:fixed;inset:0;margin:auto;width:min(90vw,420px);height:fit-content;max-height:calc(100dvh - 32px);overflow:auto;z-index:9;visibility:hidden;opacity:0;text-align:center;
   background:rgba(16,25,60,.9);border:1px solid rgba(225,176,75,.6);border-radius:16px;padding:24px 22px;box-shadow:0 18px 40px rgba(0,0,0,.45)}
 #done h2{font-size:44px}
+@media (max-width:480px){#done{padding:20px 18px}#done h2{font-size:38px}#done p{font-size:17px}}
 #done p{margin:6px 0 16px;color:#e2d9c3}
 #done .btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
 #done button{min-height:48px;padding:0 18px;border-radius:24px;border:2px solid var(--gold);background:transparent;color:var(--cream);font-size:18px}
