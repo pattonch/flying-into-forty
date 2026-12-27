@@ -608,9 +608,10 @@ function intro(){
   });
   tl=gsap.timeline()
     .to(caption,{opacity:1,duration:T(1)})
-    .to({},{duration:3})                                   // the line holds for three seconds
-    .to(caption,{opacity:0,duration:T(1)})
-    .add(deliver('wait')).to({},{duration:T(.6)}).add(homeToBranch()).add(()=>{if(state!=='flying')canSkip('',null)});
+    .to({},{duration:2})                                   // the line holds for two seconds
+    .add('arrive')
+    .add(deliver('wait'),'arrive')                         // the sparrow sets off while the line is still fading
+    .to(caption,{opacity:0,duration:T(2.6),ease:'sine.inOut'},'arrive')   // fully gone by about halfway through its glide.to({},{duration:T(.6)}).add(homeToBranch()).add(()=>{if(state!=='flying')canSkip('',null)});
 }
 
 /* ---------- 2. tap the seal: password (first time only), then it opens ---------- */
