@@ -39,8 +39,7 @@ button{font:inherit;cursor:pointer}
 #branch img{position:absolute;inset:0;width:100%;height:100%}
 #perched{opacity:0}
 @media (max-aspect-ratio:9/10){#scene{--horizon:30%}#shoreL{width:56vw}#shoreR{width:48vw}#heron{width:40vw}#branch{width:52vw}}
-#caption{position:absolute;left:0;right:0;top:max(18px,4vh);text-align:center;font-size:clamp(16px,2.2vw,22px);color:var(--cream);opacity:0;letter-spacing:.02em;text-shadow:0 2px 10px rgba(10,20,50,.6)}
-#caption b{display:block;font:600 clamp(34px,5.4vw,58px)/1.1 "Dancing Script",cursive}
+#caption{position:absolute;left:6%;right:6%;top:42%;transform:translateY(-50%);text-align:center;font:600 clamp(40px,7vw,76px)/1.15 "Dancing Script",cursive;color:var(--cream);opacity:0;text-shadow:0 3px 18px rgba(10,20,50,.75)}
 </style>
 <div id="scene" aria-hidden="true">
   <div id="stars"></div>
@@ -51,7 +50,7 @@ button{font:inherit;cursor:pointer}
   <div id="water"><canvas id="ripples"></canvas></div>
   <img id="heron" src="heron.webp" alt="">
   <div id="branch"><img src="branch.webp" alt=""><img id="perched" src="sparrow.webp" alt=""></div>
-  <div id="caption">An urgent message, carried by sparrow<b>Advance migration notice</b></div>
+  <div id="caption">An urgent message,<br>carried by sparrow</div>
 </div>
 
 <!-- ============ THE COURIER: Vesper Sparrow, the flier's painting with spread wings ============ -->
@@ -108,7 +107,7 @@ button{font:inherit;cursor:pointer}
 <div id="veil"></div>
 <div id="gate" role="dialog" aria-labelledby="gateT">
   <h2 id="gateT">Break the seal</h2>
-  <p>Only the flock may read this. Whisper the password.<br><small>Hint: Oakland's official bird</small></p>
+  <p>Only the flock may read this. Whisper the password.</p>
   <form id="gateForm" autocomplete="off">
     <input id="pw" type="password" aria-label="Password" autocapitalize="none" spellcheck="false" enterkeyhint="go">
     <button>Open</button>
@@ -128,7 +127,7 @@ button{font:inherit;cursor:pointer}
 #seal{position:absolute;left:50%;top:62%;width:80px;height:100px;margin:-39px 0 0 -40px;z-index:4;border:0;padding:0;background:url(seal.webp) center/contain no-repeat;cursor:pointer}
 #seal::after{content:"";position:absolute;left:50%;top:39%;width:92px;height:92px;margin:-46px 0 0 -46px;border-radius:50%;border:2px solid var(--lamp);animation:pulse 1.8s ease-out infinite}
 @keyframes pulse{from{opacity:.9;transform:scale(.9)}to{opacity:0;transform:scale(1.25)}}
-#seal:focus{outline:none}
+#seal,#seal:focus,#seal:focus-visible,#seal:active{outline:none!important;box-shadow:none;-webkit-tap-highlight-color:transparent;-webkit-appearance:none;appearance:none}
 #seal:focus-visible::before{content:"";position:absolute;left:50%;top:39%;width:98px;height:98px;margin:-49px 0 0 -49px;border-radius:50%;box-shadow:0 0 0 3px var(--lamp),0 0 16px 4px rgba(247,212,110,.55)}
 [data-focus]:focus{outline:none}
 #envHint{position:absolute;left:-20%;right:-20%;top:calc(100% + 16px);text-align:center;color:var(--cream);font-size:19px;text-shadow:0 2px 8px rgba(0,0,0,.7);opacity:0}
@@ -244,7 +243,7 @@ button{font:inherit;cursor:pointer}
       <dt>Habitat</dt><dd>5447 Telegraph Ave, Oakland, CA</dd>
     </dl>
     <div class="prose">
-      <p>For one night, enter the world of birds. Shake your tail feathers to a rotating flock of DJs, sip and snack as the birds do, observe exotic species in their unnatural habitats, and discover curious experiences hidden throughout the venue. Together, we'll help Tess take flight into her next decade.</p>
+      <p>For one night, enter the world of birds. Shake your tail feathers to a rotating flock of DJs, graze at the bird feeders and indulge at the Crowbar, observe exotic species in their unnatural habitats, and uncover hidden treasures and surprises throughout the aviary. Together, we'll help Tess take flight into her next decade.</p>
       <p>Early birds will catch the worm. Night owls may also be handsomely rewarded.</p>
     </div>
   </section>
@@ -261,8 +260,8 @@ button{font:inherit;cursor:pointer}
     </dl>
     <h2 class="guide-h">What to expect</h2>
     <div class="prose" style="margin-top:6px">
-      <p>For one night, enter the world of birds. Shake your tail feathers to a rotating flock of DJs, sip and snack as the birds do, observe exotic species in their unnatural habitats, and discover curious experiences hidden throughout the venue. Together, we'll help Tess take flight into her next decade.</p>
-      <p><b>Early birds will catch the worm. Night owls may also be handsomely rewarded.</b></p>
+      <p>For one night, enter the world of birds. Shake your tail feathers to a rotating flock of DJs, graze at the bird feeders and indulge at the Crowbar, observe exotic species in their unnatural habitats, and uncover hidden treasures and surprises throughout the aviary. Together, we'll help Tess take flight into her next decade.</p>
+      <p>Early birds will catch the worm. Night owls may also be handsomely rewarded.</p>
     </div>
     <h2 class="guide-h">Field homework</h2>
     <ol class="hw">
@@ -607,12 +606,16 @@ function intro(){
     const R=restC(); gsap.set(envWrap,{display:'block',xPercent:-50,yPercent:-50,x:R.x,y:R.y,scale:1,rotation:0,opacity:1});
     envelopeReady();
   });
-  gsap.to(caption,{opacity:1,duration:T(1)});
-  tl=gsap.timeline().add(deliver('wait')).to({},{duration:T(.6)}).add(homeToBranch()).add(()=>{if(state!=='flying')canSkip('',null)});
+  tl=gsap.timeline()
+    .to(caption,{opacity:1,duration:T(1)})
+    .to({},{duration:5})                                   // the line holds for five seconds
+    .to(caption,{opacity:0,duration:T(1)})
+    .add(deliver('wait')).to({},{duration:T(.6)}).add(homeToBranch()).add(()=>{if(state!=='flying')canSkip('',null)});
 }
 
 /* ---------- 2. tap the seal: password (first time only), then it opens ---------- */
-$('#seal').addEventListener('click',()=>{
+$('#seal').addEventListener('click',e=>{
+  e.currentTarget.blur();
   if(state==='floating'&&tlEnv) tlEnv.progress(1);   // tapped while it was still floating down
   if(state!=='envelope') return;
   if(unlocked) openEnvelope('invite'); else showGate();
@@ -786,8 +789,8 @@ function showDone(){
   state='done';
   const yes=last&&last.attending==='Yes';
   $('#doneT').textContent = yes ? 'Sighting confirmed!' : 'Migration noted.';
-  $('#doneP').textContent = yes ? "You've officially been added to the life list. Prepare your plumage, practice your calls, and we'll see you in the wild on February 26."
-                                : 'Your absence from the flock will be felt. May favorable winds carry you wherever you fly.';
+  if(yes) $('#doneP').innerHTML="You've officially been added to the life list. Prepare your plumage, practice your calls, and we'll see you in the wild on <b>February 26</b>.";
+  else $('#doneP').textContent='Your absence from the flock will be felt. May favorable winds carry you wherever you fly.';
   gsap.fromTo(done,{autoAlpha:0,y:16},{autoAlpha:1,y:0,duration:T(.6)});
 }
 
