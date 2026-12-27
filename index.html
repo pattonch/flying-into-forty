@@ -608,7 +608,7 @@ function intro(){
   });
   tl=gsap.timeline()
     .to(caption,{opacity:1,duration:T(1)})
-    .to({},{duration:5})                                   // the line holds for five seconds
+    .to({},{duration:3})                                   // the line holds for three seconds
     .to(caption,{opacity:0,duration:T(1)})
     .add(deliver('wait')).to({},{duration:T(.6)}).add(homeToBranch()).add(()=>{if(state!=='flying')canSkip('',null)});
 }
