@@ -244,7 +244,7 @@ button{font:inherit;cursor:pointer}
     </dl>
     <div class="prose">
       <p>For one night, enter the world of birds. Shake your tail feathers to a rotating flock of DJs, graze at the bird feeders and indulge at the Crowbar, observe exotic species in their unnatural habitats, and uncover hidden treasures and surprises throughout the aviary. Together, we'll help Tess take flight into her next decade.</p>
-      <p class="signoff">Early birds will catch the worm. Night owls may also be handsomely rewarded.</p>
+      <p>Early birds will catch the worm. Night owls may also be handsomely rewarded.</p>
     </div>
   </section>
 
@@ -482,6 +482,10 @@ function along(c,t){
 }
 // opt.flaps / opt.events: [[k, …]] where k is the waypoint number (0 = where it starts)
 function fly(waypoints,dur,ease='sine.inOut',opt={}){
+  if(reduce) return gsap.timeline().add(()=>{
+    const P=waypoints(); place(P[P.length-1]);
+    [...(opt.events||[])].sort((a,b)=>a[0]-b[0]).forEach(([,fn])=>fn());
+  });
   const o={t:0};let c,prev,marks=[];
   const at=k=>k<=0?0:c.L[Math.min(c.L.length-1,k*48)]/c.len;
   return gsap.to(o,{t:1,duration:T(dur),ease,
@@ -549,13 +553,13 @@ function land(dur=2.6){   // glide past the branch, turn, two braking flaps, tip
       t]},dur,'sine.inOut',{flaps:[[2,2]],events:[[3,()=>flare()]]}))
     .add(()=>{place(landT());gsap.set(bank,{rotation:0});gsap.set(pitchEl,{rotation:0});setFace(-1,true);gsap.set(flip,{scaleX:1});gsap.set(legsG,{rotation:LEGS.perch,svgOrigin:'172 198'})})
     .add(foldWings())
-    .to(perched,{opacity:1,duration:T(.3)},'-=.12')
+    .to(perched,{opacity:1,duration:reduce?.6:.3},reduce?0:'-=.12')
     .to(bird,{opacity:0,duration:T(.3)},'<')
     .add(()=>{if(state==='envelope') showHint()});            // the prompt waits until the sparrow has settled
 }
 function perchNow(){settling=true;gsap.set(bird,{opacity:0});gsap.set(perched,{opacity:1});gsap.set(bank,{rotation:0});gsap.set(pitchEl,{rotation:0});gsap.set([wN,wF],{opacity:0,scale:.06});gsap.set(legsG,{rotation:LEGS.perch,svgOrigin:'172 198'});setFace(-1,true)}
 function fromBranch(){perchNow();place(landT());gsap.set(bird,{opacity:1});gsap.set(perched,{opacity:0})}   // swap the painting for the flying bird, same spot
-function enterFrom(p,face){settling=false;gsap.set(bank,{rotation:0});gsap.set(pitchEl,{rotation:PITCH});gsap.set(legsG,{rotation:LEGS.fly,svgOrigin:'172 198'});wingsGlide();setFace(face,true);place(p);gsap.set(bird,{opacity:1});gsap.set(perched,{opacity:0})}
+function enterFrom(p,face){settling=false;gsap.set(bank,{rotation:0});gsap.set(pitchEl,{rotation:PITCH});gsap.set(legsG,{rotation:LEGS.fly,svgOrigin:'172 198'});wingsGlide();setFace(face,true);place(p);gsap.set(bird,{opacity:reduce?0:1});gsap.set(perched,{opacity:0})}
 function homeToBranch(dur){   // empty-handed, back from off the page to settle on the branch
   return gsap.timeline()
     .add(()=>{const g=geo();legEnv.style.visibility='hidden';enterFrom({x:g.vw+g.bw*.6,y:g.vh*.22,s:.9},-1)})
@@ -589,6 +593,11 @@ function release(next,speed=1){
   gsap.set(envWrap,{display:'block'});
   gsap.set(envWrap,{xPercent:-50,yPercent:-50,x:r.left+r.width/2,y:r.top+r.height/2,scale:r.width/envWrap.offsetWidth,rotation:8,opacity:1});
   const R=restC();
+  if(reduce){   // no drifting: the envelope gently fades in where it rests
+    gsap.set(envWrap,{x:R.x,y:R.y,scale:1,rotation:0,opacity:0});
+    tlEnv=gsap.timeline({onComplete:()=>{if(next==='wait')envelopeReady();else openEnvelope(next)}}).to(envWrap,{opacity:1,duration:.6});
+    return;
+  }
   tlEnv=gsap.timeline({onComplete:()=>{if(next==='wait')envelopeReady();else openEnvelope(next)}})
     .to(envWrap,{x:R.x,y:R.y,scale:1,duration:T(1.9*speed),ease:'power2.out'})
     .to(envWrap,{keyframes:[{rotation:-6},{rotation:4},{rotation:-2},{rotation:0}],duration:T(1.9*speed),ease:'sine.inOut'},'<');
@@ -603,7 +612,18 @@ function showHint(){
 }
 
 /* ---------- 1. first visit ---------- */
+const returning=()=>!!(last&&last.attending&&unlocked);
+function introReturning(){
+  canSkip('Skip to field guide',()=>{legEnv.style.visibility='hidden';gsap.set([envWrap,loose],{display:'none'});perchNow();openNote('review')});
+  tl=gsap.timeline()
+    .to({},{duration:T(.4)})
+    .add(deliver('wait',.65))                                // the same delivery, about a third quicker
+    .to({},{duration:T(.1)})
+    .add(homeToBranch(1.4))
+    .add(()=>{if(state!=='flying')canSkip('',null)});
+}
 function intro(){
+  if(returning()) return introReturning();
   canSkip(unlocked?'Skip to invitation':'Skip intro',()=>{
     gsap.set(caption,{opacity:0}); legEnv.style.visibility='hidden'; gsap.set(loose,{display:'none'});
     perchNow(); resetEnvelope();
@@ -626,7 +646,7 @@ $('#seal').addEventListener('click',e=>{
   e.currentTarget.blur();
   if(state==='floating'&&tlEnv) tlEnv.progress(1);   // tapped while it was still floating down
   if(state!=='envelope') return;
-  if(unlocked) openEnvelope('invite'); else showGate();
+  if(unlocked) openEnvelope(returning()?'review':'invite'); else showGate();
 });
 function showGate(){
   state='gate';
