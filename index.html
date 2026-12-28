@@ -538,7 +538,7 @@ function unfold(){
 }
 
 /* ---------- perching on the branch ---------- */
-function land(){   // glide past the branch, turn, two braking flaps, tip upright and settle facing left like the flier
+function land(dur=2.6){   // glide past the branch, turn, two braking flaps, tip upright and settle facing left like the flier
   return gsap.timeline()
     .add(fly(()=>{const t=landT(),c=center(),k=geo().bw*t.s/408;   // k = screen pixels per unit of the painting
       // one smooth descending curve in from the right, so it faces left (like the painting) all the way down
@@ -546,19 +546,20 @@ function land(){   // glide past the branch, turn, two braking flaps, tip uprigh
       {x:Math.max(c.x-40*k,t.x+230*k),y:Math.min(c.y,t.y-260*k),s:(c.s+t.s)/2},
       {x:t.x+120*k,y:t.y-150*k,s:t.s*1.04},
       {x:t.x+45*k,y:t.y-45*k,s:t.s*1.01},
-      t]},2.6,'sine.inOut',{flaps:[[2,2]],events:[[3,()=>flare()]]}))
+      t]},dur,'sine.inOut',{flaps:[[2,2]],events:[[3,()=>flare()]]}))
     .add(()=>{place(landT());gsap.set(bank,{rotation:0});gsap.set(pitchEl,{rotation:0});setFace(-1,true);gsap.set(flip,{scaleX:1});gsap.set(legsG,{rotation:LEGS.perch,svgOrigin:'172 198'})})
     .add(foldWings())
     .to(perched,{opacity:1,duration:T(.3)},'-=.12')
-    .to(bird,{opacity:0,duration:T(.3)},'<');
+    .to(bird,{opacity:0,duration:T(.3)},'<')
+    .add(()=>{if(state==='envelope') showHint()});            // the prompt waits until the sparrow has settled
 }
 function perchNow(){settling=true;gsap.set(bird,{opacity:0});gsap.set(perched,{opacity:1});gsap.set(bank,{rotation:0});gsap.set(pitchEl,{rotation:0});gsap.set([wN,wF],{opacity:0,scale:.06});gsap.set(legsG,{rotation:LEGS.perch,svgOrigin:'172 198'});setFace(-1,true)}
 function fromBranch(){perchNow();place(landT());gsap.set(bird,{opacity:1});gsap.set(perched,{opacity:0})}   // swap the painting for the flying bird, same spot
 function enterFrom(p,face){settling=false;gsap.set(bank,{rotation:0});gsap.set(pitchEl,{rotation:PITCH});gsap.set(legsG,{rotation:LEGS.fly,svgOrigin:'172 198'});wingsGlide();setFace(face,true);place(p);gsap.set(bird,{opacity:1});gsap.set(perched,{opacity:0})}
-function homeToBranch(){   // empty-handed, back from off the page to settle on the branch
+function homeToBranch(dur){   // empty-handed, back from off the page to settle on the branch
   return gsap.timeline()
-    .add(()=>{const g=geo();legEnv.style.visibility='hidden';enterFrom({x:g.vw+g.bw*.8,y:g.vh*.16,s:.9},-1)})
-    .add(land());
+    .add(()=>{const g=geo();legEnv.style.visibility='hidden';enterFrom({x:g.vw+g.bw*.6,y:g.vh*.22,s:.9},-1)})
+    .add(land(dur));
 }
 
 /* ---------- skip button: jumps to the end of whatever is animating ---------- */
@@ -595,6 +596,9 @@ function release(next,speed=1){
 function envelopeReady(){
   state='envelope'; canSkip('',null);
   envWrap.setAttribute('aria-hidden','false');
+  if(gsap.getProperty(perched,'opacity')>.5) showHint();   // otherwise it appears once the sparrow lands
+}
+function showHint(){
   gsap.to('#envHint',{opacity:1,duration:T(.5)});
 }
 
@@ -611,7 +615,10 @@ function intro(){
     .to({},{duration:2})                                   // the line holds for two seconds
     .add('arrive')
     .add(deliver('wait'),'arrive')                         // the sparrow sets off while the line is still fading
-    .to(caption,{opacity:0,duration:T(2.6),ease:'sine.inOut'},'arrive')   // fully gone by about halfway through its glide.to({},{duration:T(.6)}).add(homeToBranch()).add(()=>{if(state!=='flying')canSkip('',null)});
+    .to(caption,{opacity:0,duration:T(2.6),ease:'sine.inOut'},'arrive')   // fully gone by about halfway through its glide
+    .to({},{duration:T(.15)})                              // a brief moment off the page...
+    .add(homeToBranch(1.7))                                // ...then straight back to settle on the branch
+    .add(()=>{if(state!=='flying')canSkip('',null)});
 }
 
 /* ---------- 2. tap the seal: password (first time only), then it opens ---------- */
